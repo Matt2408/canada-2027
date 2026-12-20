@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07150f">
+<title>West-Canada 2027 · Routekaart</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://routing.openstreetmap.de https://tiles.openfreemap.org; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<noscript>Open dit bestand in een browser met JavaScript om de routekaart en de dagplanning te bekijken.</noscript>
+<main id="app">
+<canvas id="atlas" tabindex="0" aria-label="Interactieve routekaart. Gebruik de pijltjestoetsen om te verschuiven en plus en min om te zoomen."></canvas>
+<div class="photo"></div><div class="shade"></div>
+<div id="pins" aria-label="Bestemmingen op de kaart"></div>
+<header>
+<button class="brand" data-action="home" aria-label="Roadbook, hele route"><svg viewBox="0 0 48 48" fill="currentColor"><path d="M24 1 19 11 14 8l2.8 15-7-7-1 4L1 18l3 9-3 2 14 10-1 4 9-2-1 6h4l-1-6 10 2-1.6-4L47 29l-3-2 3-9-8 2-1-4-7 7L34 8l-5 3Z"/></svg>ROADBOOK</button>
+<button id="back" data-action="home"><i data-icon="left"></i>Routekaart</button>
+<nav aria-label="Weergave"><button id="navmap" data-action="home" class="tab active">Routekaart</button><button id="navday" class="tab" data-action="day">Dagplanning</button></nav>
+<div class="headtools"><button id="openGuide" aria-label="Privégegevens" data-action="menu"><i data-icon="burger"></i><span>Privé</span></button><button id="full" class="circle" aria-label="Kaart vergroten" title="Kaart vergroten" data-action="full"><i data-icon="expand"></i></button><button class="pill" aria-label="Kies een reisdag" data-action="calendar"><i data-icon="calendar"></i><span id="chooseText">Kies dag</span></button></div>
+</header>
+<section class="hero" id="intro"></section>
+<div class="compass" aria-hidden="true">N<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" stroke="#fff" opacity=".34" fill="none"/><path d="M3 24h5m32 0h5M24 3v4m0 34v4" stroke="white"/><path d="M24 8 17.5 31 24 27 30.5 31Z" fill="#c0f84a"/><path d="M24 8V27L30.5 31Z" fill="#75a134"/><path d="M19 33 24 39 29 33 24 30Z" fill="white" opacity=".82"/></svg></div>
+<div id="controls"><div class="zoom"><button class="circle" data-action="plus" title="Inzoomen" aria-label="Inzoomen"><i data-icon="plus"></i></button><i></i><button class="circle" data-action="minus" title="Uitzoomen" aria-label="Uitzoomen"><i data-icon="minus"></i></button></div><button class="circle" data-action="fit" title="Route in beeld" aria-label="Route in beeld"><i data-icon="fit"></i></button></div>
+<div class="key" id="key" aria-label="Legenda van de route"></div>
+<nav id="stages" aria-label="Etappes"></nav>
+<section id="sheet" hidden aria-label="Dagplanning">
+<button id="handle" data-action="size" aria-label="Dagplanning vergroten of verkleinen"></button>
+<div class="sheet-head"><div class="daystep"><button id="daylabel" data-action="calendar"></button><button id="endDemo" data-action="enddemo" hidden><i data-icon="left"></i>Mijn reis</button><button class="circle" id="previous" data-action="prev" aria-label="Vorige dag"><i data-icon="left"></i></button><button class="circle" id="next" data-action="next" aria-label="Volgende dag"><i data-icon="right"></i></button></div><div id="summary" aria-live="polite"></div></div>
+<div id="filters"></div><div id="list"></div></section>
+<div id="layersInfo"><span hidden id="credit"></span><span id="roadcredit" hidden></span></div></main>
+<dialog id="dialog" aria-labelledby="modalTitle">
+<div id="modalhead"><div class="line space"><h2 id="modalTitle">Kies een dag</h2><button class="circle" id="close" data-action="close" aria-label="Sluiten"><i data-icon="close"></i></button></div>
+<div id="searchbar"><input id="search" type="search" autocapitalize="off" autocomplete="off" placeholder="Zoek dag, plaats of activiteit" aria-label="Zoek dag, plaats of activiteit"><button id="today" hidden></button><button class="examplelink" id="tryDemo" data-action="demo"><i data-icon="route"></i><span>Voorbeelddag in Victoria<small>Fictieve stops</small></span><i data-icon="right"></i></button></div>
+</div>
+<div id="days"></div><div id="info" hidden></div></dialog>
+<script type="module" src="js/kaart.js"></script>
+</body></html>
