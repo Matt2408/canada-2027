@@ -1,0 +1,16 @@
+# Houd werkbestanden en exports buiten de repository
+*
+!*/
+!.gitignore
+!.nojekyll
+!index.html
+!README.md
+!AGENTS.md
+!/css/site.css
+!/js/kaart.js
+!/js/excel.js
+!/data/route.json
+!/data/kaart.json
+!/assets/*.woff
+!/assets/*.webp
+!/tools/controleren.py
