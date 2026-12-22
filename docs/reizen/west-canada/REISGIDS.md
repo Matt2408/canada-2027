@@ -44,216 +44,442 @@ De dagideeën en activiteiten zijn redactionele suggesties uit de voorbereiding.
 
 ## Activiteiten
 
-De broncode verwijst naar de activiteit in de gids. Ook alternatieven en eerder afgevallen ideeën staan in deze inventaris. Gebruik de status uit de huidige planning om te bepalen wat zichtbaar is. Een regel maakt geen nieuwe stop aan.
+De broncode verwijst naar de activiteit in de gids. Ook alternatieven en eerder afgevallen ideeën staan in deze inventaris. Gebruik de status uit de huidige planning om te bepalen wat zichtbaar is. Een regel maakt geen nieuwe stop aan. Codes met een N zijn in december 2026 toegevoegd. Het kenmerk Hidden gem betekent dat een plek rustiger of minder bekend is, geen garantie dat je er alleen bent.
 
-| bron | dag | titel | type | km | minuten | hulpmiddel | aandachtspunt |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 4 | 1 | Aankomst en transfer | Rust |  |  |  | Houd de aankomst flexibel. |
-| 5 | 2 | Stanley Park Seawall - volledige rondwandeling | Hike | 9.0 | 165 | Buggy ok | Seawall en promenade overlappen. Kies de volledige lus óf segmenten. De totems liggen bij Brockton Point. Controleer omleidingen. |
-| 6 | 2 | Stanley Park Seawall - Coal Harbour naar Brockton Point | Hike | 3.0 | 60 | Buggy ok | Seawall en promenade overlappen. Kies de volledige lus óf segmenten. De totems liggen bij Brockton Point. Controleer omleidingen. |
-| 7 | 2 | Brockton Point Totem Poles en vuurtoren | Uitzichtpunt | 0.7 | 30 | Buggy ok | Seawall en promenade overlappen. Kies de volledige lus óf segmenten. De totems liggen bij Brockton Point. Controleer omleidingen. |
-| 8 | 2 | Prospect Point - Lions Gate Bridge en fjordzicht | Uitzichtpunt | 0.4 | 30 | Buggy ok | Afzonderlijk hoger uitkijkpunt. Reken de klim en verplaatsing vanaf de Seawall mee. |
-| 9 | 2 | Siwash Rock - beroemde zeestapel en kustlijn | Uitzichtpunt | 2.0 | 45 | Buggy ok | Seawall en promenade overlappen. Kies de volledige lus óf segmenten. De totems liggen bij Brockton Point. Controleer omleidingen. |
-| 10 | 2 | Third Beach - zonsondergang en zeegezichten | Strand | 0.6 | 45 | Buggy deels | Seawall en promenade overlappen. Kies de volledige lus óf segmenten. De totems liggen bij Brockton Point. Controleer omleidingen. |
-| 11 | 2 | Lost Lagoon - korte natuurlus | Hike | 1.75 | 39 | Buggy ok |  |
-| 12 | 2 | Beaver Lake - kort regenwoudpad | Hike | 2.0 | 51 | Draagzak |  |
-| 13 | 2 | Coal Harbour promenade en Canada Place waterfront | Hike | 2.5 | 60 | Buggy ok | Seawall en promenade overlappen. Kies de volledige lus óf segmenten. De totems liggen bij Brockton Point. Controleer omleidingen. |
-| 14 | 2 | False Creek Seawall / Granville Island waterfront | Hike | 3.0 | 75 | Buggy ok | Aparte verplaatsing naar False Creek. Past niet vanzelf binnen 10 km wandelen. |
-| 15 | 2 | Queen Elizabeth Park - skyline + North Shore Mountains | Uitzichtpunt | 1.2 | 48 | Buggy ok |  |
-| 16 | 2 | Capilano Suspension Bridge - brug, Cliffwalk en Treetops | Overig | 2.0 | 150 | Draagzak | Geen buggy op de attracties. Gebruik een geschikte drager onder de leuning en volg de parkregels. |
-| 17 | 2 | Lynn Canyon Suspension Bridge - gratis canyonbrug | Hike | 0.7 | 48 | Draagzak | Eén gebied met trappen. Kies de brug met maximaal één verlenging. Draagzak, niet de buggy. |
-| 18 | 2 | Twin Falls Loop - regenwoud en watervallen | Hike | 1.5 | 51 | Draagzak | Eén gebied met trappen. Kies de brug met maximaal één verlenging. Draagzak, niet de buggy. |
-| 19 | 2 | 30 Foot Pool - turquoise rivierpoel | Hike | 2.0 | 60 | Draagzak | Eén gebied met trappen. Kies de brug met maximaal één verlenging. Draagzak, niet de buggy. |
-| 20 | 2 | Cleveland Dam - stuwmeer en Grouse Mountain | Uitzichtpunt | 0.8 | 30 | Buggy ok |  |
-| 21 | 2 | Grouse Mountain Gondola - panorama op Vancouver | Overig | 1.5 | 150 | Buggy deels |  |
-| 22 | 2 | Lighthouse Park - Point Atkinson Lighthouse viewpoint | Hike | 2.5 | 90 | Draagzak |  |
-| 23 | 2 | Juniper Point - open rotskust en skyline | Hike | 2.5 | 90 | Draagzak |  |
-| 24 | 2 | Cypress Mountain lookout - Vancouver panoramafoto | Uitzichtpunt | 0.3 | 30 | Beide |  |
-| 25 | 2 | Quarry Rock - uitzicht op Indian Arm | Hike | 4.0 | 120 | Draagzak |  |
-| 26 | 2 | Spanish Banks / Jericho Beach - skyline en bergen | Strand | 2.0 | 60 | Buggy ok |  |
-| 27 | 3 | Camper ophalen - kinderstoel, inspectie en boodschappen | Rit |  |  |  |  |
-| 28 | 3 | Rit naar BC Ferries Tsawwassen terminal | Rit |  |  |  |  |
-| 29 | 3 | BC Ferries Tsawwassen - Swartz Bay / Gulf Islands | Ferry |  |  |  |  |
-| 30 | 3 | Scenic ferry crossing - eilandjes en zeegezichten | Uitzichtpunt | 0.0 | 0 | Beide | Uitzicht tijdens de overtocht, zonder extra reistijd. |
-| 31 | 3 | Swartz Bay / noordelijke Saanich Peninsula panoramas | Uitzichtpunt | 0.0 | 15 | Beide |  |
-| 32 | 3 | Sidney Waterfront Walkway - marina en kust | Hike | 2.0 | 45 | Buggy ok |  |
-| 33 | 3 | Island View Beach - kustpad en Gulf Islands | Strand | 1.8 | 42 | Buggy deels |  |
-| 34 | 3 | Butchart Gardens - Sunken Garden en Japanese Garden | Overig | 2.0 | 150 | Buggy ok | Alleen bij ruime tijd tussen aankomst in Swartz Bay en de camping. |
-| 35 | 3 | Tod Inlet - rustige bos- en waterwandeling | Hike | 2.5 | 60 | Draagzak |  |
-| 36 | 3 | Rit naar Salish Seaside RV Haven / Victoria | Rit |  |  |  |  |
-| 37 | 3 | Salish Seaside waterkant - haven bij avondlicht | Uitzichtpunt | 0.6 | 24 | Buggy ok |  |
-| 38 | 4 | Inner Harbour promenade - Empress en Parliament Buildings | Hike | 2.0 | 60 | Buggy ok |  |
-| 39 | 4 | Songhees / Westsong Walkway - havenpanorama | Hike | 3.0 | 75 | Buggy ok |  |
-| 40 | 4 | Fishermans Wharf - kleurrijke drijvende huisjes | Uitzichtpunt | 0.8 | 30 | Buggy ok |  |
-| 41 | 4 | Ogden Point Breakwater - lange pier over zee | Hike | 1.8 | 48 | Buggy ok |  |
-| 42 | 4 | Dallas Road waterfront - Pacific en Olympic Mountains | Hike | 3.0 | 72 | Buggy ok |  |
-| 43 | 4 | Clover Point - open kust en bergen | Uitzichtpunt | 0.5 | 21 | Buggy ok |  |
-| 44 | 4 | Beacon Hill Park - vijvers, bos en kust | Hike | 2.5 | 60 | Buggy ok |  |
-| 45 | 4 | Gonzales Observatory / Gonzales Hill panorama | Uitzichtpunt | 0.6 | 30 | Draagzak |  |
-| 46 | 4 | Willows Beach - licht strand en eilandpanorama | Strand | 1.3 | 42 | Buggy deels |  |
-| 47 | 4 | Cattle Point - rotsige kust en Salish Sea | Uitzichtpunt | 0.6 | 24 | Draagzak |  |
-| 48 | 4 | Mount Tolmie - 360 graden panorama Victoria | Uitzichtpunt | 1.5 | 45 | Draagzak | Neem geen toegang voor een grote camper aan. Eerst wegstatus, keerplek en parkeren bevestigen. |
-| 49 | 4 | PKOLS / Mount Douglas summit viewpoint | Uitzichtpunt | 1.5 | 45 | Draagzak | Neem geen toegang voor een grote camper aan. Eerst wegstatus, keerplek en parkeren bevestigen. |
-| 50 | 4 | Whale watching - overdekte/semi-overdekte boot | Wildlife | 0.0 | 210 | Beide | Controleer het leeftijdsbeleid voor het gekozen boottype. Vraag vóór betaling een passend vest op gewicht en een beschutte zitplaats. Kies één walvistocht voor de reis. |
-| 51 | 4 | Fisgard Lighthouse en Fort Rodd Hill - fotogenieke vuurtoren | Hike | 1.5 | 78 | Buggy deels |  |
-| 52 | 4 | Esquimalt Lagoon - driftwood kust en bergen | Strand | 1.5 | 48 | Buggy deels |  |
-| 53 | 4 | East Sooke Aylard Farm - zakstrand en regenwoud | Hike | 0.6 | 42 | Draagzak | Aylard Farm als korte heen-en-terugvariant. De lange Coast Trail is met drager en één voertuig geen goede keuze. |
-| 54 | 4 | East Sooke Creyke Point - rotskust en zeegezichten | Hike | 2.5 | 90 | Draagzak | Aylard Farm als korte heen-en-terugvariant. De lange Coast Trail is met drager en één voertuig geen goede keuze. |
-| 55 | 4 | East Sooke Coast Trail - ruige lange kustroute | Hike | 10.0 | 360 |  | Aylard Farm als korte heen-en-terugvariant. De lange Coast Trail is met drager en één voertuig geen goede keuze. |
-| 56 | 4 | Sooke Potholes - rotsbaden en rivier | Hike | 1.5 | 54 | Draagzak |  |
-| 57 | 4 | Wittys Lagoon - Sitting Lady Falls en kust | Hike | 2.5 | 72 | Draagzak |  |
-| 58 | 5 | Highway 1 en 4 via Nanaimo, Port Alberni en Pacific Rim | Rit |  |  |  |  |
-| 59 | 5 | Goldstream River & old-growth bos - korte daggebruikwandeling | Hike | 1.0 | 30 | Buggy deels |  |
-| 60 | 5 | Niagara Falls Goldstream - alleen indien trail heropend | Waterval | 0.0 | 0 |  | Heropening van de toegangsroute niet vastgesteld. Controleer parkberichten, anders overslaan. |
-| 61 | 5 | Malahat SkyWalk - TreeWalk en spiraaltoren | Uitzichtpunt | 1.5 | 90 | Buggy ok | Er is camperparking. Kies dit als hoofdstop onderweg om voldoende tijd te houden voor Highway 4. |
-| 62 | 5 | Kinsol Trestle - hoge houten spoorbrug | Hike | 2.4 | 75 | Buggy ok |  |
-| 63 | 5 | Cowichan Bay estuarium en kustpanorama | Uitzichtpunt | 0.5 | 30 | Beide |  |
-| 64 | 5 | Taylor River Rest Area - turquoise rivier en lunchstop | Uitzichtpunt | 0.3 | 30 | Beide |  |
-| 65 | 5 | Bergbos en Highway 4 panorama - veilige pull-out | Uitzichtpunt | 0.0 | 12 | Beide |  |
-| 66 | 5 | Green Point - strandtoegang en zonsondergang | Strand | 1.0 | 45 | Draagzak |  |
-| 67 | 6 | Rit langs Pacific Rim Junction naar Ucluelet | Rit |  |  |  |  |
-| 68 | 6 | Lighthouse Loop - volledige kustlus langs Amphitrite Lighthouse | Hike | 2.6 | 75 | Buggy deels | De vuurtoren valt binnen de Lighthouse Loop van 2,6 km. De smalle Bog Loop is een extra lus en ongeschikt voor de buggy. |
-| 69 | 6 | Amphitrite Lighthouse - fotostop vanaf officiële trail | Uitzichtpunt | 0.3 | 15 | Buggy deels | De vuurtoren valt binnen de Lighthouse Loop van 2,6 km. De smalle Bog Loop is een extra lus en ongeschikt voor de buggy. |
-| 70 | 6 | Terrace Beach Interpretive Trail en beschut strand | Hike | 1.0 | 30 | Draagzak |  |
-| 71 | 6 | Bog Interpretive Loop - mini regenwoudlus | Hike | 0.3 | 12 | Buggy deels | De vuurtoren valt binnen de Lighthouse Loop van 2,6 km. De smalle Bog Loop is een extra lus en ongeschikt voor de buggy. |
-| 72 | 6 | Spring Cove Mudflats Interpretive Trail | Hike | 0.8 | 24 | Draagzak |  |
-| 73 | 6 | Big Beach - kustrotsen, getijden en zonsondergang | Strand | 0.8 | 45 | Draagzak |  |
-| 74 | 6 | Artist Loops - korte selectie uitzichtdecks | Hike | 2.0 | 60 | Draagzak | Brown’s Beach is een ingang. Kies korte óf volledige Artist Loops en tel alleen werkelijk gelopen extra stukken. |
-| 75 | 6 | Artist Loops - volledige sectie heen en terug | Hike | 5.5 | 150 | Draagzak | Brown’s Beach is een ingang. Kies korte óf volledige Artist Loops en tel alleen werkelijk gelopen extra stukken. |
-| 76 | 6 | Ancient Cedars Loop - reusachtige oude ceders | Hike | 0.9 | 30 | Draagzak | Brown’s Beach is een ingang. Kies korte óf volledige Artist Loops en tel alleen werkelijk gelopen extra stukken. |
-| 77 | 6 | Rocky Bluffs - verlenging langs oceaankliffen | Hike | 2.5 | 75 | Draagzak | Brown’s Beach is een ingang. Kies korte óf volledige Artist Loops en tel alleen werkelijk gelopen extra stukken. |
-| 78 | 6 | Little Beach - kleine beschutte baai | Strand | 0.5 | 30 | Draagzak |  |
-| 79 | 6 | Florencia Bay South via Willowbrae Trail | Hike | 2.8 | 90 | Draagzak | Geen camperparking bij Willowbrae. Alleen met passend ander vervoer en een open pad overwegen. |
-| 80 | 6 | Halfmoon Bay - afgelegen strand door oerbos | Hike | 3.6 | 120 | Draagzak | Geen camperparking bij Willowbrae. Alleen met passend ander vervoer en een open pad overwegen. |
-| 81 | 6 | Ucluelet Aquarium - lokale zeedieren | Overig | 0.0 | 60 | Buggy ok |  |
-| 82 | 6 | Brown’s Beach - toegang Wild Pacific Artist Loops | Strand | 0.5 | 24 | Draagzak | Brown’s Beach is een ingang. Kies korte óf volledige Artist Loops en tel alleen werkelijk gelopen extra stukken. |
-| 83 | 7 | Pacific Rim Highway naar Tofino | Rit |  |  |  | Gebruik de actuele route naar de kust. |
-| 84 | 7 | Radar Hill - panorama kust, bergen en bos | Uitzichtpunt | 1.0 | 30 | Draagzak |  |
-| 85 | 7 | Cox Bay - grote golven, rotsen en surfstrand | Strand | 1.5 | 60 | Draagzak | Beide strandopgangen horen bij Cox Bay. Kies één legale parkeerplek. Blijf op het strand en laat de onofficiële klim achterwege. |
-| 86 | 7 | Cox Bay zuidelijke strandpunt (Maltby Road) - driftwood | Uitzichtpunt | 0.8 | 30 | Draagzak | Beide strandopgangen horen bij Cox Bay. Kies één legale parkeerplek. Blijf op het strand en laat de onofficiële klim achterwege. |
-| 87 | 7 | Cox Bay Lookout - onofficieel panoramapunt | Hike | 2.7 | 90 | Draagzak | Beide strandopgangen horen bij Cox Bay. Kies één legale parkeerplek. Blijf op het strand en laat de onofficiële klim achterwege. |
-| 88 | 7 | South Chesterman Beach - zandvlakte en rotseilandjes | Strand | 2.0 | 60 | Draagzak | Noord en zuid zijn delen van hetzelfde strand. Let op opkomend water en gebruik één toegang. |
-| 89 | 7 | North Chesterman Beach - tombolo en uitzicht op Frank Island | Strand | 2.0 | 60 | Draagzak | Noord en zuid zijn delen van hetzelfde strand. Let op opkomend water en gebruik één toegang. |
-| 90 | 7 | NaaWayaSum Coastal Indigenous Gardens (vroeger Botanical Gardens) | Hike | 1.5 | 60 | Draagzak |  |
-| 91 | 7 | tinwis Beach bij Crystal Cove - rustig strand en zonsondergang | Strand | 1.0 | 45 | Buggy deels | De overnachtingsplek in Tofino is nog een keuze. Controleer de toegangsroute en parkeerplek vanaf de gekozen camping. |
-| 92 | 8 | Walvissen spotten - overdekte cabin cruiser | Wildlife | 0.0 | 180 | Beide | Controleer de specifieke cabin cruiser, leeftijd, gewicht, reddingsvest en vaartijd. Beren per boot bij laagwater is een alternatief voor een tweede walvistocht. |
-| 93 | 8 | Big Tree Trail - Meares Island (watertaxi) | Hike | 2.4 | 180 | Draagzak | Controleer bootregels en getijden. |
-| 94 | 8 | Rainforest Trail A + B (beide lussen) | Hike | 6.0 | 120 | Draagzak | Geen RV-parking bij de lussen. Per richting 2 km vanaf Combers. Kies A, B of beide. Tel de aanloop één keer per richting. |
-| 95 | 8 | Rainforest Trail A alleen (met RV-aanloop) | Hike | 5.0 | 90 | Draagzak | Geen RV-parking bij de lussen. Per richting 2 km vanaf Combers. Kies A, B of beide. Tel de aanloop één keer per richting. |
-| 96 | 8 | Rainforest Trail B alleen (met RV-aanloop) | Hike | 5.0 | 90 | Draagzak | Geen RV-parking bij de lussen. Per richting 2 km vanaf Combers. Kies A, B of beide. Tel de aanloop één keer per richting. |
-| 97 | 8 | Long Beach / Incinerator Rock - strandwandeling | Strand | 2.0 | 60 | Draagzak |  |
-| 98 | 8 | Combers Beach Trail en strand | Hike | 1.0 | 45 | Draagzak | Controleer de strandtoegang en lokale waarschuwingen op het bordenpaneel. |
-| 99 | 8 | Wickaninnish Beach + Kwisitis viewpoint | Strand | 1.0 | 45 | Beide | Eén cluster vanaf Kwisitis. Geen RV bij Florencia Bay North. Check onderhoud en beperkingen op Nuu-chah-nulth. |
-| 100 | 8 | South Beach Trail (retour) | Hike | 1.6 | 45 | Draagzak | Eén cluster vanaf Kwisitis. Geen RV bij Florencia Bay North. Check onderhoud en beperkingen op Nuu-chah-nulth. |
-| 101 | 8 | Nuu-chah-nulth Trail (volledig retour) | Hike | 5.0 | 120 | Draagzak | Eén cluster vanaf Kwisitis. Geen RV bij Florencia Bay North. Check onderhoud en beperkingen op Nuu-chah-nulth. |
-| 102 | 8 | Tonquin Trail naar Tonquin Beach | Hike | 1.6 | 45 | Draagzak | Tonquin is het basistraject. Voeg bij verlenging uitsluitend het extra deel toe. |
-| 103 | 8 | Tonquin Trail verlengen naar Middle / Third Beach | Hike | 4.0 | 105 | Draagzak | Tonquin is het basistraject. Voeg bij verlenging uitsluitend het extra deel toe. |
-| 104 | 8 | Multi-use pathway - kort segment bos en kust | Hike | 3.0 | 60 | Buggy ok |  |
-| 105 | 8 | Bear watching - overdekte boot door inlets | Wildlife | 0.0 | 180 | Beide | Controleer de specifieke cabin cruiser, leeftijd, gewicht, reddingsvest en vaartijd. Beren per boot bij laagwater is een alternatief voor een tweede walvistocht. |
-| 106 | 8 | Shorepine Bog Trail - broccoli forest | Hike | 0.8 | 30 | Draagzak | Beperkte toegang en geen RV-parking in het laatste parkbericht. Laat dit geen vanzelfsprekende buggystop zijn. |
-| 107 | 8 | Hot Springs Cove / Nism̓aakqin Park - boot en thermale bronnen | Overig | 2.0 | 360 | Draagzak | Controleer bootregels en getijden. |
-| 108 | 8 | Schooner Cove Trail | Hike | 0.0 | 0 |  | Parkbericht vermeldt gesloten tot nader bericht. Alleen heroverwegen na formele heropening. |
-| 109 | 8 | Florencia Bay North - afgelegen strand aan het regenwoud | Strand | 5.0 | 120 | Draagzak | Eén cluster vanaf Kwisitis. Geen RV bij Florencia Bay North. Check onderhoud en beperkingen op Nuu-chah-nulth. |
-| 110 | 9 | Highway 4 via Kennedy Lake, Port Alberni en Cathedral Grove | Rit |  |  |  |  |
-| 111 | 9 | Kennedy Lake - panorama en picknick | Uitzichtpunt | 0.0 | 30 | Beide |  |
-| 112 | 9 | Wally Creek - turquoise rotspoelen | Uitzichtpunt | 0.4 | 30 | Draagzak | Alleen bij een legale parkeerplek, duidelijke toegang en veilig pad. Vermijd gladde rotsen en de waterlijn. |
-| 113 | 9 | Kakawin Petroglyphs - korte oevertrail | Hike | 1.0 | 45 | Draagzak | Eén pauze bij Sproat Lake met optioneel een korte wandeling naar de rotstekeningen. |
-| 114 | 9 | Sproat Lake - strand en picknick | Strand | 0.5 | 30 | Beide | Eén pauze bij Sproat Lake met optioneel een korte wandeling naar de rotstekeningen. |
-| 115 | 9 | Cathedral Grove South - eeuwenoude Douglas-firs | Hike | 0.6 | 30 | Draagzak | Kies één zijde van de drukke Highway 4. Alleen bij een legale, ruime parkeerplek. Geen ongeplande oversteek. |
-| 116 | 9 | Cathedral Grove North - western red cedars | Hike | 0.6 | 30 | Draagzak | Kies één zijde van de drukke Highway 4. Alleen bij een legale, ruime parkeerplek. Geen ongeplande oversteek. |
-| 117 | 9 | Cameron Lake day-use uitzicht | Uitzichtpunt | 0.0 | 18 | Beide |  |
-| 118 | 9 | Upper en Lower Qualicum Falls - korte lus | Hike | 2.0 | 60 | Draagzak | Kies één watervalpark. Little Qualicum past het beste op de doorgaande route. |
-| 119 | 9 | Englishman River Falls - canyon en bruggen | Hike | 1.5 | 45 | Draagzak | Kies één watervalpark. Little Qualicum past het beste op de doorgaande route. |
-| 120 | 9 | Rathtrevor Beach - getijdenvlakte en bos | Strand | 2.0 | 60 | Beide |  |
-| 121 | 9 | Parksville Beach / Surfside - rust en zonsondergang | Strand | 1.0 | 45 | Beide | Surfside vraagt een langer verblijf. De voorgestelde camping bij Parksville is Rathtrevor Beach. |
-| 122 | 9 | Coombs Old Country Market - korte pauze | Overig | 0.0 | 30 | Beide |  |
-| 123 | 9 | Hole in the Wall - fotogenieke opening in rotswand | Hike | 1.5 | 45 | Draagzak | Alleen bij een legale parkeerplek, duidelijke toegang en veilig pad. Vermijd gladde rotsen en de waterlijn. |
-| 124 | 10 | Parksville naar ferry Departure Bay | Rit |  |  |  |  |
-| 125 | 10 | BC Ferries Departure Bay - Horseshoe Bay | Ferry |  |  |  |  |
-| 126 | 10 | Sea-to-Sky Highway 99 naar Whistler | Rit |  |  |  |  |
-| 127 | 10 | Porteau Cove - Howe Sound | Uitzichtpunt | 0.0 | 18 | Beide |  |
-| 128 | 10 | Shannon Falls viewpoint | Waterval | 0.6 | 30 | Beide |  |
-| 129 | 10 | Sea to Sky Gondola - panorama en Sky Pilot Suspension Bridge | Overig | 0.0 | 150 | Draagzak | Buggy kan mee in de gondel. Kies bij vrij zicht en voldoende tijd. Controleer het RV-vak vóór het oprijden. |
-| 130 | 10 | Brandywine Falls viewpoint | Waterval | 1.3 | 36 | Draagzak |  |
-| 131 | 10 | Whistler Train Wreck via hangbrug | Hike | 2.6 | 75 | Draagzak |  |
-| 132 | 10 | Tantalus Range / gletsjerpanorama vanaf veilige Hwy 99 pull-out | Uitzichtpunt | 0.0 | 15 | Beide | De bron beschrijft een wandelroute en bewijst geen parkeervak bij de weg. Alleen stoppen bij legale ruime uitwijkplaats. |
-| 133 | 10 | Stawamus Chief - iconische granieten berg vanuit vallei | Uitzichtpunt | 0.0 | 15 | Beide | Kies het uitzicht vanuit het dal. |
-| 134 | 10 | Stawamus Chief summit trail - iconische top, niet met baby | Hike | 6.0 | 240 | Draagzak | Vermijd ladders en kettingen met een kind. |
-| 135 | 10 | Alexander Falls - gemakkelijk watervaluitzicht | Waterval | 0.2 | 30 | Beide |  |
-| 136 | 11 | Whistler Mountain + PEAK 2 PEAK sightseeing | Overig | 0.0 | 180 | Draagzak | Controleer de opening van de gondel en de wandelpaden afzonderlijk. |
-| 137 | 11 | Korte alpine wandeling (alleen sneeuwvrij) | Hike | 1.5 | 45 | Draagzak | Controleer de opening van de gondel en de wandelpaden afzonderlijk. |
-| 138 | 11 | Snow Walls en uitzicht op sneeuwvelden | Overig | 0.0 | 30 | Draagzak | Controleer de opening van de gondel en de wandelpaden afzonderlijk. |
-| 139 | 11 | Cloudraker Skybridge / Peak zone | Uitzichtpunt | 0.0 | 30 | Draagzak | Controleer lengtevereisten en regels voor dragers. |
-| 140 | 11 | Lost Lake - bos en meerlus | Hike | 4.0 | 90 | Draagzak |  |
-| 141 | 11 | Alta Lake / Valley Trail - korte oeverwandeling | Hike | 2.0 | 45 | Buggy ok |  |
-| 142 | 11 | Green Lake uitzicht / fotostop | Uitzichtpunt | 0.0 | 15 | Beide |  |
-| 143 | 11 | Garibaldi Lake - beroemde turquoise bergmeerhike, niet geschikt | Hike | 18.0 | 420 |  | Lange steile bergwandeling met kans op sneeuw. Bewaar als inspiratie voor later. |
-| 144 | 11 | Cheakamus Lake - turquoise meer via ruwe toegangsweg | Hike | 7.0 | 150 | Draagzak | Geen vaste keuze met de huurcamper. Controleer het wegtype, de huurvoorwaarden en de mogelijkheid om te keren. |
-| 145 | 11 | Ancient Cedars Whistler - gigantische bomen, gravel road | Hike | 5.0 | 150 | Draagzak | Geen vaste keuze met de huurcamper. Controleer het wegtype, de huurvoorwaarden en de mogelijkheid om te keren. |
-| 146 | 11 | Wedgemount Lake - iconisch alpien meer, zeer zware hike | Hike | 14.0 | 480 |  | Lange steile bergwandeling met kans op sneeuw. Bewaar als inspiratie voor later. |
-| 147 | 11 | Rainbow Falls - compacte bos- en watervalhike | Hike | 2.0 | 60 | Draagzak |  |
-| 148 | 12 | Highway 99 via Pemberton, Duffey Lake en Lillooet | Rit |  |  |  |  |
-| 149 | 12 | Nairn Falls Trail | Hike | 3.0 | 75 | Draagzak | Circa 3 km retour vanaf de day-useparking. Draagzak en afstand houden van steile rivieroevers. |
-| 150 | 12 | One Mile Lake Loop | Hike | 1.5 | 30 | Buggy ok |  |
-| 151 | 12 | Mount Currie en Pemberton Valley uitzicht | Uitzichtpunt | 0.0 | 12 | Beide |  |
-| 152 | 12 | Lower Joffre Lake | Hike | 0.4 | 18 | Draagzak |  |
-| 153 | 12 | Middle Joffre Lake (retour vanaf parkeerplaats) | Hike | 6.0 | 180 | Draagzak |  |
-| 154 | 12 | Upper Joffre Lake (retour vanaf parkeerplaats) | Hike | 8.0 | 270 | Draagzak |  |
-| 155 | 12 | Shadow Lake - korte natuurstop | Uitzichtpunt | 0.0 | 18 | Draagzak |  |
-| 156 | 12 | Duffey Lake / Mount Rohr panoramas | Uitzichtpunt | 0.0 | 24 | Beide |  |
-| 157 | 12 | Seton Lake Hairpin Lookout | Hike | 1.2 | 45 | Draagzak | Kies een officieel uitzicht of de picknickplaats. Vermijd de onbeschermde haarspeldbocht. De algemene BC Hydro-link is geen parkeerbewijs. |
-| 158 | 12 | Seton Lake officieel uitzichtpunt (BC Hydro) | Uitzichtpunt | 0.0 | 18 | Beide | Kies een officieel uitzicht of de picknickplaats. Vermijd de onbeschermde haarspeldbocht. De algemene BC Hydro-link is geen parkeerbewijs. |
-| 159 | 12 | Naxwit Picnic Area - rivier en kliffen | Overig | 0.0 | 30 | Beide | Kies een officieel uitzicht of de picknickplaats. Vermijd de onbeschermde haarspeldbocht. De algemene BC Hydro-link is geen parkeerbewijs. |
-| 160 | 12 | Seton Lake Beach / oever | Uitzichtpunt | 0.0 | 30 | Beide | Kies een officieel uitzicht of de picknickplaats. Vermijd de onbeschermde haarspeldbocht. De algemene BC Hydro-link is geen parkeerbewijs. |
-| 161 | 12 | Pavilion Lake fotostop | Uitzichtpunt | 0.0 | 15 | Beide | Crown Lake ligt in Marble Canyon. Kies één pauze langs deze weg. |
-| 162 | 12 | Crown Lake en korte watervalwandeling | Hike | 1.0 | 45 | Draagzak | Crown Lake ligt in Marble Canyon. Kies één pauze langs deze weg. |
-| 163 | 12 | Lillooet Lake / Cayoosh Creek - bergmeer onderweg | Uitzichtpunt | 0.0 | 15 | Beide | De naam combineert verschillende locaties. Controleer een concreet uitkijkpunt vóór vertrek. |
-| 169 | 13 | Rit via Kamloops naar Clearwater / Wells Gray | Rit |  |  |  |  |
-| 170 | 14 | Watervallen en hikes (invullen) | Hike |  |  |  |  |
-| 171 | 15 | Watervallen en hikes (invullen) | Hike |  |  |  |  |
-| 172 | 16 | Rit naar Jasper | Rit |  |  |  |  |
-| 173 | 20 | Gedeelte Icefields Parkway (niet te ver) | Rit |  |  |  |  |
-| 174 | 21 | Icefields Parkway, vroeg vertrekken | Rit |  |  |  |  |
-| 175 | 22 | Rit naar Lake Louise/Banff | Rit |  |  |  |  |
-| 176 | 23 | Johnston Canyon | Hike |  |  |  | Kies één variant en voorkom overlap met de shuttle. |
-| 177 | 27 | Rit Banff naar Yoho/Field/Golden | Rit |  |  |  |  |
-| 178 | 28 | Takakkaw Falls | Waterval |  |  |  | Yoho Valley Road vereist achteruit manoeuvreren boven 7 m. Overweeg ander vervoer of kies Emerald Lake. |
-| 179 | 29 | Glacier National Park (tussenstop) | Overig |  |  |  |  |
-| 180 | 31 | Crazy Creek Waterfall & Suspension Bridge | Waterval |  |  |  | Reserve op de rijdag. Verifieer openingstijden en toegang tot de brug vooraf. |
-| 181 | 32 | Scenic rit via Kaleden naar Manning Park | Rit |  |  |  |  |
-| 182 | 34 | Rit naar verhuurstation Abbotsford | Rit |  |  |  |  |
-| 183 | 34 | Camper inleveren | Overig |  |  |  |  |
-| V1 | 13 | Spahats Creek Falls | Waterval |  |  | Draagzak | Korte boswandeling naar het platform. Reken 30–45 minuten inclusief foto’s. Logisch vóór de camping op de heenweg. |
-| V2 | 14 | Helmcken Falls · hoofdplatform | Waterval |  |  | Draagzak | Geef het uitzicht 30–45 minuten. De 8 km lange South Rim Trail is een apart programma. |
-| V3 | 14 | Dawson Falls | Waterval |  |  | Draagzak | Vanaf de korte toegang aan de parkweg. Plan circa 45–60 minuten en blijf op de officiële uitkijkplaatsen. |
-| V4 | 15 | Moul Falls · bovenste uitzicht | Waterval |  |  | Draagzak | Alleen tot een veilig uitzichtpunt bij droge ondergrond. Check de actuele toegang bij het bezoekerscentrum. |
-| V5 | 16 | Rearguard Falls | Waterval |  |  | Draagzak | Langs Highway 16. Blijf op het platform, het terrein loopt steil af naar de rivier. |
-| V6 | 16 | Mount Robson · bezoekerscentrum | Uitzichtpunt |  |  | Beide | Kies bij helder zicht deze pauze in plaats van nóg een waterval. Controleer parkeren en actuele openstelling. |
-| V7 | 17 | Maligne Lake Cruise · Spirit Island | Excursie |  |  |  | Neem de klassieke vaart als de fotostop volstaat. Vraag expliciet naar de babyplaats, vestmaat en omboeken. Reserveer vooraf zodra de kalender open is. |
-| V8 | 17 | Medicine Lake | Uitzichtpunt |  |  | Draagzak | Korte stop op de Maligne Lake Road. Alleen vanuit een geschikt parkeervak, zonder extra tijdsdruk vóór de boot. |
-| V9 | 18 | Valley of the Five Lakes · korte lus | Hike | 4.5 | 120 | Draagzak | Circa 4,5 km, 66 m stijgen en dalen volgens de parkgids. Reken met kind en foto’s ruimer dan twee uur. Controleer de route na herstelwerk. |
-| V10 | 19 | Pyramid Island via Jasper Transit | Hike |  |  | Draagzak | Circa 1 km lopen per richting vanaf Pyramid Lake Resort. Gebruik openbaar vervoer. Volg de beperkingen vanaf het resort en op Pyramid Beach Road. |
-| V11 | 19 | Maligne Canyon | Hike |  |  | Draagzak | Gesloten volgens het herstelbericht. Zonder formele heropening geen tijd reserveren. |
-| V12 | 19 | Mount Edith Cavell | Uitzichtpunt |  |  | Draagzak | Zelfs bij heropening van de weg valt de camper boven de 7,5 m-grens. Alleen met goedgekeurd alternatief vervoer. |
-| V13 | 20 | Athabasca Falls | Waterval |  |  | Draagzak | Beperkte RV-vakken. Volg de aangelegde paden en keer bij drukte om voor de smalle delen. |
-| V14 | 20 | Sunwapta Falls | Waterval |  |  | Draagzak | Parks Canada raadt grote campers hier af vanwege de parkeerplaats. Geen vaste stop. |
-| V15 | 21 | Columbia Icefield Centre · gletsjerzicht | Uitzichtpunt |  |  | Beide | Neem het uitzicht vanaf het centrum als basis. Houd afstand van ijs en afzettingen. Voor de excursie gelden aparte tickets. |
-| V16 | 21 | Columbia Icefield Adventure | Excursie |  |  |  | Alleen na verificatie van kinderzitplaats, transfers, weersomstandigheden en annulering. Omkeerbaar boeken heeft de voorkeur. |
-| V17 | 22 | Mistaya Canyon | Hike |  |  | Draagzak | Korte stop als het droog is. Blijf op het pad en de brug, niet op de rotsplaten aan het water. |
-| V18 | 22 | Peyto Lake · Bow Summit | Uitzichtpunt |  |  | Draagzak | Vanaf de reguliere parking omhoog naar het platform. De korte toegankelijke variant boven is voor speciale voertuigen en bussen. |
-| V19 | 22 | Bow Lake | Uitzichtpunt |  |  | Draagzak | Oeverstop op weg naar Lake Louise. Geef prioriteit aan het panorama en houd de lange gletsjerwandeling buiten dit blok. |
-| V20 | 23 | Moraine Lake · korte oeverwandeling | Hike |  |  | Draagzak | Met gereserveerde shuttle. Combineer de meren via de Lake Connector. Kies de oever bij natte treden, drukte of vermoeidheid. |
-| V21 | 23 | Lake Louise · oever en uitzicht op Victoria Glacier | Hike |  |  | Beide | Een grote camper hoort bij het Park and Ride, niet aan de oever. Keer naar wens om en controleer de laatste terugrit. |
-| V22 | 23 | Lake Agnes Tea House | Hike |  |  | Draagzak | Iconische klim als bewust alternatief voor een dag met twee meren. Controleer sneeuw en actuele trailcondities. |
-| V23 | 25 | Lake Minnewanka en Two Jack Lake | Uitzichtpunt |  |  | Beide | Twee korte oeverstops op één route. Alleen combineren bij ruime parkeerplekken. Reserveer de dag als hersteloptie voor een gemiste shuttle. |
-| V24 | 26 | Bow Falls en Bow River | Waterval |  |  | Beide | Korte stadswandeling, begin op een vlak gedeelte. Met vervoer vanaf Tunnel Mountain kan de camper blijven staan. |
-| V25 | 27 | Natural Bridge | Uitzichtpunt |  |  | Draagzak | Korte stop aan de weg naar Emerald Lake. Blijf achter de afzetting en op het uitzichtpunt. |
-| V26 | 27 | Emerald Lake · oever of één lus | Hike | 5.2 |  | Draagzak | 5,2 km voor de hele lus. Voor een korte versie vanaf de brug over de oever heen en terug. Kies één variant. |
-| V27 | 28 | Lake O’Hara · dagbus | Excursie |  |  | Draagzak |  |
-| V28 | 29 | Meeting of the Waters | Hike |  |  | Draagzak | Controleer de gemarkeerde aanloop vanaf de camping. Kies een korte route naar de samenvloeiing bij open pad. |
-| V29 | 29 | Balu Pass | Hike | 12.8 | 240 | Draagzak | Rogers Pass Discovery Centre. 780 m hoogteverschil, steile stukken en mogelijke sneeuw. Meer dan de wandelrichtlijn op een transferdag. |
-| V30 | 30 | Hemlock Grove Boardwalk | Hike | 0.35 |  | Beide | Korte lus door oud bos. Check openstelling na winter en onderhoud voordat je afslaat. |
-| V31 | 30 | Meadows in the Sky Parkway | Uitzichtpunt |  |  |  | Bij een lang voertuig een shuttle overwegen. Controleer sneeuwgrens en toegestane lengte bij de poort. |
-| V32 | 31 | Okanagan Lake · strand bij South | Strand |  |  | Beide | Vroege aankomst voor een rustige middag bij het water. Kies North als een ruimere plek belangrijker is. |
-| V33 | 32 | Myra Canyon · gehuurde fietskar | Excursie |  |  |  | Controleer de minimumleeftijd bij de aanbieder. De aanrijweg heeft 8 km gravel. Een wandeling is een apart alternatief bij goedgekeurd vervoer. |
-| V34 | 33 | Lightning Lake · oever vanaf de dagparking | Hike |  |  | Draagzak | Kies zelf een keerpunt in plaats van de hele lus. Laat genoeg tijd over voor inpakken en de inleverrit. |
+| bron | dag | titel | type | km | minuten | hulpmiddel | kenmerk | waarom | aandachtspunt |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 4 | 1 | Aankomst en transfer | Rust |  |  |  |  |  | Houd de aankomst flexibel. |
+| 5 | 2 | Stanley Park Seawall - volledige rondwandeling | Hike | 9.0 | 165 | Buggy ok |  |  | Seawall en promenade overlappen. Kies de volledige lus óf segmenten. De totems liggen bij Brockton Point. Controleer omleidingen. |
+| 6 | 2 | Stanley Park Seawall - Coal Harbour naar Brockton Point | Hike | 3.0 | 60 | Buggy ok | Wow | Langs het water met bos aan de ene kant en de skyline aan de andere. | Seawall en promenade overlappen. Kies de volledige lus óf segmenten. De totems liggen bij Brockton Point. Controleer omleidingen. |
+| 7 | 2 | Brockton Point Totem Poles en vuurtoren | Uitzichtpunt | 0.7 | 30 | Buggy ok | Wow | Kleurige totempalen vlak bij een rood-witte vuurtoren. | Seawall en promenade overlappen. Kies de volledige lus óf segmenten. De totems liggen bij Brockton Point. Controleer omleidingen. |
+| 8 | 2 | Prospect Point - Lions Gate Bridge en fjordzicht | Uitzichtpunt | 0.4 | 30 | Buggy ok |  |  | Afzonderlijk hoger uitkijkpunt. Reken de klim en verplaatsing vanaf de Seawall mee. |
+| 9 | 2 | Siwash Rock - beroemde zeestapel en kustlijn | Uitzichtpunt | 2.0 | 45 | Buggy ok | Wow | Rots in zee met een boom erbovenop, langs een vlak pad. | Seawall en promenade overlappen. Kies de volledige lus óf segmenten. De totems liggen bij Brockton Point. Controleer omleidingen. |
+| 10 | 2 | Third Beach - zonsondergang en zeegezichten | Strand | 0.6 | 45 | Buggy deels | Voor kinderen | Zandstrand onder hoge bomen met de zon die in zee zakt. | Seawall en promenade overlappen. Kies de volledige lus óf segmenten. De totems liggen bij Brockton Point. Controleer omleidingen. |
+| 11 | 2 | Lost Lagoon - korte natuurlus | Hike | 1.75 | 39 | Buggy ok |  |  |  |
+| 12 | 2 | Beaver Lake - kort regenwoudpad | Hike | 2.0 | 51 | Draagzak | Hidden gem | Stil meer vol waterlelies midden in Stanley Park. |  |
+| 13 | 2 | Coal Harbour promenade en Canada Place waterfront | Hike | 2.5 | 60 | Buggy ok |  |  | Seawall en promenade overlappen. Kies de volledige lus óf segmenten. De totems liggen bij Brockton Point. Controleer omleidingen. |
+| 14 | 2 | False Creek Seawall / Granville Island waterfront | Hike | 3.0 | 75 | Buggy ok |  |  | Aparte verplaatsing naar False Creek. Past niet vanzelf binnen 10 km wandelen. |
+| 15 | 2 | Queen Elizabeth Park - skyline + North Shore Mountains | Uitzichtpunt | 1.2 | 48 | Buggy ok |  |  |  |
+| 16 | 2 | Capilano Suspension Bridge - brug, Cliffwalk en Treetops | Overig | 2.0 | 150 | Draagzak | Wow | Hangbrug van 137 meter lang, hoog boven een kloof met regenwoud. | Geen buggy op de attracties. Gebruik een geschikte drager onder de leuning en volg de parkregels. |
+| 17 | 2 | Lynn Canyon Suspension Bridge - gratis canyonbrug | Hike | 0.7 | 48 | Draagzak | Wow, Hidden gem | Gratis hangbrug boven een diepe kloof met groen water. | Eén gebied met trappen. Kies de brug met maximaal één verlenging. Draagzak, niet de buggy. |
+| 18 | 2 | Twin Falls Loop - regenwoud en watervallen | Hike | 1.5 | 51 | Draagzak |  |  | Eén gebied met trappen. Kies de brug met maximaal één verlenging. Draagzak, niet de buggy. |
+| 19 | 2 | 30 Foot Pool - turquoise rivierpoel | Hike | 2.0 | 60 | Draagzak | Hidden gem | Helder groene rivierpoel tussen ronde rotsen. | Eén gebied met trappen. Kies de brug met maximaal één verlenging. Draagzak, niet de buggy. |
+| 20 | 2 | Cleveland Dam - stuwmeer en Grouse Mountain | Uitzichtpunt | 0.8 | 30 | Buggy ok |  |  |  |
+| 21 | 2 | Grouse Mountain Gondola - panorama op Vancouver | Overig | 1.5 | 150 | Buggy deels | Wow | Gondel naar uitzicht over de hele stad, met twee geredde grizzly's boven. |  |
+| 22 | 2 | Lighthouse Park - Point Atkinson Lighthouse viewpoint | Hike | 2.5 | 90 | Draagzak | Hidden gem | Oerbos dat eindigt op kale rotsen bij een vuurtoren. |  |
+| 23 | 2 | Juniper Point - open rotskust en skyline | Hike | 2.5 | 90 | Draagzak | Hidden gem | Vlakke rotsen in zee voor een picknick met uitzicht. |  |
+| 24 | 2 | Cypress Mountain lookout - Vancouver panoramafoto | Uitzichtpunt | 0.3 | 30 | Beide |  |  |  |
+| 25 | 2 | Quarry Rock - uitzicht op Indian Arm | Hike | 4.0 | 120 | Draagzak |  |  |  |
+| 26 | 2 | Spanish Banks / Jericho Beach - skyline en bergen | Strand | 2.0 | 60 | Buggy ok |  |  |  |
+| 27 | 3 | Camper ophalen - kinderstoel, inspectie en boodschappen | Rit |  |  |  |  |  |  |
+| 28 | 3 | Rit naar BC Ferries Tsawwassen terminal | Rit |  |  |  |  |  |  |
+| 29 | 3 | BC Ferries Tsawwassen - Swartz Bay / Gulf Islands | Ferry |  |  |  |  |  |  |
+| 30 | 3 | Scenic ferry crossing - eilandjes en zeegezichten | Uitzichtpunt | 0.0 | 0 | Beide | Wow | De boot vaart tussen groene eilandjes door. Soms zwemmen er orka's. | Uitzicht tijdens de overtocht, zonder extra reistijd. |
+| 31 | 3 | Swartz Bay / noordelijke Saanich Peninsula panoramas | Uitzichtpunt | 0.0 | 15 | Beide |  |  |  |
+| 32 | 3 | Sidney Waterfront Walkway - marina en kust | Hike | 2.0 | 45 | Buggy ok |  |  |  |
+| 33 | 3 | Island View Beach - kustpad en Gulf Islands | Strand | 1.8 | 42 | Buggy deels |  |  |  |
+| 34 | 3 | Butchart Gardens - Sunken Garden en Japanese Garden | Overig | 2.0 | 150 | Buggy ok | Wow | Een oude steengroeve die nu vol staat met duizenden bloemen. | Alleen bij ruime tijd tussen aankomst in Swartz Bay en de camping. |
+| 35 | 3 | Tod Inlet - rustige bos- en waterwandeling | Hike | 2.5 | 60 | Draagzak |  |  |  |
+| 36 | 3 | Rit naar Salish Seaside RV Haven / Victoria | Rit |  |  |  |  |  |  |
+| 37 | 3 | Salish Seaside waterkant - haven bij avondlicht | Uitzichtpunt | 0.6 | 24 | Buggy ok |  |  |  |
+| 38 | 4 | Inner Harbour promenade - Empress en Parliament Buildings | Hike | 2.0 | 60 | Buggy ok | Wow | Watervliegtuigen, oude gebouwen en 's avonds duizenden lampjes. |  |
+| 39 | 4 | Songhees / Westsong Walkway - havenpanorama | Hike | 3.0 | 75 | Buggy ok |  |  |  |
+| 40 | 4 | Fishermans Wharf - kleurrijke drijvende huisjes | Uitzichtpunt | 0.8 | 30 | Buggy ok | Voor kinderen | Gekleurde huizen die op het water drijven, vaak met zeehonden ertussen. |  |
+| 41 | 4 | Ogden Point Breakwater - lange pier over zee | Hike | 1.8 | 48 | Buggy ok |  |  |  |
+| 42 | 4 | Dallas Road waterfront - Pacific en Olympic Mountains | Hike | 3.0 | 72 | Buggy ok | Hidden gem | Kliffen met uitzicht op de besneeuwde bergen van Amerika. |  |
+| 43 | 4 | Clover Point - open kust en bergen | Uitzichtpunt | 0.5 | 21 | Buggy ok |  |  |  |
+| 44 | 4 | Beacon Hill Park - vijvers, bos en kust | Hike | 2.5 | 60 | Buggy ok |  |  |  |
+| 45 | 4 | Gonzales Observatory / Gonzales Hill panorama | Uitzichtpunt | 0.6 | 30 | Draagzak |  |  |  |
+| 46 | 4 | Willows Beach - licht strand en eilandpanorama | Strand | 1.3 | 42 | Buggy deels | Voor kinderen | Zacht en ondiep strand met speeltuin, geliefd bij gezinnen uit de stad. |  |
+| 47 | 4 | Cattle Point - rotsige kust en Salish Sea | Uitzichtpunt | 0.6 | 24 | Draagzak |  |  |  |
+| 48 | 4 | Mount Tolmie - 360 graden panorama Victoria | Uitzichtpunt | 1.5 | 45 | Draagzak |  |  | Neem geen toegang voor een grote camper aan. Eerst wegstatus, keerplek en parkeren bevestigen. |
+| 49 | 4 | PKOLS / Mount Douglas summit viewpoint | Uitzichtpunt | 1.5 | 45 | Draagzak |  |  | Neem geen toegang voor een grote camper aan. Eerst wegstatus, keerplek en parkeren bevestigen. |
+| 50 | 4 | Whale watching - overdekte/semi-overdekte boot | Wildlife | 0.0 | 210 | Beide | Wow | Orka's en bultruggen in het wild. | Controleer het leeftijdsbeleid voor het gekozen boottype. Vraag vóór betaling een passend vest op gewicht en een beschutte zitplaats. Kies één walvistocht voor de reis. |
+| 51 | 4 | Fisgard Lighthouse en Fort Rodd Hill - fotogenieke vuurtoren | Hike | 1.5 | 78 | Buggy deels |  |  |  |
+| 52 | 4 | Esquimalt Lagoon - driftwood kust en bergen | Strand | 1.5 | 48 | Buggy deels | Hidden gem | Smalle strook wrakhout tussen zee en lagune, vol vogels. |  |
+| 53 | 4 | East Sooke Aylard Farm - zakstrand en regenwoud | Hike | 0.6 | 42 | Draagzak | Hidden gem | Door een weiland naar een baai waar je haast altijd alleen bent. | Aylard Farm als korte heen-en-terugvariant. De lange Coast Trail is met drager en één voertuig geen goede keuze. |
+| 54 | 4 | East Sooke Creyke Point - rotskust en zeegezichten | Hike | 2.5 | 90 | Draagzak |  |  | Aylard Farm als korte heen-en-terugvariant. De lange Coast Trail is met drager en één voertuig geen goede keuze. |
+| 55 | 4 | East Sooke Coast Trail - ruige lange kustroute | Hike | 10.0 | 360 |  |  |  | Aylard Farm als korte heen-en-terugvariant. De lange Coast Trail is met drager en één voertuig geen goede keuze. |
+| 56 | 4 | Sooke Potholes - rotsbaden en rivier | Hike | 1.5 | 54 | Draagzak | Hidden gem | Ronde poelen die de rivier in de rots heeft gesleten. |  |
+| 57 | 4 | Wittys Lagoon - Sitting Lady Falls en kust | Hike | 2.5 | 72 | Draagzak | Hidden gem | Waterval, lagune en strand op één korte wandeling. |  |
+| 58 | 5 | Highway 1 en 4 via Nanaimo, Port Alberni en Pacific Rim | Rit |  |  |  |  |  |  |
+| 59 | 5 | Goldstream River & old-growth bos - korte daggebruikwandeling | Hike | 1.0 | 30 | Buggy deels |  |  | Controleer het parkbericht. Steek de snelweg niet te voet over. |
+| 60 | 5 | Niagara Falls Goldstream - alleen indien trail heropend | Waterval | 0.0 | 0 |  |  |  | Het pad is weggespoeld en gesloten. Overslaan. |
+| 61 | 5 | Malahat SkyWalk - TreeWalk en spiraaltoren | Uitzichtpunt | 1.5 | 90 | Buggy ok | Wow | Loop tussen de boomtoppen omhoog naar een houten toren boven de fjord. | Er is camperparking. Kies dit als hoofdstop onderweg om voldoende tijd te houden voor Highway 4. |
+| 62 | 5 | Kinsol Trestle - hoge houten spoorbrug | Hike | 2.4 | 75 | Buggy ok | Wow, Hidden gem | Een van de hoogste houten spoorbruggen ter wereld, met een vlak pad eroverheen. |  |
+| 63 | 5 | Cowichan Bay estuarium en kustpanorama | Uitzichtpunt | 0.5 | 30 | Beide |  |  |  |
+| 64 | 5 | Taylor River Rest Area - turquoise rivier en lunchstop | Uitzichtpunt | 0.3 | 30 | Beide |  |  |  |
+| 65 | 5 | Bergbos en Highway 4 panorama - veilige pull-out | Uitzichtpunt | 0.0 | 12 | Beide |  |  |  |
+| 66 | 5 | Green Point - strandtoegang en zonsondergang | Strand | 1.0 | 45 | Draagzak | Wow | Kilometers strand onder je tent, met zonsondergang in zee. |  |
+| 67 | 6 | Rit langs Pacific Rim Junction naar Ucluelet | Rit |  |  |  |  |  |  |
+| 68 | 6 | Lighthouse Loop - volledige kustlus langs Amphitrite Lighthouse | Hike | 2.6 | 75 | Buggy deels | Wow | Golven slaan op zwarte rotsen onder een kleine vuurtoren. | De vuurtoren valt binnen de Lighthouse Loop van 2,6 km. De smalle Bog Loop is een extra lus en ongeschikt voor de buggy. |
+| 69 | 6 | Amphitrite Lighthouse - fotostop vanaf officiële trail | Uitzichtpunt | 0.3 | 15 | Buggy deels |  |  | De vuurtoren valt binnen de Lighthouse Loop van 2,6 km. De smalle Bog Loop is een extra lus en ongeschikt voor de buggy. |
+| 70 | 6 | Terrace Beach Interpretive Trail en beschut strand | Hike | 1.0 | 30 | Draagzak | Hidden gem | Reuzenbomen, een oud scheepswrak en een beschut strandje. |  |
+| 71 | 6 | Bog Interpretive Loop - mini regenwoudlus | Hike | 0.3 | 12 | Buggy deels |  |  | De vuurtoren valt binnen de Lighthouse Loop van 2,6 km. De smalle Bog Loop is een extra lus en ongeschikt voor de buggy. |
+| 72 | 6 | Spring Cove Mudflats Interpretive Trail | Hike | 0.8 | 24 | Draagzak |  |  |  |
+| 73 | 6 | Big Beach - kustrotsen, getijden en zonsondergang | Strand | 0.8 | 45 | Draagzak |  |  |  |
+| 74 | 6 | Artist Loops - korte selectie uitzichtdecks | Hike | 2.0 | 60 | Draagzak | Wow | Platforms boven de oceaan, uitgekozen door kunstenaars. | Brown’s Beach is een ingang. Kies korte óf volledige Artist Loops en tel alleen werkelijk gelopen extra stukken. |
+| 75 | 6 | Artist Loops - volledige sectie heen en terug | Hike | 5.5 | 150 | Draagzak |  |  | Brown’s Beach is een ingang. Kies korte óf volledige Artist Loops en tel alleen werkelijk gelopen extra stukken. |
+| 76 | 6 | Ancient Cedars Loop - reusachtige oude ceders | Hike | 0.9 | 30 | Draagzak | Hidden gem | Ceders van achthonderd jaar oud op een korte lus. | Brown’s Beach is een ingang. Kies korte óf volledige Artist Loops en tel alleen werkelijk gelopen extra stukken. |
+| 77 | 6 | Rocky Bluffs - verlenging langs oceaankliffen | Hike | 2.5 | 75 | Draagzak |  |  | Brown’s Beach is een ingang. Kies korte óf volledige Artist Loops en tel alleen werkelijk gelopen extra stukken. |
+| 78 | 6 | Little Beach - kleine beschutte baai | Strand | 0.5 | 30 | Draagzak |  |  |  |
+| 79 | 6 | Florencia Bay South via Willowbrae Trail | Hike | 2.8 | 90 | Draagzak |  |  | Geen camperparking bij Willowbrae. Alleen met passend ander vervoer en een open pad overwegen. |
+| 80 | 6 | Halfmoon Bay - afgelegen strand door oerbos | Hike | 3.6 | 120 | Draagzak | Hidden gem | Verborgen baai waar je vaak de enige bent. | Geen camperparking bij Willowbrae. Alleen met passend ander vervoer en een open pad overwegen. |
+| 81 | 6 | Ucluelet Aquarium - lokale zeedieren | Overig | 0.0 | 60 | Buggy ok | Voor kinderen, Regen | Dieren uit de eigen baai, die na het seizoen weer worden vrijgelaten. |  |
+| 82 | 6 | Brown’s Beach - toegang Wild Pacific Artist Loops | Strand | 0.5 | 24 | Draagzak |  |  | Brown’s Beach is een ingang. Kies korte óf volledige Artist Loops en tel alleen werkelijk gelopen extra stukken. |
+| 83 | 7 | Pacific Rim Highway naar Tofino | Rit |  |  |  |  |  | Gebruik de actuele route naar de kust. |
+| 84 | 7 | Radar Hill - panorama kust, bergen en bos | Uitzichtpunt | 1.0 | 30 | Draagzak | Hidden gem | Hoog uitzicht over eilanden en bos na een korte klim. |  |
+| 85 | 7 | Cox Bay - grote golven, rotsen en surfstrand | Strand | 1.5 | 60 | Draagzak | Wow | Brede baai waar surfers de grote golven pakken. | Beide strandopgangen horen bij Cox Bay. Kies één legale parkeerplek. Blijf op het strand en laat de onofficiële klim achterwege. |
+| 86 | 7 | Cox Bay zuidelijke strandpunt (Maltby Road) - driftwood | Uitzichtpunt | 0.8 | 30 | Draagzak |  |  | Beide strandopgangen horen bij Cox Bay. Kies één legale parkeerplek. Blijf op het strand en laat de onofficiële klim achterwege. |
+| 87 | 7 | Cox Bay Lookout - onofficieel panoramapunt | Hike | 2.7 | 90 | Draagzak |  |  | Beide strandopgangen horen bij Cox Bay. Kies één legale parkeerplek. Blijf op het strand en laat de onofficiële klim achterwege. |
+| 88 | 7 | South Chesterman Beach - zandvlakte en rotseilandjes | Strand | 2.0 | 60 | Draagzak | Wow, Voor kinderen | Eindeloos vlak zand, bij laag water vol zeesterren en poelen. | Noord en zuid zijn delen van hetzelfde strand. Let op opkomend water en gebruik één toegang. |
+| 89 | 7 | North Chesterman Beach - tombolo en uitzicht op Frank Island | Strand | 2.0 | 60 | Draagzak |  |  | Noord en zuid zijn delen van hetzelfde strand. Let op opkomend water en gebruik één toegang. |
+| 90 | 7 | NaaWayaSum Coastal Indigenous Gardens (vroeger Botanical Gardens) | Hike | 1.5 | 60 | Draagzak | Hidden gem | Verwilderde tuin met oerbos aan het wad. |  |
+| 91 | 7 | tinwis Beach bij Crystal Cove - rustig strand en zonsondergang | Strand | 1.0 | 45 | Buggy deels |  |  | De overnachtingsplek in Tofino is nog een keuze. Controleer de toegangsroute en parkeerplek vanaf de gekozen camping. |
+| 92 | 8 | Walvissen spotten - overdekte cabin cruiser | Wildlife | 0.0 | 180 | Beide | Wow | Grijze walvissen en bultruggen langs een wilde kust. | Controleer de specifieke cabin cruiser, leeftijd, gewicht, reddingsvest en vaartijd. Beren per boot bij laagwater is een alternatief voor een tweede walvistocht. |
+| 93 | 8 | Big Tree Trail - Meares Island (watertaxi) | Hike | 2.4 | 180 | Draagzak | Wow, Hidden gem | Per watertaxi naar bomen die ouder zijn dan duizend jaar. | Controleer bootregels en getijden. |
+| 94 | 8 | Rainforest Trail A + B (beide lussen) | Hike | 6.0 | 120 | Draagzak |  |  | Geen RV-parking bij de lussen. Per richting 2 km vanaf Combers. Kies A, B of beide. Tel de aanloop één keer per richting. |
+| 95 | 8 | Rainforest Trail A alleen (met RV-aanloop) | Hike | 5.0 | 90 | Draagzak | Wow | Plankenpad door dicht regenwoud vol mos en reuzenbomen. | Geen RV-parking bij de lussen. Per richting 2 km vanaf Combers. Kies A, B of beide. Tel de aanloop één keer per richting. |
+| 96 | 8 | Rainforest Trail B alleen (met RV-aanloop) | Hike | 5.0 | 90 | Draagzak |  |  | Geen RV-parking bij de lussen. Per richting 2 km vanaf Combers. Kies A, B of beide. Tel de aanloop één keer per richting. |
+| 97 | 8 | Long Beach / Incinerator Rock - strandwandeling | Strand | 2.0 | 60 | Draagzak | Wow, Voor kinderen | Zestien kilometer zand met wrakhout, golven en bergen. |  |
+| 98 | 8 | Combers Beach Trail en strand | Hike | 1.0 | 45 | Draagzak |  |  | Controleer de strandtoegang en lokale waarschuwingen op het bordenpaneel. |
+| 99 | 8 | Wickaninnish Beach + Kwisitis viewpoint | Strand | 1.0 | 45 | Beide |  |  | Eén cluster vanaf Kwisitis. Geen RV bij Florencia Bay North. Check onderhoud en beperkingen op Nuu-chah-nulth. |
+| 100 | 8 | South Beach Trail (retour) | Hike | 1.6 | 45 | Draagzak |  |  | Eén cluster vanaf Kwisitis. Geen RV bij Florencia Bay North. Check onderhoud en beperkingen op Nuu-chah-nulth. |
+| 101 | 8 | Nuu-chah-nulth Trail (volledig retour) | Hike | 5.0 | 120 | Draagzak |  |  | Eén cluster vanaf Kwisitis. Geen RV bij Florencia Bay North. Check onderhoud en beperkingen op Nuu-chah-nulth. |
+| 102 | 8 | Tonquin Trail naar Tonquin Beach | Hike | 1.6 | 45 | Draagzak |  |  | Tonquin is het basistraject. Voeg bij verlenging uitsluitend het extra deel toe. |
+| 103 | 8 | Tonquin Trail verlengen naar Middle / Third Beach | Hike | 4.0 | 105 | Draagzak |  |  | Tonquin is het basistraject. Voeg bij verlenging uitsluitend het extra deel toe. |
+| 104 | 8 | Multi-use pathway - kort segment bos en kust | Hike | 3.0 | 60 | Buggy ok |  |  |  |
+| 105 | 8 | Bear watching - overdekte boot door inlets | Wildlife | 0.0 | 180 | Beide | Wow | Zwarte beren keren stenen om op zoek naar krabben, terwijl jij vanaf de boot kijkt. | Controleer de specifieke cabin cruiser, leeftijd, gewicht, reddingsvest en vaartijd. Beren per boot bij laagwater is een alternatief voor een tweede walvistocht. |
+| 106 | 8 | Shorepine Bog Trail - broccoli forest | Hike | 0.8 | 30 | Draagzak | Hidden gem | Plankenpad langs kleine kromme bomen die op broccoli lijken. | Beperkte toegang en geen RV-parking in het laatste parkbericht. Laat dit geen vanzelfsprekende buggystop zijn. |
+| 107 | 8 | Hot Springs Cove / Nism̓aakqin Park - boot en thermale bronnen | Overig | 2.0 | 360 | Draagzak | Wow | Dagtocht per boot naar warme poelen aan de oceaan. | Controleer bootregels en getijden. |
+| 108 | 8 | Schooner Cove Trail | Hike | 0.0 | 0 |  |  |  | Parkbericht vermeldt gesloten tot nader bericht. Alleen heroverwegen na formele heropening. |
+| 109 | 8 | Florencia Bay North - afgelegen strand aan het regenwoud | Strand | 5.0 | 120 | Draagzak |  |  | Eén cluster vanaf Kwisitis. Geen RV bij Florencia Bay North. Check onderhoud en beperkingen op Nuu-chah-nulth. |
+| 110 | 9 | Highway 4 via Kennedy Lake, Port Alberni en Cathedral Grove | Rit |  |  |  |  |  |  |
+| 111 | 9 | Kennedy Lake - panorama en picknick | Uitzichtpunt | 0.0 | 30 | Beide |  |  |  |
+| 112 | 9 | Wally Creek - turquoise rotspoelen | Uitzichtpunt | 0.4 | 30 | Draagzak | Hidden gem | Gladgesleten rotsen met helder groen water. | Alleen bij een legale parkeerplek, duidelijke toegang en veilig pad. Vermijd gladde rotsen en de waterlijn. |
+| 113 | 9 | Kakawin Petroglyphs - korte oevertrail | Hike | 1.0 | 45 | Draagzak | Hidden gem | Oude rotstekeningen van zeewezens aan de rand van het meer. | Eén pauze bij Sproat Lake met optioneel een korte wandeling naar de rotstekeningen. |
+| 114 | 9 | Sproat Lake - strand en picknick | Strand | 0.5 | 30 | Beide |  |  | Eén pauze bij Sproat Lake met optioneel een korte wandeling naar de rotstekeningen. |
+| 115 | 9 | Cathedral Grove South - eeuwenoude Douglas-firs | Hike | 0.6 | 30 | Draagzak | Wow | Douglassparren van achthonderd jaar oud, zo dik als een camper breed is. | Kies één zijde van de drukke Highway 4. Alleen bij een legale, ruime parkeerplek. Geen ongeplande oversteek. |
+| 116 | 9 | Cathedral Grove North - western red cedars | Hike | 0.6 | 30 | Draagzak |  |  | Kies één zijde van de drukke Highway 4. Alleen bij een legale, ruime parkeerplek. Geen ongeplande oversteek. |
+| 117 | 9 | Cameron Lake day-use uitzicht | Uitzichtpunt | 0.0 | 18 | Beide |  |  |  |
+| 118 | 9 | Upper en Lower Qualicum Falls - korte lus | Hike | 2.0 | 60 | Draagzak | Hidden gem | Waterval in trappen, met bruggen en helder water. | Kies één watervalpark. Little Qualicum past het beste op de doorgaande route. |
+| 119 | 9 | Englishman River Falls - canyon en bruggen | Hike | 1.5 | 45 | Draagzak |  |  | De paden rond de bovenste val zijn tot nader bericht gesloten. Kies liever Little Qualicum Falls, dat ligt ook gunstiger. |
+| 120 | 9 | Rathtrevor Beach - getijdenvlakte en bos | Strand | 2.0 | 60 | Beide | Wow, Voor kinderen | Bij laag water ligt er een kilometer zand met warme poeltjes. Ideaal voor een baby. |  |
+| 121 | 9 | Parksville Beach / Surfside - rust en zonsondergang | Strand | 1.0 | 45 | Beide |  |  | Surfside vraagt een langer verblijf. De voorgestelde camping bij Parksville is Rathtrevor Beach. |
+| 122 | 9 | Coombs Old Country Market - korte pauze | Overig | 0.0 | 30 | Beide | Voor kinderen | Winkel met geiten die op het dak van gras grazen. |  |
+| 123 | 9 | Hole in the Wall - fotogenieke opening in rotswand | Hike | 1.5 | 45 | Draagzak | Hidden gem | Waterval die uit een ronde opening in een rotswand komt. | Alleen bij een legale parkeerplek, duidelijke toegang en veilig pad. Vermijd gladde rotsen en de waterlijn. |
+| 124 | 10 | Parksville naar ferry Departure Bay | Rit |  |  |  |  |  |  |
+| 125 | 10 | BC Ferries Departure Bay - Horseshoe Bay | Ferry |  |  |  |  |  |  |
+| 126 | 10 | Sea-to-Sky Highway 99 naar Whistler | Rit |  |  |  |  |  |  |
+| 127 | 10 | Porteau Cove - Howe Sound | Uitzichtpunt | 0.0 | 18 | Beide |  |  |  |
+| 128 | 10 | Shannon Falls viewpoint | Waterval | 0.6 | 30 | Beide | Wow | Waterval van 335 meter, op een paar minuten van de weg. |  |
+| 129 | 10 | Sea to Sky Gondola - panorama en Sky Pilot Suspension Bridge | Overig | 0.0 | 150 | Draagzak | Wow | Gondel naar een hangbrug met de fjord ver onder je. | Buggy kan mee in de gondel. Kies bij vrij zicht en voldoende tijd. Controleer het RV-vak vóór het oprijden. |
+| 130 | 10 | Brandywine Falls viewpoint | Waterval | 1.3 | 36 | Draagzak | Wow | Waterval van 70 meter die recht in een lavakom valt. |  |
+| 131 | 10 | Whistler Train Wreck via hangbrug | Hike | 2.6 | 75 | Draagzak | Hidden gem | Verongelukte treinwagons vol graffiti, midden in het bos. |  |
+| 132 | 10 | Tantalus Range / gletsjerpanorama vanaf veilige Hwy 99 pull-out | Uitzichtpunt | 0.0 | 15 | Beide |  |  | De bron beschrijft een wandelroute en bewijst geen parkeervak bij de weg. Alleen stoppen bij legale ruime uitwijkplaats. |
+| 133 | 10 | Stawamus Chief - iconische granieten berg vanuit vallei | Uitzichtpunt | 0.0 | 15 | Beide |  |  | Kies het uitzicht vanuit het dal. |
+| 134 | 10 | Stawamus Chief summit trail - iconische top, niet met baby | Hike | 6.0 | 240 | Draagzak |  |  | Vermijd ladders en kettingen met een kind. |
+| 135 | 10 | Alexander Falls - gemakkelijk watervaluitzicht | Waterval | 0.2 | 30 | Beide | Hidden gem | Brede waterval in trappen, met picknickplaats ernaast. |  |
+| 136 | 11 | Whistler Mountain + PEAK 2 PEAK sightseeing | Overig | 0.0 | 180 | Draagzak | Wow | In een gondel van berg naar berg, ruim vierhonderd meter boven de grond. | Controleer de opening van de gondel en de wandelpaden afzonderlijk. |
+| 137 | 11 | Korte alpine wandeling (alleen sneeuwvrij) | Hike | 1.5 | 45 | Draagzak |  |  | Controleer de opening van de gondel en de wandelpaden afzonderlijk. |
+| 138 | 11 | Snow Walls en uitzicht op sneeuwvelden | Overig | 0.0 | 30 | Draagzak | Wow | Wanden van sneeuw, meters hoog, terwijl het beneden zomer is. | Controleer de opening van de gondel en de wandelpaden afzonderlijk. |
+| 139 | 11 | Cloudraker Skybridge / Peak zone | Uitzichtpunt | 0.0 | 30 | Draagzak | Wow | Hangbrug op de top van Whistler. | Controleer lengtevereisten en regels voor dragers. |
+| 140 | 11 | Lost Lake - bos en meerlus | Hike | 4.0 | 90 | Draagzak | Voor kinderen | Meer met strandjes en warm water, vlak bij het dorp. |  |
+| 141 | 11 | Alta Lake / Valley Trail - korte oeverwandeling | Hike | 2.0 | 45 | Buggy ok |  |  |  |
+| 142 | 11 | Green Lake uitzicht / fotostop | Uitzichtpunt | 0.0 | 15 | Beide |  |  |  |
+| 143 | 11 | Garibaldi Lake - beroemde turquoise bergmeerhike, niet geschikt | Hike | 18.0 | 420 |  |  |  | Lange steile bergwandeling met kans op sneeuw. Bewaar als inspiratie voor later. |
+| 144 | 11 | Cheakamus Lake - turquoise meer via ruwe toegangsweg | Hike | 7.0 | 150 | Draagzak |  |  | Geen vaste keuze met de huurcamper. Controleer het wegtype, de huurvoorwaarden en de mogelijkheid om te keren. |
+| 145 | 11 | Ancient Cedars Whistler - gigantische bomen, gravel road | Hike | 5.0 | 150 | Draagzak |  |  | Geen vaste keuze met de huurcamper. Controleer het wegtype, de huurvoorwaarden en de mogelijkheid om te keren. |
+| 146 | 11 | Wedgemount Lake - iconisch alpien meer, zeer zware hike | Hike | 14.0 | 480 |  |  |  | Lange steile bergwandeling met kans op sneeuw. Bewaar als inspiratie voor later. |
+| 147 | 11 | Rainbow Falls - compacte bos- en watervalhike | Hike | 2.0 | 60 | Draagzak |  |  |  |
+| 148 | 12 | Highway 99 via Pemberton, Duffey Lake en Lillooet | Rit |  |  |  |  |  |  |
+| 149 | 12 | Nairn Falls Trail | Hike | 3.0 | 75 | Draagzak | Wow | De rivier spuit in twee sprongen door de rots. | Circa 3 km retour. Het uitkijkplatform is door een storm beschadigd. Controleer het parkbericht en volg de afzettingen. Houd afstand van de steile oevers. |
+| 150 | 12 | One Mile Lake Loop | Hike | 1.5 | 30 | Buggy ok |  |  |  |
+| 151 | 12 | Mount Currie en Pemberton Valley uitzicht | Uitzichtpunt | 0.0 | 12 | Beide |  |  |  |
+| 152 | 12 | Lower Joffre Lake | Hike | 0.4 | 18 | Draagzak | Wow | Turquoise meer met een gletsjer erboven, op vijf minuten lopen. |  |
+| 153 | 12 | Middle Joffre Lake (retour vanaf parkeerplaats) | Hike | 6.0 | 180 | Draagzak | Wow | Nog feller blauw, met de beroemde boomstam in het water. |  |
+| 154 | 12 | Upper Joffre Lake (retour vanaf parkeerplaats) | Hike | 8.0 | 270 | Draagzak |  |  |  |
+| 155 | 12 | Shadow Lake - korte natuurstop | Uitzichtpunt | 0.0 | 18 | Draagzak |  |  |  |
+| 156 | 12 | Duffey Lake / Mount Rohr panoramas | Uitzichtpunt | 0.0 | 24 | Beide | Wow | Besneeuwde toppen weerspiegeld in een meer langs de weg. |  |
+| 157 | 12 | Seton Lake Hairpin Lookout | Hike | 1.2 | 45 | Draagzak |  |  | Kies een officieel uitzicht of de picknickplaats. Vermijd de onbeschermde haarspeldbocht. De algemene BC Hydro-link is geen parkeerbewijs. |
+| 158 | 12 | Seton Lake officieel uitzichtpunt (BC Hydro) | Uitzichtpunt | 0.0 | 18 | Beide |  |  | Kies een officieel uitzicht of de picknickplaats. Vermijd de onbeschermde haarspeldbocht. De algemene BC Hydro-link is geen parkeerbewijs. |
+| 159 | 12 | Naxwit Picnic Area - rivier en kliffen | Overig | 0.0 | 30 | Beide |  |  | Kies een officieel uitzicht of de picknickplaats. Vermijd de onbeschermde haarspeldbocht. De algemene BC Hydro-link is geen parkeerbewijs. |
+| 160 | 12 | Seton Lake Beach / oever | Uitzichtpunt | 0.0 | 30 | Beide |  |  | Kies een officieel uitzicht of de picknickplaats. Vermijd de onbeschermde haarspeldbocht. De algemene BC Hydro-link is geen parkeerbewijs. |
+| 161 | 12 | Pavilion Lake fotostop | Uitzichtpunt | 0.0 | 15 | Beide | Hidden gem | Helder groen meer onder kalkrotsen. | Crown Lake ligt in Marble Canyon. Kies één pauze langs deze weg. |
+| 162 | 12 | Crown Lake en korte watervalwandeling | Hike | 1.0 | 45 | Draagzak | Hidden gem | Turquoise meer in een nauwe kloof, met een waterval erboven. | Crown Lake ligt in Marble Canyon. Kies één pauze langs deze weg. |
+| 163 | 12 | Lillooet Lake / Cayoosh Creek - bergmeer onderweg | Uitzichtpunt | 0.0 | 15 | Beide |  |  | De naam combineert verschillende locaties. Controleer een concreet uitkijkpunt vóór vertrek. |
+| 169 | 13 | Rit via Kamloops naar Clearwater / Wells Gray | Rit |  |  |  |  |  |  |
+| 172 | 16 | Rit naar Jasper | Rit |  |  |  |  |  |  |
+| 173 | 20 | Gedeelte Icefields Parkway (niet te ver) | Rit |  |  |  |  |  |  |
+| 174 | 21 | Icefields Parkway, vroeg vertrekken | Rit |  |  |  |  |  |  |
+| 175 | 22 | Rit naar Lake Louise/Banff | Rit |  |  |  |  |  |  |
+| 176 | 23 | Johnston Canyon | Hike |  |  |  | Wow | Vlonderpad aan de rotswand, naar een waterval achter een tunneltje. | Kies één variant. In het najaar van 2026 dicht voor werk aan de rotswand en er volgt een tweede periode. Controleer dit voor de reis. Parks Canada raadt een buggy af. Van mei tot eind juni mag je er vanaf Banff niet met de auto heen. Rijd dan via Castle Junction. |
+| 177 | 27 | Rit Banff naar Yoho/Field/Golden | Rit |  |  |  |  |  |  |
+| 178 | 28 | Takakkaw Falls | Waterval |  |  |  | Wow | Een van de hoogste watervallen van Canada, vol gletsjerwater. | Yoho Valley Road vereist achteruit manoeuvreren boven 7 m. Overweeg ander vervoer of kies Emerald Lake. |
+| 179 | 29 | Glacier National Park (tussenstop) | Overig |  |  |  |  |  |  |
+| 180 | 31 | Crazy Creek Waterfall & Suspension Bridge | Waterval |  |  |  | Hidden gem | Hangbrug boven een waterval in het regenwoud. | Reserve op de rijdag. Verifieer openingstijden en toegang tot de brug vooraf. |
+| 181 | 32 | Scenic rit via Kaleden naar Manning Park | Rit |  |  |  |  |  |  |
+| 182 | 34 | Rit naar verhuurstation Abbotsford | Rit |  |  |  |  |  |  |
+| 183 | 34 | Camper inleveren | Overig |  |  |  |  |  |  |
+| V1 | 13 | Spahats Creek Falls | Waterval |  |  | Draagzak | Wow, Hidden gem | Waterval van zeventig meter die uit een spleet in het vulkaangesteente komt. | Korte boswandeling naar het platform. Reken 30–45 minuten inclusief foto’s. Logisch vóór de camping op de heenweg. |
+| V2 | 14 | Helmcken Falls · hoofdplatform | Waterval |  |  | Draagzak | Wow | Waterval van 141 meter in een enorme kom. Dit is hét beeld van Wells Gray. | Geef het uitzicht 30–45 minuten. De 8 km lange South Rim Trail is een apart programma. |
+| V3 | 14 | Dawson Falls | Waterval |  |  | Draagzak | Wow | Brede waterval over lava, een kleine Niagara in het bos. | Vanaf de korte toegang aan de parkweg. Plan circa 45–60 minuten en blijf op de officiële uitkijkplaatsen. |
+| V4 | 15 | Moul Falls · bovenste uitzicht | Waterval |  |  | Draagzak | Hidden gem | Uitzicht op een waterval die vrij van een overhangende rots valt. | Alleen tot een veilig uitzichtpunt bij droge ondergrond. Check de actuele toegang bij het bezoekerscentrum. |
+| V5 | 16 | Rearguard Falls | Waterval |  |  | Draagzak |  |  | Langs Highway 16. Blijf op het platform, het terrein loopt steil af naar de rivier. |
+| V6 | 16 | Mount Robson · bezoekerscentrum | Uitzichtpunt |  |  | Beide | Wow | De hoogste berg van de Canadese Rockies, recht voor je neus. | Kies bij helder zicht deze pauze in plaats van nóg een waterval. Controleer parkeren en actuele openstelling. |
+| V7 | 17 | Maligne Lake Cruise · Spirit Island | Excursie |  |  |  | Wow | De beroemdste foto van Jasper, een eilandje met sparren en gletsjers. | Neem de klassieke vaart als de fotostop volstaat. Vraag expliciet naar de babyplaats, vestmaat en omboeken. Reserveer vooraf zodra de kalender open is. |
+| V8 | 17 | Medicine Lake | Uitzichtpunt |  |  | Draagzak | Hidden gem | Meer dat elk jaar door gaten in de bodem wegloopt. | Korte stop op de Maligne Lake Road. Alleen vanuit een geschikt parkeervak, zonder extra tijdsdruk vóór de boot. |
+| V9 | 18 | Valley of the Five Lakes · korte lus | Hike | 5.4 | 120 | Draagzak | Wow | Vijf kleine meren, allemaal een andere kleur groen. | Wetland Way is 1,8 km retour en makkelijk. De Emerald Loop langs de meren is 5,4 km. De paden zijn na de brand vernieuwd. |
+| V10 | 19 | Pyramid Island via Jasper Transit | Hike |  |  | Draagzak | Wow | Brug naar een eilandje, met de berg spiegelend in het water. | Circa 1 km lopen per richting vanaf Pyramid Lake Resort. Gebruik openbaar vervoer. Volg de beperkingen vanaf het resort en op Pyramid Beach Road. |
+| V11 | 19 | Maligne Canyon | Hike |  |  | Draagzak |  |  | Nog steeds gesloten na de brand. Zonder formele heropening geen tijd reserveren. Sixth Bridge is het alternatief. |
+| V12 | 19 | Mount Edith Cavell | Uitzichtpunt |  |  | Draagzak |  |  | De weg is gesloten voor herstel. Ook daarna valt de camper boven de grens van 7,5 m. Alleen met ander vervoer. |
+| V13 | 20 | Athabasca Falls | Waterval |  |  | Draagzak | Wow | De krachtigste waterval van de Rockies, in een smalle kloof. | Beperkte RV-vakken. Volg de aangelegde paden en keer bij drukte om voor de smalle delen. |
+| V14 | 20 | Sunwapta Falls | Waterval |  |  | Draagzak | Wow | Rivier die om een eilandje splitst en de diepte in valt. | Parks Canada raadt grote campers hier af vanwege de parkeerplaats. Geen vaste stop. |
+| V15 | 21 | Columbia Icefield Centre · gletsjerzicht | Uitzichtpunt |  |  | Beide | Wow | Een gletsjer die je vanaf de parkeerplaats ziet. | Neem het uitzicht vanaf het centrum als basis. Houd afstand van ijs en afzettingen. Voor de excursie gelden aparte tickets. |
+| V16 | 21 | Columbia Icefield Adventure | Excursie |  |  |  | Wow | Met een reuzenbus op de gletsjer. | Alleen na verificatie van kinderzitplaats, transfers, weersomstandigheden en annulering. Omkeerbaar boeken heeft de voorkeur. |
+| V17 | 22 | Mistaya Canyon | Hike |  |  | Draagzak | Wow, Hidden gem | Smalle, gedraaide kloof die het water als een kurkentrekker heeft uitgesleten. | Korte stop als het droog is. Blijf op het pad en de brug, niet op de rotsplaten aan het water. |
+| V18 | 22 | Peyto Lake · Bow Summit | Uitzichtpunt |  |  | Draagzak | Wow | Felblauw meer in de vorm van een wolvenkop. | Vanaf de reguliere parking omhoog naar het platform. De korte toegankelijke variant boven is voor speciale voertuigen en bussen. |
+| V19 | 22 | Bow Lake | Uitzichtpunt |  |  | Draagzak | Wow | Gletsjermeer langs de weg met een rood hotel aan de oever. | Oeverstop op weg naar Lake Louise. Geef prioriteit aan het panorama en houd de lange gletsjerwandeling buiten dit blok. |
+| V20 | 23 | Moraine Lake · korte oeverwandeling | Hike |  |  | Draagzak | Wow | Tien toppen rond het blauwste water van de reis. | Met gereserveerde shuttle. Combineer de meren via de Lake Connector. Kies de oever bij natte treden, drukte of vermoeidheid. |
+| V21 | 23 | Lake Louise · oever en uitzicht op Victoria Glacier | Hike |  |  | Beide | Wow | Turquoise meer onder een witte gletsjer. | Een grote camper hoort bij het Park and Ride, niet aan de oever. Keer naar wens om en controleer de laatste terugrit. |
+| V22 | 23 | Lake Agnes Tea House | Hike |  |  | Draagzak | Wow | Theehuis uit 1901 aan een bergmeer, alleen te voet te bereiken. | Iconische klim als bewust alternatief voor een dag met twee meren. Controleer sneeuw en actuele trailcondities. |
+| V23 | 25 | Lake Minnewanka en Two Jack Lake | Uitzichtpunt |  |  | Beide | Wow | Picknicken aan een meer met Mount Rundle erachter. | Twee korte oeverstops op één route. Alleen combineren bij ruime parkeerplekken. Reserveer de dag als hersteloptie voor een gemiste shuttle. |
+| V24 | 26 | Bow Falls en Bow River | Waterval |  |  | Beide | Wow | Brede waterval onder het kasteelhotel. | Korte stadswandeling, begin op een vlak gedeelte. Met vervoer vanaf Tunnel Mountain kan de camper blijven staan. |
+| V25 | 27 | Natural Bridge | Uitzichtpunt |  |  | Draagzak | Wow | De rivier stroomt dwars door een rots. | Korte stop aan de weg naar Emerald Lake. Blijf achter de afzetting en op het uitzichtpunt. |
+| V26 | 27 | Emerald Lake · oever of één lus | Hike | 5.2 |  | Draagzak | Wow | Het groenste meer van de Rockies, met een vlakke oever. | 5,2 km voor de hele lus. Voor een korte versie vanaf de brug over de oever heen en terug. Kies één variant. |
+| V27 | 28 | Lake O’Hara · dagbus | Excursie |  |  | Draagzak | Wow, Hidden gem | Bergmeer waar maar een paar bussen per dag heen mogen. |  |
+| V28 | 29 | Meeting of the Waters | Hike |  |  | Draagzak | Hidden gem | Twee wilde rivieren komen samen in het oude bos bij de camping. | Controleer de gemarkeerde aanloop vanaf de camping. Kies een korte route naar de samenvloeiing bij open pad. |
+| V29 | 29 | Balu Pass | Hike | 12.8 | 240 | Draagzak |  |  | Rogers Pass Discovery Centre. 780 m hoogteverschil, steile stukken en mogelijke sneeuw. Meer dan de wandelrichtlijn op een transferdag. |
+| V30 | 30 | Hemlock Grove Boardwalk | Hike | 0.35 |  | Beide | Hidden gem | Vlonder door hemlocks van honderden jaren oud. | Korte lus door oud bos. Check openstelling na winter en onderhoud voordat je afslaat. |
+| V31 | 30 | Meadows in the Sky Parkway | Uitzichtpunt |  |  |  | Wow | Met de auto naar alpenweiden vol bloemen. | Bij een lang voertuig een shuttle overwegen. Controleer sneeuwgrens en toegestane lengte bij de poort. |
+| V32 | 31 | Okanagan Lake · strand bij South | Strand |  |  | Beide | Voor kinderen | Warm zwemwater, op loopafstand van de camper. | Vroege aankomst voor een rustige middag bij het water. Kies North als een ruimere plek belangrijker is. |
+| V33 | 32 | Myra Canyon · gehuurde fietskar | Excursie |  |  |  | Wow | Achttien houten bruggen en twee tunnels hoog boven Kelowna. | Controleer de minimumleeftijd bij de aanbieder. De aanrijweg heeft 8 km gravel. Een wandeling is een apart alternatief bij goedgekeurd vervoer. |
+| V34 | 33 | Lightning Lake · oever vanaf de dagparking | Hike |  |  | Draagzak | Hidden gem | Stil bergmeer met grondeekhoorns en kano's. | Kies zelf een keerpunt in plaats van de hele lus. Laat genoeg tijd over voor inpakken en de inleverrit. |
+| N1 | 1 | Vancouver Public Library - verborgen daktuin | Uitzichtpunt |  | 30 | Buggy ok | Hidden gem | Gratis daktuin op de negende verdieping, midden in de stad. Bijna geen toerist kent hem. | Controleer de openingstijden van het dakterras. |
+| N2 | 1 | English Bay Beach - zonsondergang en lachende beelden | Strand |  | 45 | Buggy ok | Voor kinderen | Boomstammen op het zand, zeeschepen in de baai en ernaast veertien reuzen van brons die staan te schateren. | Rustige eerste avond. Houd rekening met de jetlag. |
+| N3 | 2 | VanDusen Botanical Garden - doolhof en vijvers | Overig |  | 90 | Buggy ok | Voor kinderen | Een echte heggendoolhof, waterlelies en grasvelden om te kruipen. Veel rustiger dan Stanley Park. | Er is entree. Bereikbaar per bus. |
+| N4 | 2 | Bloedel Conservatory - vrij vliegende papegaaien | Overig |  | 45 | Buggy ok | Hidden gem, Voor kinderen, Regen | Een warme koepel vol tropische planten waar de vogels los om je heen vliegen. | Ligt in Queen Elizabeth Park. Combineer die twee. Er is entree. |
+| N5 | 2 | Camosun Bog - veenmoeras midden in de stad | Hike |  | 40 | Buggy deels | Hidden gem | Een plankenpad door een eeuwenoud moerasje dat veel inwoners zelf niet kennen. | Ligt aan de rand van Pacific Spirit Park. De aanloop is een bospad. |
+| N6 | 2 | Steveston Village - vissersdorp met verse vis van de boot | Overig |  | 120 | Buggy ok | Hidden gem, Voor kinderen | Houten steigers, vissers die vanaf hun boot verkopen en zonsondergang bij Garry Point Park. | Reken ongeveer een uur reistijd met trein en bus vanuit het centrum. |
+| N7 | 2 | Whytecliff Park - te voet naar een eilandje | Strand |  | 60 | Draagzak | Hidden gem | Bij laag water loop je over de stenen naar een rotseilandje. Vaak zwemmen er zeehonden. | Alleen bij laag water oversteken en op tijd terug. Rotsen zijn glad. |
+| N8 | 2 | Maplewood Flats - vogels en bergen aan het water | Hike |  | 60 | Buggy deels | Hidden gem | Vlak natuurgebied met visarenden, bloemen en uitzicht op de inham. Vijf kilometer aan paden, kies zelf een stuk. | Bereikbaar per bus vanuit North Vancouver. |
+| N9 | 2 | Rice Lake - vlakke boslus rond een stil meertje | Hike | 3.0 | 60 | Buggy ok |  | Rustig rondje door hoog bos, vlak bij Lynn Canyon maar zonder de drukte. | Ligt bij de ingang van het Lower Seymour-gebied. |
+| N10 | 2 | False Creek Ferries - piepklein veerbootje | Excursie |  | 30 | Buggy ok | Voor kinderen | Een badkuip van een bootje dat je langs de skyline naar Granville Island brengt. | Vraag of de buggy uitgeklapt mee kan. |
+| N11 | 2 | Granville Island Water Park - waterspeelplaats en Kids Market | Overig |  | 60 | Buggy ok | Voor kinderen | Gratis waterspeelplaats, met ernaast een gebouw dat helemaal voor kinderen is. | De waterspeelplaats is alleen in de zomer open. Neem droge kleren mee. |
+| N12 | 2 | Museum of Anthropology - reusachtige totempalen | Overig |  | 90 | Buggy ok | Wow, Regen | Metershoge totempalen achter een glazen wand met uitzicht op zee en bergen. | Ligt op het universiteitsterrein. Controleer de openingsdagen. |
+| N13 | 2 | Deep Cove - dorpje aan een fjord | Uitzichtpunt |  | 60 | Buggy ok |  | Steiger, speeltuin en steile groene bergen recht uit het water. Ook mooi zonder de klim naar Quarry Rock. | In de zomer druk. Bereikbaar per bus. |
+| N14 | 2 | Bowen Island - met de veerboot naar een eilanddorp | Overig |  | 300 | Buggy deels | Hidden gem | Twintig minuten varen vanaf Horseshoe Bay en je staat in een andere wereld, met strandjes en een boslus rond Killarney Lake. | Vult de hele dag. Kies dit alleen in plaats van de stad. |
+| N15 | 2 | Vancouver Harbour Flight Centre - rondvlucht met een watervliegtuig | Excursie |  | 60 |  | Wow | Opstijgen vanaf het water in het centrum en over Stanley Park vliegen. | Vraag vooraf naar een baby op schoot en gehoorbescherming. Prijzig en afhankelijk van het weer. |
+| N16 | 2 | Vancouver Aquarium - zeeotters en kwallen | Overig |  | 120 | Buggy ok | Voor kinderen, Regen | Zeeotters van heel dichtbij, midden in Stanley Park. | Reserveer een tijdvak. Goed plan bij regen. |
+| N17 | 3 | Reifel Migratory Bird Sanctuary - kraanvogels naast het pad | Wildlife |  | 60 | Buggy ok | Hidden gem, Voor kinderen | Kraanvogels en eenden lopen gewoon tussen de bezoekers door. Vlakke paden langs het moeras. | Reserveren is verplicht en kan pas drie dagen vooraf. Vraag of een camper mag parkeren. Alleen bij ruime tijd vóór de veerboot. |
+| N18 | 3 | Centennial Beach - warm ondiep water bij de veerhaven | Strand |  | 60 | Buggy ok | Hidden gem, Voor kinderen | Brede zandvlakte met lauw water, een speeltuin en uitzicht op een besneeuwde vulkaan bij helder weer. | Mooie buffer als je te vroeg bent voor de boot. |
+| N19 | 3 | Shaw Centre for the Salish Sea - zeedieren aanraken | Overig |  | 60 | Buggy ok | Voor kinderen, Regen | Klein aquarium op kindhoogte met een bak waarin je zeesterren mag voelen. | In Sidney, vlak bij de veerhaven. |
+| N20 | 3 | Victoria Butterfly Gardens - tropische vlinderkas | Overig |  | 60 | Buggy ok | Voor kinderen, Regen | Duizenden vlinders, flamingo's en schildpadden in een warme jungle. | Vlak bij Butchart Gardens. Combineer ze alleen als er tijd is. |
+| N21 | 3 | British Columbia Aviation Museum - het grootste blusvliegtuig | Overig |  | 60 | Buggy ok | Hidden gem, Regen | Hier staat de Martin Mars, een vliegboot zo groot als een flatgebouw. In 2024 maakte hij zijn laatste vlucht hierheen. | Bij het vliegveld van Victoria. Controleer de openingsdagen. |
+| N22 | 4 | Sidney Spit - zandtong in zee per bootje | Strand |  | 240 | Draagzak | Wow, Hidden gem | Een kilometerslange witte zandtong met wrakhout, zeehonden en bijna niemand. Je komt er alleen per boot. | Voetveer van ongeveer 25 minuten vanaf de steiger in Sidney. Vaart alleen in het seizoen. Nergens schaduw of winkel. |
+| N23 | 4 | Beacon Hill Children's Farm - geitjes knuffelen | Overig |  | 45 | Buggy ok | Voor kinderen | Kleine geitjes die twee keer per dag in volle vaart over het pad rennen. | De boerderij was de laatste seizoenen beperkt open. Controleer de dagen. |
+| N24 | 4 | Cadboro-Gyro Park - speeltuin met zeemonster | Strand |  | 60 | Buggy ok | Hidden gem, Voor kinderen | Een betonnen zeeslang en octopus om op te klimmen, met een rustig zandstrand ernaast. | Beperkte ruimte voor de camper. Vraag op de camping naar de bus. |
+| N25 | 4 | Hatley Castle - kasteel met tuinen aan de lagune | Overig |  | 90 | Buggy deels | Hidden gem | Een kasteel zoals in de film, met Japanse tuin, grote bomen en zicht op zee. | Combineer met Fisgard Lighthouse. Controleer de toegang tot de tuinen. |
+| N26 | 4 | Mystic Beach - waterval die op het strand valt | Hike | 4.0 | 150 | Draagzak | Wow, Hidden gem | Door het regenwoud en over een hangbrug naar een strand waar een waterval van de rots op het zand stort. | Ruim een uur rijden per richting. Modder en wortels. Na stormen zijn stukken van dit kustpad gesloten geweest, dus check het parkbericht. |
+| N27 | 4 | Sandcut Beach - brede waterval op een kiezelstrand | Strand |  | 75 | Draagzak | Wow, Hidden gem | Water dat als een gordijn over de rotsrand op het strand valt. Veel korter lopen dan Mystic Beach. | Ruim een uur rijden per richting. Glad bospad en losse stenen. |
+| N28 | 4 | French Beach - lang strand waar walvissen langskomen | Strand | 1.6 | 75 | Buggy deels | Hidden gem | Rustige baai met picknicktafels in het gras. In de zomer zwemmen er soms grijze walvissen voorbij. | Twintig kilometer voorbij Sooke. Combineer met Sandcut Beach. |
+| N29 | 4 | Sheringham Point Lighthouse - witte vuurtoren op de rotsen | Uitzichtpunt |  | 40 | Draagzak | Hidden gem | Een vuurtoren als op een ansichtkaart, zonder de drukte van Fisgard. | Kort stuk lopen vanaf de parkeerplaats. Smalle weg. |
+| N30 | 4 | Royal BC Museum - mammoet en regenwoud | Overig |  | 90 | Buggy ok | Voor kinderen, Regen | Levensgrote mammoet en nagebouwd bos. Buiten staan totempalen die je gratis kunt bekijken. | Controleer welke zalen open zijn. |
+| N31 | 4 | Fan Tan Alley - de smalste winkelstraat | Overig |  | 30 | Buggy deels | Hidden gem | Een steeg van nog geen anderhalve meter breed in de oudste Chinatown van Canada. | Op loopafstand van de haven. Leuk als tussendoortje. |
+| N32 | 4 | Inner Harbour - met een rond bootje van Victoria Harbour Ferry | Excursie |  | 45 | Beide | Voor kinderen | Kleine ronde bootjes die langs de drijvende huizen en watervliegtuigen varen. | Vraag naar een passend babyvest. |
+| N33 | 5 | BC Forest Discovery Centre - ritje met een oud treintje | Overig |  | 90 | Buggy ok | Voor kinderen | Een smalspoortrein rijdt je door het bos en langs een meer. | In Duncan. Controleer op welke dagen de trein rijdt. |
+| N34 | 5 | Pacific Northwest Raptors - roofvogels scheren over je hoofd | Wildlife |  | 90 | Buggy ok | Wow, Voor kinderen | Uilen, haviken en arenden vliegen vlak over het publiek. Dagelijkse vliegshow in het seizoen. | Bij Duncan. Kies hooguit één grote stop, want de bergweg duurt lang. |
+| N35 | 5 | Duncan - stad van de totempalen | Hike |  | 40 | Buggy ok | Hidden gem | Tientallen totempalen in een klein centrum. Je volgt gele voetstappen op de stoep. | Fijne pauze om de benen te strekken. |
+| N36 | 5 | Chemainus - dorp vol muurschilderingen | Hike |  | 45 | Buggy ok |  | Meer dan vijftig enorme muurschilderingen op gewone huizen en winkels. | Kleine omweg. Parkeer buiten de smalle straten. |
+| N37 | 5 | Bamberton Provincial Park - warm zandstrand onder de Malahat | Strand |  | 60 | Draagzak | Hidden gem | Beschut strand met opvallend warm zeewater en zicht op Mount Baker. | Steil pad omhoog terug naar de parkeerplaats. |
+| N38 | 5 | Petroglyph Provincial Park - oeroude rotstekeningen | Uitzichtpunt |  | 15 | Buggy ok | Hidden gem | Zeewolven en vissen die mensen meer dan duizend jaar geleden in de rots hakten. | Direct langs de snelweg bij Nanaimo. Minder dan vijf minuten lopen. |
+| N39 | 5 | Harbour Quay - pauze aan het water in Port Alberni | Overig |  | 40 | Buggy ok | Voor kinderen | Speeltuin, uitkijktoren en ijs aan de haven. Laatste goede stop vóór de bergweg. | Vul hier ook de tank en de voorraad aan. |
+| N40 | 5 | Green Point Campground - avondverhaal van de parkgidsen | Overig |  | 60 | Beide | Hidden gem, Voor kinderen, Regen | In het bostheater op je eigen camping vertellen parkgidsen over wolven, walvissen en de zee. | Alleen in de zomer. Het programma hangt op de camping. |
+| N41 | 7 | Tofino Air - rondvlucht boven eilanden en gletsjers | Excursie |  | 60 |  | Wow | Vanuit de lucht zie je pas hoe wild deze kust is. Eilandjes, stranden en vaak walvissen. | Vraag naar een baby op schoot en gehoorbescherming. Gaat niet door bij mist. |
+| N42 | 7 | Duffin Cove - verstopt strandje in het dorp | Strand |  | 30 | Draagzak | Hidden gem | Kleine baai op loopafstand van het centrum, met getijdenpoelen en zonsondergang. | Veel traptreden naar beneden. Kijk naar het getij. |
+| N43 | 7 | Tofino Mudflats - uitkijkdek over het wad | Uitzichtpunt |  | 20 | Buggy ok | Hidden gem | Vanaf het dek achter Hotel Zed kijk je over het wad met steltlopers en de bergen erachter. | Mooist bij opkomend water. Neem de verrekijker mee. |
+| N44 | 7 | First Street Dock - watervliegtuigen en vissersboten | Uitzichtpunt |  | 20 | Buggy ok | Voor kinderen | Watervliegtuigen landen voor je neus met de bergen van Meares Island als decor. | Houd kinderen vast, de steiger heeft open randen. |
+| N45 | 7 | Roy Henry Vickers Gallery - kunst in een houten langhuis | Overig |  | 30 | Buggy ok | Hidden gem, Regen | Een donker langhuis met houtsnijwerk en het geluid van trommels. Gratis. | In het dorp. Goed plan bij regen. |
+| N46 | 8 | Clayoquot Sound - zeeotters zoeken per boot | Wildlife |  | 120 | Draagzak | Wow, Hidden gem | Groepen zeeotters die op hun rug in het zeewier drijven. Rustiger water dan een walvistocht. | Zoek op de Otters and Inlets-tocht. Bel vooraf over een baby aan boord en een passend vest. |
+| N47 | 8 | Freedom Cove - drijvend eiland vol tuinen | Excursie |  | 150 |  | Wow, Hidden gem | Een roze en turquoise huis dat een kunstenaarspaar zelf bouwde, drijvend op zee met kassen en een dansvloer. | Alleen in de zomer per watertaxi. Eén bewoner beheert het nu alleen, dus vraag of bezoek kan en of een baby mee mag. |
+| N48 | 9 | Top Bridge Park - hangbrug boven groen rivierwater | Hike |  | 60 | Draagzak | Hidden gem | Hangbrug over de Englishman River met gladde rotsen en diepe zwempoelen waar de buurt zwemt. | Vanaf Rathtrevor loopt een langer bospad. Korte toegang via Chattell Road. |
+| N49 | 9 | Heritage Forest - oerbos achter de huizen | Hike | 2.0 | 45 | Buggy deels | Hidden gem | Reuzenbomen zoals in Cathedral Grove, maar dan stil en zonder drukke weg. | In Qualicum Beach. Vlakke paden met wortels. |
+| N50 | 9 | Morningstar Farm - koeien, geitjes en kaas van Little Qualicum | Overig |  | 45 | Buggy ok | Hidden gem, Voor kinderen | Boerderij waar je vrij rondloopt, dieren aait en zelf melk tapt. | Bij Parksville. Gratis rondleiding op eigen tempo. |
+| N51 | 9 | North Island Wildlife Recovery - beren en arenden van dichtbij | Wildlife |  | 60 | Buggy ok | Hidden gem, Voor kinderen | Opvang voor gewonde dieren, met zwarte beren en een grote volière voor zeearenden. | In Errington. Sluit in de middag, dus ga op tijd. |
+| N52 | 9 | Butterfly World - vlinders en orchideeën | Overig |  | 45 | Buggy ok | Voor kinderen, Regen | Warme kas met vrij vliegende vlinders en vijvers. | Vlak bij de markt met de geiten op het dak. Open van maart tot oktober. |
+| N53 | 9 | Milner Gardens - landgoed boven zee | Overig |  | 75 | Buggy deels | Hidden gem | Theehuis en rododendrons in oud bos, met uitzicht over de zeestraat. | In Qualicum Beach. Controleer de openingsdagen. |
+| N54 | 9 | Deep Bay Marine Field Station - zeedieren aanraken | Overig |  | 45 | Buggy ok | Hidden gem, Voor kinderen, Regen | Klein onderzoekscentrum met een aanraakbak en het skelet van een grijze walvis. | Ongeveer 25 minuten ten noorden van Qualicum Beach. Controleer de openingsdagen. |
+| N55 | 9 | Hamilton Marsh - steiger in een moeras met bergzicht | Uitzichtpunt |  | 40 | Draagzak | Hidden gem | Kort bospad naar een steiger tussen het riet. Kikkers, vogels en Mount Arrowsmith. | Onopvallende ingang langs de weg. Neem muggenspray mee. |
+| N56 | 10 | Pipers Lagoon Park - landtong met visserhutjes | Hike | 1.5 | 40 | Buggy deels | Hidden gem | Smalle strook land met rode arbutusbomen en zicht op kleurige hutjes op Shack Island. | Dicht bij de veerhaven van Departure Bay. Kijk alleen bij genoeg marge vóór de boot. |
+| N57 | 10 | Britannia Mine Museum - met een treintje de mijn in | Overig |  | 90 | Buggy deels | Wow, Voor kinderen, Regen | Een mijntreintje rijdt de berg in. Daarna een licht- en geluidshow in een gebouw van twintig verdiepingen. | Direct langs de weg, met ruimte voor campers. Hard geluid, dus vraag naar een baby in de trein en de show. |
+| N58 | 10 | Sp'akw'us Feather Park - nieuw strandpark aan de fjord | Strand |  | 45 | Buggy ok | Hidden gem, Voor kinderen | Speeltuin met verhalen van de Squamish Nation, een strand en uitzicht op de fjord en de Chief. | Pas sinds 2024 open, dus nog weinig bekend. Vlak bij het centrum van Squamish. |
+| N59 | 10 | Alice Lake - vlak rondje om een bergmeer | Hike | 1.6 | 35 | Buggy deels |  | Kort rondje met zandstrandjes en picknickplekken. | Stevige buggy volstaat. Op drukke dagen kan een dagpas nodig zijn. |
+| N60 | 10 | Browning Lake - picknick onder de klimrotsen | Uitzichtpunt |  | 30 | Buggy ok | Voor kinderen | Helder meertje direct aan de weg met een vlak pad en steile wanden vol klimmers. | Ligt in Murrin Park. Kleine parkeerplaats die snel vol staat. |
+| N61 | 10 | Brohm Lake - smaragdgroen meer met zicht op Tantalus | Hike | 3.5 | 90 | Draagzak | Hidden gem | Rustige boslus met rotsen om op te zitten en een uitkijkpunt op de gletsjers. | Kleine parkeerplaats langs de weg. Het uitkijkpunt vraagt een extra klim. |
+| N62 | 11 | Callaghan Valley - beren langs de weg | Wildlife |  | 90 | Beide | Wow, Hidden gem | In het voorjaar en de vroege zomer grazen zwarte beren vaak in de berm naar het olympisch park. | Blijf in de camper en stop niet op de rijbaan. Rijd rustig vroeg of laat op de dag. Combineer met Alexander Falls. |
+| N63 | 11 | Harmony Lake Loop - meertje boven de boomgrens | Hike |  | 60 | Draagzak | Wow | Plankenpaden, bloemen en spiegelende meertjes vlak bij de gondel. | Onderdeel van het gondelticket. Vaak pas in juli sneeuwvrij. |
+| N64 | 11 | Pika's Traverse - alpiene weg die met de buggy kan | Hike |  | 75 | Buggy ok | Wow | Tussen metershoge sneeuwmuren en gletsjers wandelen, zelfs met een buggy. | Opent als de sneeuw geruimd is. Neem een warme jas en zonnebrand mee. |
+| N65 | 11 | Peak 2 Peak Gondola - korte Spearhead Loop op Blackcomb | Hike | 1.2 | 45 | Draagzak | Hidden gem | Uitzicht op gletsjers en vaak marmotten, met veel minder mensen dan op Whistler Mountain. | Onderdeel van het gondelticket. Stenen en losse grond. |
+| N66 | 11 | Audain Art Museum - maskers en Emily Carr | Overig |  | 60 | Buggy ok | Hidden gem, Regen | Prachtig houten gebouw tussen de bomen met maskers en schilderijen van de westkust. | In het dorp. Controleer de sluitingsdag. |
+| N67 | 11 | Squamish Lil'wat Cultural Centre - zingen en houtsnijden | Overig |  | 75 | Buggy ok | Hidden gem, Voor kinderen, Regen | Leden van twee volken ontvangen je met een lied en laten zien hoe kano's en maskers worden gemaakt. | In Upper Village. Controleer de openingsdagen. |
+| N68 | 11 | Rainbow Park - strand met zicht op de pistes | Strand |  | 60 | Buggy ok | Voor kinderen | Grasveld, steigers en een zandstrandje aan Alta Lake met Whistler en Blackcomb voor je. | Weinig parkeerplek. Pak in de zomer de bus of loop de Valley Trail. |
+| N69 | 11 | Whistler Olympic Plaza - natuurspeeltuin in het dorp | Overig |  | 45 | Buggy ok | Voor kinderen | Houten speeltuin, olympische ringen en in de zomer vaak gratis muziek op het gras. | Op loopafstand van de gondels. |
+| N70 | 12 | North Arm Farm - zelf fruit plukken onder Mount Currie | Overig |  | 45 | Buggy ok | Hidden gem, Voor kinderen | Boerderij met dieren, verse taart en een bergwand van ruim tweeduizend meter erachter. | Bij Pemberton. Controleer wat er te plukken is en of de camper kan keren. |
+| N71 | 12 | Lillooet - oude hangbrug over de Fraser | Hike |  | 30 | Buggy deels | Hidden gem | Voetgangersbrug van meer dan honderd jaar oud, hoog boven de rivier in een woestijnachtig dal. | Kan heet zijn. In Lillooet is ook brandstof, tussen Pemberton en Lillooet niet. |
+| N72 | 12 | Historic Hat Creek Ranch - postkoets en goud zoeken | Overig |  | 90 | Buggy deels | Hidden gem, Voor kinderen | Een echte halteplaats uit de goudkoorts, met postkoets, dieren en een ondergronds winterhuis van de Secwépemc. | Ongeveer elf kilometer ten noorden van Cache Creek. Open vanaf mei. Vraag of de koets rijdt. |
+| N73 | 13 | Ashcroft - westernstadje vol glasmozaïek | Hike |  | 45 | Buggy ok | Hidden gem | Slaperig stadje in de droogste streek van Canada, met overal kleurige mozaïeken op straat. | Kleine omweg vanaf Cache Creek. Ga vroeg, het wordt hier heet. |
+| N74 | 13 | Desert Hills Ranch - boerenmarkt in de woestijn | Overig |  | 30 | Buggy ok | Hidden gem, Voor kinderen | Grote boerenwinkel met fruit, taco's en dieren tussen de kale heuvels. | Bij Ashcroft. Controleer of het seizoen begonnen is. |
+| N75 | 13 | Juniper Beach Provincial Park - rivierstrand tussen de treinen | Strand |  | 40 | Beide | Hidden gem | Groene oase aan de Thompson met zand, alsem en lange goederentreinen aan beide kanten. | Sterke stroming, dus pootjebaden alleen aan de kant. |
+| N76 | 13 | Riverside Park - strand en waterspeelplaats in Kamloops | Overig |  | 60 | Buggy ok | Voor kinderen | Gratis waterspeelplaats, speeltuin en strand waar twee rivieren samenkomen. | Goede lunchstop op een hete dag. Parkeer de camper aan de rand. |
+| N77 | 13 | BC Wildlife Park - witte beer en minitrein | Wildlife |  | 120 | Buggy ok | Voor kinderen | Opvangpark met een zeldzame witte geestbeer, grizzly's en een treintje rond het terrein. | Een kwartier ten oosten van Kamloops. Op de route naar Clearwater een omweg. |
+| N78 | 13 | Dutch Lake - zwemmeer met schildpadden | Strand |  | 45 | Buggy deels | Hidden gem, Voor kinderen | Warm, ondiep meer in Clearwater met steiger, gras en een moerasje waar schildpadden op boomstammen zonnen. | Ideaal na de boodschappen en vóór het park. |
+| N79 | 13 | Triple Decker Falls - drie watervallen onder elkaar | Hike | 1.6 | 50 | Draagzak | Hidden gem | Verscholen waterval op vijf minuten van Clearwater. Vaak sta je er alleen. | Kort maar steil. Overslaan na regen. |
+| N80 | 14 | Dawson Falls - doorrijden naar de kolkende Mushbowl | Uitzichtpunt |  | 15 | Beide | Hidden gem | De rivier perst zich door een gat in de lava, vlak naast de brug. De meeste mensen rijden er langs. | Net voorbij Dawson Falls. Houd kinderen vast bij de rand. |
+| N81 | 14 | Ray Farm - verlaten boerderij en minerale bron | Hike |  | 60 | Draagzak | Hidden gem | Ingestorte pionierswoning in een bloemenweide vol grondeekhoorns, met een borrelende minivulkaan van mineraalwater. | Makkelijk grindpad vanaf de grote parkeerplaats. Kijk uit voor beren. |
+| N82 | 14 | Bailey's Chute - razende stroomversnelling | Hike |  | 40 | Draagzak | Hidden gem | Vlonder boven een muur van wit water. Eind augustus springen hier zalmen. | Kort pad vanaf de parkeerplaats. Het langere vervolg is niet nodig. |
+| N83 | 14 | Clearwater Lake Tours - boottocht door de wildernis | Excursie |  | 240 |  | Wow, Hidden gem | Varen over een meer zonder wegen, tussen regenwoud en watervallen. Soms staan er beren op de oever. | Vertrek diep in het park, 68 km vanaf Clearwater. Vraag naar babyvest en duur. |
+| N84 | 15 | Moul Falls - achter het water staan | Hike | 6.0 | 150 | Draagzak | Wow | Beneden kun je bij laag water achter een waterval van 35 meter langs lopen. | Het laatste stuk is steil, nat en glad. Ga om de beurt en laat de baby droog bij de ander. |
+| N85 | 15 | Green Mountain Viewing Tower - uitkijktoren over het park | Uitzichtpunt |  | 60 | Draagzak | Wow, Hidden gem | Boven op een heuvel kijk je over eindeloos bos, vulkanen en sneeuwtoppen. | Smalle bochtige weg. Vraag bij het bezoekerscentrum of jullie camper omhoog mag. |
+| N86 | 15 | Dragon's Tongue - lopen over een lavastroom | Hike |  | 75 | Draagzak | Hidden gem | Kort stuk van een lange route naar een veld van gestolde lava en een waterval. | Begint bij de camping aan Clearwater Lake. Keer om na het lavaveld. |
+| N87 | 16 | Blue River Safari - beren kijken per boot | Wildlife |  | 75 | Draagzak | Wow | Per boot langs de oevers van Grizzly Bear Valley, op zoek naar beren, elanden en arenden. | Direct aan de route. Vraag naar babyvest, vertrektijd en de boot zonder harde wind. De rijdag wordt hierdoor lang. |
+| N88 | 16 | Overlander Falls - brede waterval van de Fraser | Hike |  | 40 | Draagzak | Hidden gem | Kort bospad naar een lichtblauwe waterval die bijna iedereen voorbijrijdt. | Twee kilometer voorbij het bezoekerscentrum van Mount Robson. Houd afstand van de rand. |
+| N89 | 16 | Mount Robson Visitor Centre - pad Journey Through Time | Hike | 1.0 | 30 | Draagzak | Hidden gem | Kort verhalenpad achter het bezoekerscentrum, met de hoogste berg van de Canadese Rockies boven je. | Combineer met de pauze bij het bezoekerscentrum. |
+| N90 | 16 | Cranberry Marsh - vogels en bergen bij Valemount | Hike |  | 45 | Buggy deels | Hidden gem | Vlak pad langs een moeras met uitkijktoren en drie bergketens rondom. | Loop alleen het stuk tot de toren. Muggenspray mee. |
+| N91 | 17 | Mary Schäffer Loop - oeverpad langs Maligne Lake | Hike | 3.2 | 75 | Buggy deels | Wow | Het beroemde meer met gletsjers, maar dan te voet. Het eerste stuk is verhard. | Begint bij de eerste parkeerplaats. Na de verharde kilometer wordt het een bospad. |
+| N92 | 17 | Moose Lake - stil meertje met kans op elanden | Hike | 2.7 | 75 | Draagzak | Hidden gem | Mos, rotsblokken en een verborgen meertje. Vroeg op de dag staan er soms elanden. | Begin op het pad naar Bald Hills. Maak geluid voor beren. |
+| N93 | 17 | Lorraine Lake - met Mona Lake vlak erachter | Hike | 5.2 | 150 | Draagzak | Hidden gem | Eerste stuk van het beroemde Skyline Trail, met twee spiegelende bosmeertjes. | 80 m stijgen. Niet combineren met een lange boottocht. |
+| N94 | 17 | Beaver Lake - oud karrenspoor naar een bergmeer | Hike | 4.0 | 90 | Buggy deels | Hidden gem | Breed en vlak pad naar een stil meer met een steile rotswand erachter. | Begint bij de Jacques Lake-parkeerplaats voorbij Medicine Lake. Kan modderig zijn. |
+| N95 | 17 | Maligne Lake Road - vroeg op zoek naar beren en elanden | Wildlife |  | 90 | Beide | Wow | Een van de beste wegen van het park om wild te zien. In de ochtend is het er stil. | Blijf in de camper. Houd 100 m afstand tot beren en 30 m tot elanden. Er is geen benzinestation. |
+| N96 | 18 | Jasper Lake - kilometers ondiep water en zand | Strand |  | 75 | Draagzak | Wow, Hidden gem, Voor kinderen | Je loopt ver het meer in tot je knieën, met bergen rondom. Een strand dat bijna niemand verwacht. | Ongeveer twintig minuten ten oosten van Jasper. Loop niet over de kwetsbare duinen aan de oostkant. |
+| N97 | 18 | Jasper House - uitzicht op een oude handelspost | Uitzichtpunt | 0.7 | 20 | Draagzak | Hidden gem | Kort pad naar een uitkijkpunt over de rivier. Langs deze weg staan vaak dikhoornschapen. | Combineer met Jasper Lake. |
+| N98 | 18 | Lake Annette - turquoise meer met zandstrand | Hike | 2.4 | 60 | Buggy ok | Wow, Voor kinderen | Helder blauwgroen water, een zandstrand, speeltuin en een volledig verhard rondje. | Dé buggywandeling van Jasper. Parkeer bij de westelijke parkeerplaats. |
+| N99 | 18 | Lake Edith - warm strand om te spelen | Strand |  | 60 | Buggy deels | Voor kinderen | Ondieper en iets warmer dan Lake Annette, met tafels en vuurplaatsen. | Het strand is breder later in de zomer. |
+| N100 | 18 | Lac Beauvert - rondje om een smaragdgroen meer | Hike | 3.5 | 75 | Buggy deels |  | Glashelder water met de bergen erin weerspiegeld, langs een beroemd oud hotel. | Weer open na de brand. Verbrande bomen zijn nog zichtbaar, blijf op het pad. |
+| N101 | 18 | Old Fort Point - snel hoog boven de rivier | Hike | 3.8 | 90 | Draagzak | Wow | In een uur sta je op een kale rots met rondom uitzicht op Jasper en de Athabasca. | 130 m stijgen. Neem het brede pad achter het infobord, niet de steile trap. |
+| N102 | 18 | Valley of the Five Lakes - alleen Wetland Way | Hike | 1.8 | 40 | Buggy ok | Hidden gem | Nieuw vlak pad met een brug over het moeras en bankjes, dwars door jong bos na de brand. | Eerste deel van de merenroute. Keer om vóór de steile lussen. |
+| N103 | 18 | Jasper SkyTram - in zeven minuten boven de boomgrens | Overig |  | 120 | Draagzak | Wow | Op 2263 meter kijk je over zes bergketens. Alpiene paden beginnen direct bij het bergstation. | Gratis pendelbus vanuit Jasper zit bij het ticket, dus de camper kan blijven staan. Koud en winderig. Vraag naar advies voor een baby op hoogte. |
+| N104 | 18 | Kinney Lake - eerste meer op het pad naar Berg Lake | Hike | 10.0 | 240 | Draagzak | Wow | Breed pad langs een wilde rivier naar een blauw meer onder Mount Robson. | Lange dag met ruim een uur rijden per richting. 131 m stijgen. Aan de bovengrens met een baby. |
+| N105 | 19 | Sixth Bridge - picknick aan de Maligne River | Hike |  | 60 | Buggy deels | Hidden gem | Groen snelstromend water en picknicktafels in het bos. Een goed alternatief voor de gesloten kloof. | Dit deel is open. Loop niet door richting Fifth Bridge. |
+| N106 | 19 | Pyramid Lake - lus naar de rode stoelen boven Jasper | Hike | 5.3 | 120 | Draagzak | Wow, Hidden gem | Een van de mooiste uitzichten van het park, met stoelen om te blijven zitten. | Begint aan het eind van Pyramid Lake Road. 75 m stijgen. |
+| N107 | 19 | Cottonwood Creek - bevers en vogels vlak bij het dorp | Hike |  | 40 | Draagzak | Hidden gem | Stil water met spiegelende bergen. In de avond zie je vaak bevers. | Langs de weg naar Pyramid Lake. |
+| N108 | 19 | Marjorie Lake - meertje op loopafstand van Jasper | Hike | 3.6 | 90 | Draagzak | Hidden gem | Kort bospad vanuit het dorp naar een meertje waar je zelden iemand ziet. | Rustig omhoog lopen. Verder naar Caledonia Lake is niet nodig. |
+| N109 | 19 | Miette Hot Springs - warm bad tussen de bergen | Overig |  | 150 | Draagzak | Wow, Voor kinderen | Drie baden met warm bronwater, midden in de bergen. Schapen lopen over de parkeerplaats. | Op de smalle weg mag een voertuig hooguit 7,5 m zijn. Zoek ander vervoer als jullie camper langer is. Zwemluier verplicht. |
+| N110 | 19 | Jasper-Yellowhead Museum - pelsjagers en pioniers | Overig |  | 45 | Buggy ok | Regen | Klein museum over de ontdekking van de Rockies. | Voor een natte ochtend. |
+| N111 | 20 | Horseshoe Lake - diepblauw meer tussen de rotsen | Hike |  | 45 | Draagzak | Wow, Hidden gem | Hoefijzervormig meer met helder diep water waar waaghalzen van de kliffen springen. | Geen hekken langs de rotsen. Controleer of het pad na de brand open is. |
+| N112 | 20 | Goats and Glaciers Viewpoint - berggeiten boven de rivier | Uitzichtpunt |  | 20 | Beide | Wow, Hidden gem | Berggeiten likken hier mineralen van de steile oever. Je kijkt uit op de Athabasca en een gletsjer. | Ruime stop langs de weg. Neem de verrekijker mee. |
+| N113 | 20 | Lower Sunwapta Falls - drie watervallen voor jezelf | Hike | 2.6 | 60 | Draagzak | Wow, Hidden gem | De meeste mensen stoppen bij de bovenste val. Beneden liggen er nog drie, met open uitzicht. | 87 m dalen en weer stijgen. De parkeerplaats is krap voor een grote camper. |
+| N114 | 20 | Honeymoon Lake - avondlicht op je eigen meer | Strand |  | 45 | Draagzak | Hidden gem | Vanaf de camping loop je naar het water. In de avond is het spiegelglad. | IJskoud water. Houd rekening met muggen. |
+| N115 | 21 | Stanley Falls - acht watervallen op één wandeling | Hike | 4.0 | 90 | Draagzak | Wow, Hidden gem | Een kloof met de ene waterval na de andere, langs Beauty Creek. Vaak ben je er alleen. | Kleine onopvallende parkeerplaats, lastig voor een grote camper. Open randen langs de kloof. |
+| N116 | 21 | Stutfield Glacier - ijs dat over de rand hangt | Uitzichtpunt |  | 15 | Beide | Wow, Hidden gem | Twee ijsvallen hangen honderden meters hoog over de bergrand. | Ruime parkeerstrook. Veel mensen rijden door naar het drukke centrum. |
+| N117 | 21 | Tangle Creek Falls - waterval in trappen langs de weg | Waterval |  | 15 | Beide | Wow | Hoge trapwaterval direct aan de weg. Vaak staan er schapen. | Parkeerplaats ligt aan de overkant. Voorzichtig oversteken. |
+| N118 | 21 | Columbia Icefield Skywalk - glazen vloer boven het dal | Uitzichtpunt |  | 90 | Buggy ok | Wow | Je loopt op glas, 280 meter boven de vallei. Het pad is vlak en geschikt voor een buggy. | Alleen met de pendelbus vanaf het Icefield Centre. Ticket vooraf kopen. |
+| N119 | 21 | Athabasca Glacier - tot vlak voor het ijs | Hike | 1.8 | 60 | Draagzak | Wow | Bordjes laten zien waar het ijs in elk jaar lag. Je staat oog in oog met een gletsjer. | 60 m stijgen en een ijzige wind. Ga nooit het ijs op. |
+| N120 | 21 | Athabasca Glacier - maanlandschap op de Forefield Trail | Hike | 3.6 | 60 | Draagzak | Hidden gem | Vlak pad door kale rots waar honderd jaar geleden nog ijs lag. Veel rustiger dan het pad naar de tong. | Begint tegenover het Icefield Centre. Neem mutsen mee. |
+| N121 | 21 | Wilcox Viewpoint - rode stoelen met gletsjerzicht | Hike | 2.4 | 60 | Draagzak | Wow, Hidden gem | Het mooiste uitzicht op het Columbia-ijsveld voor weinig moeite. Vaak grazen er dikhoornrammen. | Eerste kilometer is stevig omhoog. Keer om bij de stoelen. Parkeer bij Wilcox Creek Campground. |
+| N122 | 21 | Parker Ridge - bergrug boven de Saskatchewan Glacier | Hike | 5.4 | 180 | Draagzak | Wow | Boven op de rug zie je ineens een gletsjer van kilometers lang. | 250 m stijgen. Sneeuw tot in juli. In het voorjaar soms gesloten. |
+| N123 | 21 | Boundary Lake - meertje op de grens van twee parken | Hike |  | 30 | Draagzak | Hidden gem | Kort pad vanaf Sunwapta Pass naar een bergmeer dat op geen enkele route staat. | Kan nat zijn. |
+| N124 | 21 | Panther Falls - waterval die onder je verdwijnt | Hike |  | 40 | Draagzak | Wow, Hidden gem | Vanaf het uitzicht op Bridal Veil Falls daal je in tien minuten af naar een brullende waterval van zestig meter. | Kort, steil en glad. Alleen bij droog weer. Het uitzicht boven is ook zonder wandelen mooi. |
+| N125 | 21 | Weeping Wall - rotswand vol watervallen | Uitzichtpunt |  | 10 | Beide | Hidden gem | Tientallen dunne watervallen lopen langs een wand van honderden meters. | Snelle stop langs de weg. Mooist vroeg in de zomer. |
+| N126 | 22 | Saskatchewan River Crossing - drie rivieren en een muur van toppen | Uitzichtpunt |  | 20 | Beide | Hidden gem | Breed uitzicht over het dal van de Saskatchewan, met picknicktafels. | Het uitkijkpunt heet Howse Pass Viewpoint. Bij de kruising is ook brandstof. |
+| N127 | 22 | Waterfowl Lakes - spiegelmeer zonder drukte | Uitzichtpunt |  | 30 | Draagzak | Wow, Hidden gem | Turquoise water met Mount Chephren als een piramide erachter. Rustiger dan Peyto en Bow Lake. | Parkeerstrook aan de weg. Mooist in de ochtend zonder wind. |
+| N128 | 22 | Bow Summit - verder dan het uitzicht op Peyto | Hike |  | 120 | Draagzak | Hidden gem | Loop door na het drukke platform en je staat tussen marmotten, fluithazen en bloemen. | Lang sneeuw. Kies zelf een keerpunt. |
+| N129 | 22 | Bow Glacier Falls - waterval uit de gletsjer | Hike | 5.6 | 150 | Draagzak | Wow | Langs de oever van Bow Lake naar een waterval die recht uit het ijs komt. | Na een dodelijke rotsval in 2025 pas in juli 2026 weer open. Ga niet voorbij het bord aan het einde. Trappen langs de kloof. |
+| N130 | 22 | Crowfoot Glacier Viewpoint - gletsjer als een kraaienpoot | Uitzichtpunt |  | 15 | Beide | Wow | Gletsjer die boven Bow Lake aan de rots hangt. Je hoeft er niet voor te lopen. | Grote parkeerstrook. |
+| N131 | 22 | Hector Lake Viewpoint - het meer dat iedereen mist | Uitzichtpunt |  | 10 | Beide | Hidden gem | Groot blauw gletsjermeer, half verscholen achter de bomen. | Alleen kijken vanaf de weg. Het pad naar de oever is nat en modderig. |
+| N132 | 22 | Herbert Lake - spiegel van Mount Temple | Strand |  | 30 | Draagzak | Wow, Hidden gem | Klein meertje naast de weg waarin de bergen perfect weerspiegelen. Lokale zwemplek. | Laatste stop vóór Lake Louise. Ga vroeg of in de avond. |
+| N133 | 23 | Lake Louise Ski Resort - met de gondel grizzly's kijken | Wildlife |  | 150 | Draagzak | Wow | In het voorjaar en de vroege zomer lopen er vaak grizzly's onder de gondel en op de weide. | Kies de dichte gondel, niet de stoeltjeslift. Open vanaf begin juni. |
+| N134 | 23 | Morant's Curve - trein, rivier en bergen | Uitzichtpunt |  | 30 | Beide | Wow | De beroemdste treinfoto van Canada. Kilometerslange treinen buigen langs de Bow River. | Kleine parkeerplaats, met een camper lastig. Rijd vanaf Lake Louise over de Bow Valley Parkway. |
+| N135 | 23 | Lake Louise Village - rivierpad Bow River Loop | Hike |  | 60 | Buggy ok | Hidden gem | Breed pad langs de lichtblauwe rivier, op loopafstand van het dorp. Zonder shuttle of drukte. | Loop een deel en keer om wanneer je wilt. |
+| N136 | 23 | Fairview Lookout - Lake Louise van boven | Hike | 2.4 | 45 | Draagzak | Hidden gem | Kort klimmetje naar een platform met het meer en het kasteelhotel onder je. | Begint bij het botenhuis. Steil maar kort. |
+| N137 | 23 | Moraine Lake - het beroemde uitzicht vanaf de Rockpile | Uitzichtpunt | 0.7 | 40 | Draagzak | Wow | Vanaf de stenen heuvel zie je tien toppen en het felblauwe water in één beeld. | Alleen per shuttle. Veel traptreden. |
+| N138 | 23 | Consolation Lakes - rust achter Moraine Lake | Hike | 5.8 | 150 | Draagzak | Wow, Hidden gem | Bijna vlak bospad naar een meer onder steile wanden, weg van de massa. | Begint bij Moraine Lake. Soms geldt een minimale groepsgrootte vanwege grizzly's. |
+| N139 | 23 | Silverton Falls - korte waterval zonder drukte | Hike |  | 40 | Draagzak | Hidden gem | Hoge smalle waterval vlak bij jullie camping, waar bijna niemand stopt. | Parkeer bij Rockbound Lake naast Castle Junction. Smal pad met wortels en een open helling. |
+| N140 | 23 | Marble Canyon - zeven bruggen boven een blauwe kloof | Hike | 1.8 | 60 | Draagzak | Wow, Hidden gem | Johnston Canyon zonder de massa. Je steekt steeds opnieuw een kloof van bijna veertig meter diep over. | Via Highway 93 South vanaf Castle Junction, zonder telefoonbereik. In het voorjaar soms dicht door hoog water. |
+| N141 | 23 | Paint Pots - oranje aarde en groene bronnen | Hike | 2.0 | 50 | Draagzak | Hidden gem | Knalrode modder en ronde bronnen waar de Ktunaxa eeuwen verf haalden. | Heilige plek, neem niets mee. Combineer met Marble Canyon en Numa Falls. |
+| N142 | 23 | Numa Falls - twee minuten lopen naar wild water | Waterval |  | 20 | Beide | Hidden gem | De hele rivier perst zich door een smalle geul onder een brug. | Picknickplek langs Highway 93 South. |
+| N143 | 23 | Vista Lake - bergmeer onder de weg | Hike | 2.8 | 75 | Draagzak | Hidden gem | Je kijkt vanaf de weg op een groen meer en loopt er in een half uur naartoe. | Het stijgen komt op de terugweg. Smal pad. |
+| N144 | 24 | Vermilion Lakes - avondlicht op Mount Rundle | Uitzichtpunt |  | 45 | Buggy ok | Wow | Drie ondiepe meren met de beroemdste berg van Banff erin weerspiegeld. | Smalle weg met kleine parkeerplekken. Loop of fiets vanaf het dorp. |
+| N145 | 24 | Fenland Trail - rustig rondje langs de beek | Hike | 2.1 | 40 | Buggy deels | Hidden gem | Sprookjesbos op loopafstand van het dorp, vaak met herten langs het water. | Vlak met wortels. In het voorjaar soms dicht als de wapitiherten jongen krijgen. |
+| N146 | 24 | Hoodoos Viewpoint - rotspilaren boven de Bow River | Uitzichtpunt |  | 30 | Buggy deels | Wow | Grillige zandpilaren en een enorm uitzicht op Mount Rundle, op loopafstand van jullie camping. | Ga in de avond, dan zijn de bussen weg. |
+| N147 | 24 | Tunnel Mountain Campground - rondje vanaf de camper | Hike |  | 90 | Buggy deels |  | Bospad met bergzicht dat gewoon op de camping begint. Ideaal voor een slaapje onderweg. | Vast grind met een paar losse stukken. Kort het rondje in als je wilt. |
+| N148 | 24 | Surprise Corner - kasteelhotel tussen de bomen | Uitzichtpunt |  | 20 | Buggy ok | Wow | Het beroemde Banff Springs Hotel recht tegenover je, met de Bow Falls eronder. | Weinig parkeerplek. Neem de bus. |
+| N149 | 25 | Cascade Ponds - spelen met bergen rondom | Overig |  | 75 | Buggy ok | Hidden gem, Voor kinderen | Ondiepe vijvers, bruggetjes en gras. Hier picknicken gezinnen uit de buurt. | Aan de weg naar Lake Minnewanka. Vuurplaatsen aanwezig. |
+| N150 | 25 | Johnson Lake - strandje en oude bomen | Hike | 3.0 | 75 | Draagzak | Hidden gem, Voor kinderen | Het warmste zwemmeer van Banff, met een van de oudste douglassparren van Alberta langs het pad. | Parkeerplaats snel vol. Wortels en een smal stuk aan de noordkant. |
+| N151 | 25 | Lower Bankhead - spookstad van een mijndorp | Hike | 1.1 | 40 | Draagzak | Hidden gem | Ruïnes van een verdwenen stad midden in het nationale park. In de zomer groeit er rabarber van de oude moestuinen. | Trap naar beneden. Aan de weg naar Lake Minnewanka. |
+| N152 | 25 | Stewart Canyon - oeverpad naar een houten brug | Hike | 3.0 | 75 | Draagzak |  | Begint verhard langs Lake Minnewanka en eindigt bij een brug over een smalle kloof. | Na de eerste kilometer wortels en een open randje. |
+| N153 | 25 | Lake Minnewanka Cruise - varen tussen de bergwanden | Excursie |  | 75 | Beide | Wow | Een uur over het grootste meer van Banff, tot diep tussen de bergen. | Vraag naar de buggy en de babyplaats. Parkeren gaat het best vroeg. |
+| N154 | 26 | Banff Gondola - vlonderpad op de bergrug | Overig |  | 150 | Draagzak | Wow | In acht minuten naar 2281 meter. Daar loopt een houten vlonder over de kam met uitzicht op zes bergketens. | Bus vanaf het dorp. Reserveer vooraf. Veel lage treden op het vlonderpad. |
+| N155 | 26 | Banff Sunshine Village - bloemenweiden bij Rock Isle Lake | Hike |  | 240 | Draagzak | Wow | Hoge bergweiden vol bloemen en een meer met een eilandje. Je begint al boven de boomgrens. | De gondel rijdt ongeveer van begin juli tot begin september. Vaak sneeuw tot in juli. |
+| N156 | 26 | Tunnel Mountain - kleine berg, groot uitzicht | Hike | 4.8 | 120 | Draagzak | Wow | De makkelijkste top van Banff, met het hele dorp onder je. | Ongeveer 260 m stijgen. Begin bij de bovenste parkeerplaats om het korter te maken. |
+| N157 | 26 | Sundance Trail - verhard pad langs de rivier | Hike | 7.4 | 120 | Buggy ok | Hidden gem | Vlak en verhard, met uitzicht over de Bow River en weinig mensen. | Keer om waar je wilt. De kloof aan het einde is steil en alleen met draagzak. |
+| N158 | 26 | Cave and Basin - de grot waar het nationale park begon | Overig |  | 60 | Buggy ok | Voor kinderen, Regen | Warme bron in een grot en buiten een vlonder boven een moeras met tropische visjes en slangetjes. | Het ruikt naar zwavel. Begin van de Sundance Trail. |
+| N159 | 26 | Banff Upper Hot Springs - warm bad met bergzicht | Overig |  | 90 | Beide | Voor kinderen | Dobberen in warm bronwater met Mount Rundle voor je. | Zwemluier mee. Houd het kort met een baby, het water is heet. Neem de bus. |
+| N160 | 26 | Mount Norquay Viewpoint - hele dal in één blik | Uitzichtpunt |  | 30 | Beide | Wow, Hidden gem | Groene helling boven Banff met uitzicht op het dorp, Mount Rundle en vaak schapen. | Scherpe haarspeldbochten. Neem de gratis pendelbus in plaats van de camper. |
+| N161 | 26 | Policeman's Creek - vlonder onder de Three Sisters | Hike |  | 60 | Buggy ok | Hidden gem | Plankenpad door Canmore met de drie beroemde toppen boven het riet. | Twintig minuten rijden vanaf Banff. Leuk met koffie in het dorp. |
+| N162 | 26 | Quarry Lake - zwemmen met uitzicht op Ha Ling Peak | Strand |  | 60 | Buggy deels | Hidden gem, Voor kinderen | Weide, spiegelend meer en bergen rondom. Favoriet bij gezinnen uit Canmore. | Betaald parkeren en snel vol. |
+| N163 | 26 | Grassi Lakes - felgroene poeltjes boven Canmore | Hike | 4.0 | 120 | Draagzak | Wow | Twee onwaarschijnlijk heldere meertjes onder een klimwand. | In 2026 twee maanden dicht door een rotsval. Controleer het padbericht. Steile weg, dus geen plek voor een grote camper. |
+| N164 | 27 | Spiral Tunnels Viewpoint - trein die zichzelf kruist | Uitzichtpunt |  | 30 | Beide | Wow, Voor kinderen | Een lange trein komt boven uit de berg terwijl het einde er onder nog in rijdt. | Geduld nodig, treinen hebben geen vaste tijden. Kijk vanuit welke rijrichting je de parkeerplaats op mag. |
+| N165 | 27 | Hamilton Falls - verborgen waterval bij Emerald Lake | Hike | 1.6 | 45 | Draagzak | Hidden gem | Kort bospad vanaf de drukke parkeerplaats naar een waterval waar bijna niemand komt. | Een stukje omhoog. Keer om na de waterval. |
+| N166 | 27 | Field - bergdorp met fossielen van 500 miljoen jaar | Overig |  | 45 | Buggy ok | Hidden gem | Handvol gekleurde huizen onder een steile berg. In het bezoekerscentrum liggen beroemde fossielen. | Een paar minuten van de camping. Goede plek voor koffie. |
+| N167 | 28 | Kicking Horse Campground - bloemenpad langs de rivier | Hike |  | 45 | Draagzak | Hidden gem | Schaduwrijk pad langs het melkblauwe water dat om de hoek van jullie plek begint. | Start bij de brug, tegenover Monarch Campground. Smal pad. |
+| N168 | 28 | Kicking Horse Pass - oude weg naar de Great Divide | Hike | 5.4 | 90 | Buggy ok | Hidden gem | Oude autovrije snelweg naar de boog waar een beekje zich splitst naar twee oceanen. | Verhard vanaf de parkeerplaats van Lake O'Hara. Dit is berengebied, praat hardop. |
+| N169 | 28 | Ross Lake - spiegelmeer onder een steile wand | Hike | 5.8 | 150 | Draagzak | Hidden gem | Rustig bosmeer dat je bereikt via de oude weg. Een goed plan als Lake O'Hara vol is. | 140 m stijgen. Eerste twee kilometer verhard. |
+| N170 | 28 | Angel's Staircase Falls - wandelen voorbij Takakkaw | Hike |  | 75 | Draagzak | Hidden gem | Makkelijk pad door het dal met zijpaadjes naar twee stille watervallen. | Alleen als je vervoer naar Takakkaw Falls hebt. Met meer dan 7 m moet je achteruit door de bochten. |
+| N171 | 29 | Wapta Falls - kleine Niagara in het bos | Hike | 4.4 | 90 | Draagzak | Wow, Hidden gem | De hele rivier valt over een breedte van 150 meter naar beneden. Vaak sta je er met een handvol mensen. | Uit de richting Field mag je niet linksaf. Rijd 5,5 km door tot de afslag Beaverfoot en keer daar. Onderaan is geen veilig pad. |
+| N172 | 29 | Golden Skybridge - hangbruggen boven een diepe kloof | Overig | 1.2 | 120 | Draagzak | Wow | De twee hoogste hangbruggen van Canada, met een waterval onder je voeten. | Ruimte voor campers. Geen minimumleeftijd voor de bruggen, wel voor de andere attracties. Vroeg is het rustig. |
+| N173 | 29 | Northern Lights Wolf Centre - wolven van dichtbij | Wildlife |  | 45 | Buggy ok | Hidden gem, Voor kinderen | Verzorgers vertellen in 25 minuten over hun wolven, die een paar meter verderop lopen. | In Blaeberry, bij Golden. De wandeling met wolven is pas vanaf 16 jaar. |
+| N174 | 29 | Kicking Horse Pedestrian Bridge - houten brug in Golden | Hike |  | 30 | Buggy ok | Voor kinderen | Gebouwd door vrijwilligers en de langste in zijn soort van Canada. Speeltuin en rivierpad ernaast. | Lunchstop in het centrum. |
+| N175 | 29 | Kicking Horse Mountain Resort - grizzly Boo en de gondel | Wildlife |  | 180 | Draagzak | Wow | Boo is een geredde grizzly in een enorm bergterrein. Boven wacht het hoogste restaurant van Canada. | Naar Boo gaat een stoeltjeslift, dus vraag naar regels voor een baby. Reken op een halve dag. |
+| N176 | 29 | Reflection Lake - vogels in de Columbia Wetlands | Uitzichtpunt |  | 25 | Draagzak | Hidden gem | Moeras met schildpadden, visarenden en bergen, vlak buiten Golden. | Korte stop. Verrekijker mee. |
+| N177 | 29 | Bear Creek Falls - verscholen gletsjerwaterval | Hike | 1.0 | 60 | Draagzak | Hidden gem | Kort pad omlaag naar een waterval in een mossig bos. | Uit de richting Golden mag je niet linksaf. Keer bij Hermit en kom terug. 95 m klimmen op de terugweg. |
+| N178 | 29 | Rogers Pass Discovery Centre - lawines en grizzly's | Overig |  | 40 | Buggy ok | Voor kinderen, Regen | Beren op ware grootte, modeltreinen en het verhaal van de gevaarlijkste pas van Canada. | Ook de plek om naar sneeuw en paden te vragen. |
+| N179 | 29 | Abandoned Rails Trail - oude spoorlijn op de pas | Hike |  | 45 | Buggy deels |  | Makkelijk pad over het oude spoor, met lawinegalerijen en bergtoppen. | Begint bij het Discovery Centre. Kan in juni nog nat zijn van de sneeuw. |
+| N180 | 29 | Loop Brook - reuzenpilaren in het bos | Hike |  | 50 | Draagzak | Hidden gem | Je loopt tussen stenen pilaren die ooit de trein over het dal droegen. | Dicht bij jullie camping. Steile stukken. |
+| N181 | 30 | Giant Cedars Boardwalk - ceders van vijfhonderd jaar | Hike | 0.5 | 30 | Draagzak | Wow | Een houten pad met trappen tussen reuzenbomen in een regenwoud ver van zee. | Dertig kilometer vóór Revelstoke, langs de snelweg. Veel treden, dus geen buggy. |
+| N182 | 30 | Skunk Cabbage Boardwalk - vlonder door het moeras | Hike |  | 40 | Buggy deels | Hidden gem | Vernieuwde vlonder met drie platforms boven een moeras vol grote gele planten en vogels. | Twee kilometer van de Giant Cedars. Heen en terug, geen rondje. |
+| N183 | 30 | Sutherland Falls - waterval en warm zwemmeer | Strand |  | 90 | Buggy deels | Hidden gem, Voor kinderen | Waterval van twaalf meter en een ondiepe zwemlagune in hetzelfde park. | In Blanket Creek Park, 25 km ten zuiden van Revelstoke. Heerlijk op een warme dag. |
+| N184 | 30 | Begbie Falls - waterval in het cederbos | Hike |  | 45 | Draagzak | Hidden gem | Kwartiertje lopen naar een uitzicht op een waterval in dicht bos. | De laatste kilometers zijn onverhard. Controleer de huurvoorwaarden van de camper. |
+| N185 | 30 | Nels Nelsen Historic Area - op de schans boven de stad | Uitzichtpunt |  | 40 | Draagzak | Hidden gem | Leun in de metalen skibroek boven op een oude springschans, met Revelstoke diep onder je. | Kies het vlakke pad bij kilometer 4 van de Parkway. |
+| N186 | 30 | First Footsteps Trail - kunst op de top van Mount Revelstoke | Hike |  | 45 | Draagzak | Wow | Korte lus door alpenweiden met beelden van drie volken en uitzicht op de Columbia. | Campers langer dan 7,9 m mogen niet omhoog. De top is vaak pas in juli sneeuwvrij. |
+| N187 | 30 | Revelstoke Railway Museum - in een echte locomotief | Overig |  | 60 | Buggy ok | Voor kinderen, Regen | Klim in een stoomlocomotief en zie hoe de spoorlijn door de bergen kwam. | In het centrum. Goed plan bij regen. |
+| N188 | 30 | Grizzly Plaza - gratis muziek in de zomeravond | Overig |  | 60 | Buggy ok | Voor kinderen | Elke zomeravond livemuziek op het plein, met ijs en spelende kinderen. | Kijk in het programma wanneer het seizoen begint. |
+| N189 | 30 | Revelation Gondola - uitzicht en een stille waterval | Overig |  | 120 | Draagzak |  | Gondel naar ruim uitzicht over de Columbia. Vanaf boven loop je naar Split Rock Falls. | De bergbaan met karretjes is pas vanaf 3 jaar. |
+| N190 | 30 | Williamson Lake - warm zwemmeer van de buurt | Strand |  | 60 | Buggy deels | Hidden gem, Voor kinderen | Klein warm meer met gras, strandje en speeltuin aan de rand van Revelstoke. | Fijn aan het einde van de middag. |
+| N191 | 31 | The Enchanted Forest - sprookjesbos met boomhutten | Overig |  | 90 | Buggy deels | Hidden gem, Voor kinderen | Honderden zelfgemaakte figuren en huisjes tussen oude ceders, met een boomhut om in te klimmen. | Direct aan de route. Open vanaf begin mei. |
+| N192 | 31 | Craigellachie - hier werd de spoorlijn af | Overig |  | 20 | Buggy ok | Hidden gem | De plek waar in 1885 de laatste spijker Canada aan elkaar verbond. Picknicktafels en vaak een trein. | Snelle stop naast de snelweg. |
+| N193 | 31 | D Dutchmen Dairy - ijsboerderij met dieren | Overig |  | 40 | Buggy ok | Hidden gem, Voor kinderen | Ruim zestig smaken ijs van eigen melk en dieren om te bekijken. | In Sicamous. In september 2026 was er een grote brand, dus controleer of alles open is. |
+| N194 | 31 | Kalamalka Lake Viewpoint - meer met drie kleuren blauw | Uitzichtpunt |  | 15 | Beide | Wow, Hidden gem | Door kalk in het water verkleurt het meer van smaragd tot diepblauw. | Uitkijkplaats langs Highway 97, net ten zuiden van Vernon. |
+| N195 | 31 | Kalamalka Lake Provincial Park - verhard pad naar stille baaien | Hike | 3.0 | 75 | Buggy ok | Wow, Hidden gem | Grasheuvels, turquoise water en zandstrandjes. Juniper Trail is verhard en brengt je bij Jade Bay. | Blijf op de paden vanwege oude munitie en ratelslangen. Weinig camperplek. |
+| N196 | 31 | Davison Orchards - appeltrein door de boomgaard | Overig |  | 75 | Buggy ok | Hidden gem, Voor kinderen | Treintje van appelkisten, boerderijdieren, taart en zicht over het dal. | In Vernon. Gratis dieren kijken, het treintje kost geld. |
+| N197 | 31 | Okanagan Rail Trail - vlak pad langs het water | Hike |  | 60 | Buggy ok | Hidden gem | Oud spoor direct langs Kalamalka Lake. Zo vlak dat het met elke buggy kan. | Begin bij Kekuli Bay of Oyama en keer om wanneer je wilt. |
+| N198 | 31 | Okanagan Lavender Farm - paarse velden boven het meer | Overig |  | 45 | Buggy deels | Hidden gem | Lavendel tot aan de horizon met het meer eronder. Zelf een bosje plukken en lavendelijs eten. | In Kelowna. De bloei begint meestal rond juli. |
+| N199 | 31 | Hardy Falls - vlak pad met bruggetjes | Hike | 0.9 | 30 | Buggy ok | Hidden gem, Voor kinderen | Koele groene kloof in een droog dal, met steeds een nieuw bruggetje naar de waterval. | In Peachland, dicht bij jullie camping. Was eerder dicht na overstroming, dus controleer het. |
+| N200 | 32 | Kettle Valley Steam Railway - met de stoomtrein over een kloof | Excursie |  | 120 | Buggy deels | Wow, Voor kinderen | Anderhalf uur achter een echte stoomlocomotief, over een brug van ruim zeventig meter hoog. | In Summerland. Rijdt op vaste dagen, dus reserveer. Vraag naar de buggy. |
+| N201 | 32 | Giant's Head - rondom uitzicht op het meer | Hike |  | 90 | Draagzak | Wow, Hidden gem | Oude vulkaan midden in Summerland met de hele Okanagan onder je. | Steil en zonder schaduw. Ga vroeg op de dag. |
+| N202 | 32 | Skaha Lake Park - zandstrand en waterspeelplaats | Strand |  | 60 | Buggy ok | Voor kinderen | Breed zandstrand met warm water, bomen voor schaduw en een speeltuin. | In Penticton, op de route. Grote parkeerplaats. |
+| N203 | 32 | Kaleden Hotel Park - ruïne aan het strand | Uitzichtpunt |  | 30 | Buggy ok | Hidden gem | Alleen de muren staan nog van een hotel uit 1912, met uitzicht over Skaha Lake. | Beneden ligt een strandje en een vlak pad over het oude spoor. |
+| N204 | 32 | Dominion Radio Astrophysical Observatory - luisteren naar het heelal | Overig |  | 60 | Buggy ok | Hidden gem | Reusachtige schotels in een verlaten vallei. Hier zoeken ze signalen uit de ruimte. | Rondleidingen in het weekend. Alle telefoons moeten echt uit, vliegtuigstand is niet genoeg. |
+| N205 | 32 | Grist Mill - watermolen met boomgaard | Overig |  | 60 | Buggy ok | Hidden gem, Voor kinderen | Werkende molen uit 1877 met tuinen, oude appelbomen en een theehuis. | In Keremeos. Leuke lunchstop. |
+| N206 | 32 | Red Bridge - overdekte brug bij Keremeos | Uitzichtpunt |  | 20 | Beide | Hidden gem | Rode houten spoorbrug uit 1907 waar je onderdoor kunt pootjebaden. | Smal, dus parkeer ervóór en loop. |
+| N207 | 32 | Keremeos - kersen kopen in de fruithoofdstad | Overig |  | 30 | Buggy ok | Voor kinderen | Een hele rij fruitkramen langs de weg. In de vroege zomer liggen er kersen en abrikozen. | Kies een kraam met ruim parkeerterrein. |
+| N208 | 32 | Spotted Lake - meer vol gekleurde vlekken | Uitzichtpunt |  | 20 | Beide | Wow, Hidden gem | In de zomer verdampt het water en blijven er honderden groene en gele poelen over. | Heilige plek, alleen kijken vanaf het hek. Omweg van ruim een half uur per richting vanaf Keremeos. |
+| N209 | 32 | Hedley - goudmijn aan een bergwand | Uitzichtpunt |  | 20 | Buggy ok | Hidden gem | Hoog aan de klif hangen de gebouwen van de Mascot Mine. Je ziet ze vanuit het dorp. | Snelle stop langs Highway 3. Verrekijker mee. |
+| N210 | 32 | Bromley Rock Provincial Park - zwempoel onder een rots | Strand |  | 60 | Draagzak | Hidden gem | Diepe groene poel in de Similkameen met een strandje en schaduw. | 21 km ten oosten van Princeton. Sterke stroming in de vroege zomer. |
+| N211 | 33 | Cascade Lookout - heel Manning onder je | Uitzichtpunt |  | 45 | Beide | Wow | Rij omhoog tot 1800 meter en kijk uit op rijen bergen tot in Amerika. Eekhoorns en notenkrakers komen dichtbij. | Verharde haarspeldweg die pas na de sneeuw opent. Vraag het bij het resort. |
+| N212 | 33 | Paintbrush Nature Trail - bloemenweiden boven op de berg | Hike | 1.5 | 45 | Draagzak | Wow, Hidden gem | Kilometers alpenweiden met rode en blauwe bloemen, zonder klim vanaf de parkeerplaats. | Weg na Cascade Lookout is grind. Bloei van half juli tot half augustus. |
+| N213 | 33 | Dry Ridge Trail - uitzicht over droge hellingen | Hike | 0.6 | 40 | Draagzak | Hidden gem | Korte klim naar een open rug met bloemen en ver zicht. | Begint 500 m voorbij Cascade Lookout. Kort maar steil, 125 m omhoog. |
+| N214 | 33 | Beaver Pond - vogels en bloemen bij de vijver | Hike | 0.5 | 25 | Buggy deels | Hidden gem, Voor kinderen | Vlak rondje langs een vijver die bevers ooit maakten, vol vogels, vlinders en bloemen. | Vlak bij de weg. Muggenspray mee. |
+| N215 | 33 | Rein Orchid Trail - wilde orchideeën op een vlonder | Hike | 0.5 | 20 | Draagzak | Hidden gem | Kleine witte orchideeën in een mossig moerasje, op een paar minuten van jullie camping. | Bloeit in juni en juli. |
+| N216 | 33 | Strawberry Flats - vlakke bloemenwandeling | Hike | 4.0 | 75 | Buggy deels | Hidden gem | Breed en vlak pad met aardbeitjes en bloemen. Vaak grazen er herten. | Acht kilometer over Gibson Pass Road. Keer om wanneer je wilt. |
+| N217 | 33 | Canyon Nature Trail - langs de jonge Similkameen | Hike | 4.0 | 75 | Draagzak |  | Bospad langs een klaterende rivier, met weinig hoogteverschil. | Begint dicht bij Lightning Lake. 50 m hoogteverschil. |
+| N218 | 33 | Twenty Minute Lake - meertje tussen de bomen | Hike | 0.5 | 20 | Draagzak | Hidden gem, Voor kinderen | Klein warm meertje in het bos waar bijna niemand komt. | Goed te combineren met een avondwandeling. |
+| N219 | 34 | Rhododendron Flats - wilde rododendrons | Hike | 0.5 | 20 | Draagzak | Hidden gem | Een van de weinige plekken in Canada waar rode rododendrons wild bloeien. | Langs Highway 3. Bloei rond half juni. |
+| N220 | 34 | Sumallo Grove - reuzenceders aan de rivier | Hike | 0.5 | 25 | Buggy ok | Wow, Hidden gem | Kort toegankelijk rondje tussen enorme ceders en douglassparren. | Was in 2026 dicht voor een nieuwe brug. Controleer of hij weer open is. |
+| N221 | 34 | Hope Slide - de berg die naar beneden kwam | Uitzichtpunt |  | 15 | Beide | Hidden gem | In 1965 stortte een halve berg op de weg. Het litteken is nog steeds enorm. | Ruime uitkijkplaats langs Highway 3, 19 km vóór Hope. |
+| N222 | 34 | Othello Tunnels - door de rotsen boven een kolkende rivier | Hike | 3.5 | 75 | Buggy ok | Wow | Oude spoortunnels en bruggen door een smalle kloof. Hier zijn films opgenomen. | Vlak grind, maar donker, dus lamp mee. In de winter dicht en in 2026 was het laatste deel vanaf tunnel 5 afgesloten. Kleine parkeerplaats. |
+| N223 | 34 | Flood Falls - hoge waterval vlak naast de snelweg | Hike |  | 35 | Draagzak | Hidden gem | Kwartiertje door mossig bos naar een lange dunne waterval. | Afslag 165 bij Hope. Aan het einde van de zomer weinig water. |
+| N224 | 34 | Kawkawa Lake - laatste keer zwemmen | Strand |  | 60 | Buggy ok | Voor kinderen | Warm meer met strand, speelveld en picknicktafels tussen de bergen. | Alleen als het inleveren van de camper pas laat is. |
+| N225 | 34 | Bridal Veil Falls - waterval als een sluier | Waterval |  | 35 | Buggy deels | Wow | Breed waas van water over een gladde rotswand van zestig meter. | Afslag 135, vlak naast de route. Korte lus door het bos. |
+| N226 | 34 | Harrison Hot Springs - lagune onder de bergen | Strand |  | 75 | Buggy ok | Voor kinderen | Beschutte zwemlagune met zand en zicht op gletsjers. | Omweg van ruim een half uur. Kies één stop op de inleverdag. |
+| N227 | 35 | Vancouver International Airport - jade kano en aquarium | Overig |  | 30 | Buggy ok | Voor kinderen, Regen | Reusachtig bronzen beeld van Bill Reid, een aquarium en een beek midden in de vertrekhal. | Een deel ligt voorbij de controle. Fijn als wachttijd. |
+| N228 | 35 | Larry Berg Flight Path Park - vliegtuigen boven je hoofd | Uitzichtpunt |  | 30 | Buggy ok | Hidden gem, Voor kinderen | Klein park naast de landingsbaan met een halve wereldbol om op te spelen. | Alleen met een taxi of ruime tijd vóór het inchecken. |

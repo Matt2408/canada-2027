@@ -80,6 +80,11 @@ const isUsed=g=>{
  if(Object.values(S.activiteiten).some(a=>a.bron===g.bron))return true;
  const d=days[g.dag-1];return !!d&&d.stops.concat(d.other).some(s=>String(locs[s.id]?.sourceId||s.id)===g.bron)
 };
+// Kenmerken uit de reisgids. Een idee dat niet past, wordt gedeeld weggelegd en blijft terug te halen.
+const marks=g=>(g?.kenmerk||'').split(',').map(v=>v.trim()).filter(Boolean);
+const traits={wow:['Wow',g=>marks(g).includes('Wow')],gem:['Hidden gem',g=>marks(g).includes('Hidden gem')],kind:['Voor kinderen',g=>marks(g).includes('Voor kinderen')],regen:['Bij regen',g=>marks(g).includes('Regen')],buggy:['Met de buggy',g=>['Buggy ok','Beide'].includes(g?.hulpmiddel)],kort:['Tot 45 minuten',g=>+g?.minuten>0&&+g.minuten<=45]};
+const guideOf=a=>{const bron=S.activiteiten[a.id]?.bron||String(locs[a.id]?.sourceId||a.id);return guide.activiteiten.find(g=>g.bron===bron)};
+const asideKey=g=>g.dag+'_gids-'+g.bron,isAside=g=>S.activiteiten[asideKey(g)]?.weg===true;
 function opening(s){
  if(s.row.opent)return {date:s.row.opent,own:true};
  const known=!s.replaced&&config?.gids.reserveren[s.id];if(!known)return null;
@@ -171,7 +176,7 @@ const extLink=(url,text)=>'<a class="btn quiet" href="'+esc(url)+'" target="_bla
 const mapsLink=(q)=>extLink('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q),'Google Maps');
 
 // Schermen
-const filters={verblijf:'open',ideeen:'alles',soort:'',dag:'',zoek:'',taak:'open',agenda:false};
+const filters={verblijf:'open',ideeen:'alles',soort:'',dag:'',zoek:'',taak:'open',agenda:false,ken:[]};
 function agendaRow(a){
  const d=between(todayIso(),a.date),when=d<0?nl(a.date,{day:'numeric',month:'short'}):d===0?'Vandaag':d===1?'Morgen':d<14?'Over '+d+' dagen':nl(a.date,{day:'numeric',month:'short',...(a.date.slice(0,4)!==todayIso().slice(0,4)?{year:'2-digit'}:{})});
  return line(a.icon,esc(a.title),esc(a.sub),a.task?'data-do="taskform" data-id="'+esc(a.task)+'"':'href="#'+esc(a.to)+'"','<b class="when '+(a.late?'late':d<=14?'soon':'')+'">'+esc(when)+'</b>')
@@ -200,7 +205,7 @@ const screens={
   const n=+arg,d=trip.days[n-1];if(!d)return back('dagen','Dagen')+empty('Deze dag bestaat niet.');
   const acts=activitiesOn(n).sort(byPlan),idea=guide.dagen.find(g=>+g.dag===n),s=stays().find(x=>x.first<=n&&x.last>=n);
   const row=a=>'<div class="act"><div class="acthead"><i class="dot">'+ico(kindIcon[a.type])+'</i><span><strong>'+esc(a.name)+'</strong><small>'+esc([a.time,kindName[a.type],a.note].filter(Boolean).join(' · '))+'</small></span>'+button('edit',ico('edit'),{id:a.id,n},'circle')+'</div>'+seg('level',levels.map((t,i)=>[i,t]),a.level,{id:a.id,n},'Status van '+a.name)+(a.link?extLink(a.link,'Open link'):'')+'</div>';
-  const planned=acts.filter(a=>a.level<2),ideas=acts.filter(a=>a.level===2),more=guide.activiteiten.filter(g=>+g.dag===n&&!isUsed(g)&&!practical(g)).length;
+  const planned=acts.filter(a=>a.level<2),ideas=acts.filter(a=>a.level===2),more=guide.activiteiten.filter(g=>+g.dag===n&&!isUsed(g)&&!isAside(g)&&!practical(g)).length;
   return '<div class="daynav">'+back('dagen','Alle dagen')+'<div><a class="circle'+(n<2?' off':'')+'" href="#dag/'+Math.max(1,n-1)+'" aria-label="Vorige dag">'+ico('left')+'</a><a class="circle'+(n>=trip.days.length?' off':'')+'" href="#dag/'+Math.min(trip.days.length,n+1)+'" aria-label="Volgende dag">'+ico('right')+'</a></div></div>'+
    head(esc(titleOf(d)),esc(['Dag '+n,dateOf(n,{weekday:'long',day:'numeric',month:'long'})].filter(Boolean).join(' · ')),'<a class="btn" href="'+mapUrl(n)+'">'+ico('map')+'Op de kaart</a>')+
    (idea?'<p class="tip">'+ico('star')+esc(idea.voorstel)+'</p>':'')+
@@ -230,20 +235,25 @@ const screens={
    card('<div class="cardhead"><h2>Plekken vergelijken</h2>'+button('optionform',ico('plus')+'Plek',{stay:s.id},'btn quiet')+'</div>'+(spots.length?'<p class="fine">Tik op de ster voor je eerste, tweede en derde keus.</p>'+spots.map(spot).join(''):'<p>Zet hier plaatsnummers of campings naast elkaar en kies jullie top drie.</p>'))+'</div></div>'
  },
  ideeen(){
-  const own=trip.days.flatMap(d=>activitiesOn(d.day)),q=filters.zoek.toLowerCase(),ideas=guide.activiteiten.filter(g=>!isUsed(g));
-  let rows=own.map(a=>({n:a.n,name:a.name,type:kindName[a.type],text:a.note,level:a.level,a})).concat(ideas.map(g=>({n:+g.dag,name:g.titel,type:guideType(g),text:[g.km&&g.km!=='0.0'?g.km.replace('.',',')+' km':'',+g.minuten?g.minuten+' min':'',g.hulpmiddel].filter(Boolean).join(' · '),note:g.aandachtspunt,level:3,g})));
+  const own=trip.days.flatMap(d=>activitiesOn(d.day)),q=filters.zoek.toLowerCase(),free=guide.activiteiten.filter(g=>!isUsed(g)),ideas=free.filter(g=>!isAside(g)),aside=free.filter(isAside);
+  if(filters.ideeen==='weg'&&!aside.length)filters.ideeen='alles';const away=filters.ideeen==='weg';
+  let rows=(away?[]:own).map(a=>{const g=guideOf(a),fixed=!a.id.startsWith('eigen-');return {n:a.n,name:a.name,type:kindName[a.type],text:a.note,why:fixed?g?.waarom:'',note:fixed?g?.aandachtspunt:'',level:a.level,a,g}}).concat((away?aside:ideas).map(g=>({n:+g.dag,name:g.titel,type:guideType(g),text:[g.km&&g.km!=='0.0'?g.km.replace('.',',')+' km':'',+g.minuten?g.minuten+' min':'',g.hulpmiddel].filter(Boolean).join(' · '),why:g.waarom,note:g.aandachtspunt,level:3,g})));
   const typesNow=[...new Set(rows.map(r=>r.type))].sort();
   if(filters.ideeen==='gepland')rows=rows.filter(r=>r.level<2);if(filters.ideeen==='idee')rows=rows.filter(r=>r.level>=2);
   if(filters.soort)rows=rows.filter(r=>r.type===filters.soort);else if(!q)rows=rows.filter(r=>r.type!=='Praktisch');
-  if(filters.dag)rows=rows.filter(r=>r.n===+filters.dag);if(q)rows=rows.filter(r=>(r.name+' '+r.type+' '+(r.text||'')+' '+(r.note||'')).toLowerCase().includes(q));
-  rows.sort((a,b)=>a.n-b.n||a.level-b.level);
+  if(filters.dag)rows=rows.filter(r=>r.n===+filters.dag);if(q)rows=rows.filter(r=>[r.name,r.type,r.text,r.why,r.note,r.g?.kenmerk].join(' ').toLowerCase().includes(q));
+  for(const k of filters.ken)rows=rows.filter(r=>traits[k][1](r.g));
+  rows.sort((a,b)=>a.n-b.n||a.level-b.level||traits.wow[1](b.g)-traits.wow[1](a.g));
+  const narrowed=filters.ken.length||filters.soort||filters.dag||q;
   let last=0;const shown=rows.slice(0,filters.meer||60);
   return head('Activiteiten',plural(own.filter(a=>a.level<2).length,'gepland','gepland')+(ideas.length?' · '+ideas.length+' ideeën in de gids':''),button('new',ico('plus')+'Activiteit',{n:filters.dag||1}))+
    '<div class="tools"><label class="searchbox">'+ico('search')+'<input id="q" type="search" placeholder="Zoek op naam of soort" aria-label="Zoek activiteiten" value="'+esc(filters.zoek)+'"></label><select data-filter="dag" aria-label="Dag"><option value="">Alle dagen</option>'+trip.days.map(d=>'<option value="'+d.day+'"'+(+filters.dag===d.day?' selected':'')+'>Dag '+d.day+' · '+esc(titleOf(d))+'</option>').join('')+'</select><select data-filter="soort" aria-label="Soort"><option value="">Alle soorten</option>'+typesNow.map(t=>'<option'+(filters.soort===t?' selected':'')+'>'+esc(t)+'</option>').join('')+'</select></div>'+
-   seg('ideafilter',[['alles','Alles'],['gepland','Gepland'],['idee','Ideeën']],filters.ideeen,{},'Filter')+
+   seg('ideafilter',[['alles','Alles'],['gepland','Gepland'],['idee','Ideeën'],...(aside.length?[['weg','Weggelegd']]:[])],filters.ideeen,{},'Filter')+
+   (guide.activiteiten.length?'<div class="chips" role="group" aria-label="Kenmerken">'+Object.entries(traits).map(([k,[name]])=>'<button data-do="trait" data-id="'+k+'" aria-pressed="'+filters.ken.includes(k)+'">'+name+'</button>').join('')+'</div>':'')+
+   (narrowed?'<div class="found"><span role="status">'+plural(rows.length,'gevonden','gevonden')+'</span>'+button('clearfilters','Wis filters',{},'btn quiet')+'</div>':'')+
    (shown.length?shown.map(r=>{
     const top=r.n!==last?'<h2 class="daymark"><a href="#dag/'+r.n+'">Dag '+r.n+' · '+esc(titleOf(trip.days[r.n-1]||{title:''}))+'</a></h2>':'';last=r.n;
-    return top+'<div class="act"><div class="acthead"><i class="dot">'+ico(r.a?kindIcon[r.a.type]:guideIcon(r.g))+'</i><span><strong>'+esc(r.name)+'</strong><small>'+esc([r.type,r.text].filter(Boolean).join(' · '))+'</small>'+(r.note?'<small>'+esc(r.note)+'</small>':'')+'</span>'+(r.a?button('edit',ico('edit'),{id:r.a.id,n:r.n},'circle'):'')+'</div>'+(r.a?seg('level',levels.map((t,i)=>[i,t]),r.level,{id:r.a.id,n:r.n},'Status van '+r.name):practical(r.g)?button('guidetask','Maak er een taak van',{id:r.g.bron},'btn quiet'):button('useidea',ico('plus')+'Zet in de planning',{id:r.g.bron},'btn quiet'))+'</div>'
+    return top+'<div class="act"><div class="acthead"><i class="dot">'+ico(r.a?kindIcon[r.a.type]:guideIcon(r.g))+'</i><span><strong>'+esc(r.name)+'</strong><small>'+esc([r.type,r.text].filter(Boolean).join(' · '))+'</small>'+(marks(r.g).length?'<span class="tags">'+marks(r.g).map(v=>'<i>'+esc(v==='Regen'?'Bij regen':v)+'</i>').join('')+'</span>':'')+(r.why?'<small class="why">'+esc(r.why)+'</small>':'')+(r.note?'<small>'+(r.why?'<b>Let op:</b> ':'')+esc(r.note)+'</small>':'')+'</span>'+(r.a?button('edit',ico('edit'),{id:r.a.id,n:r.n},'circle'):'')+'</div>'+(r.a?seg('level',levels.map((t,i)=>[i,t]),r.level,{id:r.a.id,n:r.n},'Status van '+r.name):practical(r.g)?button('guidetask','Maak er een taak van',{id:r.g.bron},'btn quiet'):away?button('putback','Terugzetten',{id:r.g.bron},'btn quiet'):'<div class="row2">'+button('useidea',ico('plus')+'Zet in de planning',{id:r.g.bron},'btn quiet')+button('putaside','Niet voor ons',{id:r.g.bron},'btn quiet')+'</div>')+'</div>'
    }).join('')+(rows.length>shown.length?button('more','Toon meer ('+(rows.length-shown.length)+')',{},'btn quiet wide'):''):empty(rows.length||own.length||ideas.length?'Niets gevonden. Pas de filters aan.':'Voeg toe wat je wilt zien of doen.',button('new',ico('plus')+'Activiteit',{n:filters.dag||1})))
  },
  taken(){
@@ -267,7 +277,7 @@ const screens={
    card('<h2>Losse kosten</h2>'+(rows.length?'<div class="items">'+rows.map(([id,c])=>line('euro',esc(c.naam),esc([c.soort,c.betaald?'Betaald':'Nog te betalen',c.datum?nl(c.datum):''].filter(Boolean).join(' · ')),'data-do="costform" data-id="'+esc(id)+'"','<b class="when">'+cash(amount(c.bedrag),c.valuta||currency())+'</b>')).join('')+'</div>':empty('Zet hier vluchten, huur, brandstof en andere uitgaven. De prijzen van verblijven en taken tellen vanzelf mee.')))
  },
  instellingen(){
-  const m=meta(),removed=Object.entries(S.activiteiten).filter(([k,v])=>v.weg&&!k.startsWith('eigen-')),trips=tripList(true);
+  const m=meta(),removed=Object.entries(S.activiteiten).filter(([k,v])=>v.weg&&!/^eigen-|_gids-/.test(k)),trips=tripList(true);
   return head('Instellingen')+
   '<div class="cols"><div>'+card('<h2>Deze reis</h2>'+auto('Naam','reis','naam',tripName(),{max:60,extra:'data-need'})+'<label class="field"><span>Startdatum (dag 1)</span><input type="date" id="startDate" value="'+esc(start()||S.planning?.start||'')+'"></label><div class="grid">'+select('setCurrency','Valuta',currencies(currency()),currency(),'data-trip="valuta"')+auto('1 euro is hoeveel '+currency()+'?','reis','koers',m.koers,{check:'rate',extra:currency()==='EUR'?'disabled placeholder="Niet nodig"':'placeholder="Bijvoorbeeld 1,60"'})+auto('Budget in euro','reis','budget',m.budget,{check:'money'})+(west?'':select('setDrive','Vervoer',[['camper','Camper'],['auto','Auto']],m.vervoer||'camper','data-trip="vervoer"'))+'</div>'+
    auto('Kostensoorten, met komma’s ertussen','reis','soorten',costKinds().join(', '),{check:'list',max:400})+auto('Takenlijsten, met komma’s ertussen','reis','groepen',taskGroups().join(', '),{check:'list',max:400})+(west?'':button('placeform','Bestemming wijzigen'+(m.plaats?' · '+esc(m.plaats):''),{},'btn quiet')))+
@@ -373,10 +383,14 @@ const acts={
  agenda(){filters.agenda=!filters.agenda;render()},
  stayfilter:b=>{filters.verblijf=b.dataset.val;render()},ideafilter:b=>{filters.ideeen=b.dataset.val;filters.meer=0;render()},taskfilter:b=>{filters.taak=b.dataset.val;render()},
  more(){filters.meer=(filters.meer||60)+60;render()},
- dayideas:b=>{Object.assign(filters,{dag:b.dataset.n,ideeen:'idee',soort:'',zoek:''});go('ideeen')},
+ dayideas:b=>{Object.assign(filters,{dag:b.dataset.n,ideeen:'idee',soort:'',zoek:'',ken:[],meer:0});go('ideeen')},
+ trait(b){const k=b.dataset.id;filters.ken=filters.ken.includes(k)?filters.ken.filter(x=>x!==k):[...filters.ken,k];filters.meer=0;render()},
+ clearfilters(){Object.assign(filters,{dag:'',soort:'',zoek:'',ken:[],meer:0});render(true)},
+ putaside(b){const g=guide.activiteiten.find(x=>x.bron===b.dataset.id);if(save('activiteiten/'+asideKey(g),{weg:true},true))toast('Weggelegd. Terugzetten kan bij het filter Weggelegd.')},
+ putback(b){save('activiteiten/'+asideKey(guide.activiteiten.find(x=>x.bron===b.dataset.id)),null)},
  level:b=>save('keuzes/'+b.dataset.n+'_'+b.dataset.id,{status:+b.dataset.val}),
  edit:b=>prep.activityForm(b.dataset.id,+b.dataset.n),new:b=>prep.activityForm('',+b.dataset.n||1),
- useidea(b){const g=guide.activiteiten.find(x=>x.bron===b.dataset.id),short=g.titel.split(/ - | · | \(/)[0];prep.activityForm('',+g.dag,{bron:g.bron,vraag:short,naam:short.slice(0,80),type:g.type==='Hike'?'walk':['Excursie','Wildlife'].includes(g.type)?'boat':'activity',minuten:+g.minuten||'',notitie:g.aandachtspunt})},
+ useidea(b){const g=guide.activiteiten.find(x=>x.bron===b.dataset.id),short=g.titel.split(/ - | · | \(/)[0];prep.activityForm('',+g.dag,{bron:g.bron,vraag:short,naam:short.slice(0,80),type:g.type==='Hike'?'walk':['Excursie','Wildlife'].includes(g.type)?'boat':'activity',minuten:+g.minuten||'',notitie:[g.waarom,g.aandachtspunt].filter(Boolean).join(' ')})},
  guidetask(b){const g=guide.activiteiten.find(x=>x.bron===b.dataset.id);save('taken/gids-'+g.bron.toLowerCase(),{tekst:g.titel.slice(0,200),gereed:false,groep:taskGroups()[0],info:'Dag '+g.dag+(g.aandachtspunt?' · '+g.aandachtspunt:'')})},
  restore:b=>save('activiteiten/'+b.dataset.id,{weg:null}),
  staystatus:b=>save('verblijven/'+b.dataset.key,{id:b.dataset.id,status:b.dataset.val}),

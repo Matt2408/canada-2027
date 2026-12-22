@@ -12,10 +12,12 @@ TABLES = {
     "CAMPINGKEUZES": {"kandidaten": "stop plek pluspunt controle"},
     "REISGIDS": {
         "dagen": "dag gebied voorstel",
-        "activiteiten": "bron dag titel type km minuten hulpmiddel aandachtspunt",
+        "activiteiten": "bron dag titel type km minuten hulpmiddel kenmerk waarom aandachtspunt",
     },
 }
-OPTIONAL = {"km", "minuten", "hulpmiddel", "aandachtspunt", "alternatieven"}
+OPTIONAL = {"km", "minuten", "hulpmiddel", "kenmerk", "waarom", "aandachtspunt", "alternatieven"}
+# De filters in js/planner.js gebruiken precies deze woorden.
+MARKS = {"Wow", "Hidden gem", "Voor kinderen", "Regen"}
 SENSITIVE = re.compile(
     r"@|https?://|\d{7}|\d{1,4}[-/.]\d{1,2}[-/.]\d{1,4}|\b\d{1,2}:\d{2}\b|"
     r"\b\d{1,2}\s+(?:jan|feb|maa|apr|mei\b|jun|jul|aug|sep|okt|nov|dec)|"
@@ -54,6 +56,9 @@ def parse(path, tables):
             row = dict(zip(fields, cells))
             for key, value in row.items():
                 check(value or key in OPTIONAL, f"Leeg veld {key} in {where}")
+                if key == "kenmerk" and value:
+                    marks = value.split(", ")
+                    check(len(set(marks)) == len(marks) and set(marks) <= MARKS, f"Onbekend kenmerk in {where}")
                 if key in {"dag", "minuten", "km"}:
                     pattern = r"[0-9]+(?:[.][0-9]+)?" if key == "km" else r"[0-9]+"
                     check(not value or re.fullmatch(pattern, value), where)

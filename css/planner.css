@@ -92,6 +92,13 @@ details[open]>summary:before{transform:rotate(45deg)}
 .seg{display:flex;gap:3px;padding:4px;border-radius:26px;background:#06130f;border:1px solid #ffffff1c}
 .seg button{flex:1;min-height:40px;padding:0 8px;border-radius:22px;font-size:14px;font-weight:700;color:#bdd1c6;text-align:center}
 .seg button[aria-pressed=true]{background:var(--lime);color:#0f200c}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 15px;border-radius:22px;border:1px solid #ffffff38;font-size:14px;font-weight:700;color:#dce8e0}
+.chips button[aria-pressed=true]{background:var(--lime);border-color:var(--lime);color:#0f200c}
+.found{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#b3c5ba;font-size:14px}
+.acthead .tags{display:flex;flex-wrap:wrap;gap:6px;margin:5px 0 3px}
+.tags i{padding:2px 9px;border-radius:12px;background:#bbf53f1f;color:#d9f5a0;font:700 12px/1.5 DM,sans-serif}
+.acthead .why{color:#e6efe8}
 /* Verblijven */
 .stays{display:grid;gap:12px}
 .staycard{display:grid;gap:7px;padding:17px;border-radius:20px;background:linear-gradient(145deg,#142c22f2,#0c1e16f2);border:1px solid #ffffff1c;align-content:start}

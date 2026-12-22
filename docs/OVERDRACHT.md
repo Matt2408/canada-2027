@@ -80,6 +80,7 @@ Het project heet `canada-2027-8635c`. We gebruiken Firestore en inloggen met Goo
 | `planning` | `reis` | `start`, `version`, `times`, `statuses`, `notes` |
 | `activiteiten` | `eigen-…` | Eigen activiteit: `dag`, `naam`, `type`, `pos`, `zoek` (naam voor Google Maps), `notitie`, `link`, `minuten`, `bron` (code uit de reisgids) |
 | `activiteiten` | `<oorspronkelijke dag>_<stop-ID>` | Aanpassing op de vaste route: `dag` (verplaatst), `weg` (verborgen), `notitie` |
+| `activiteiten` | `<dag>_gids-<bron>` | Idee uit de reisgids met "Niet voor ons" weggelegd: `weg`. Terugzetten verwijdert het document. |
 | `taken` | Willekeurige code, `advies-<id>` of `gids-<bron>` | `tekst`, `gereed`, `datum`, `bedrag`, `groep`, `info` |
 | `opties` | `<stop-ID>_<plek>` of `eigen-…` | Plekken vergelijken: `verblijf`, `naam`, `plus`, `let`, `keus` (1 tot 3), `link` |
 | `kosten` | Willekeurige code | `naam`, `soort`, `bedrag`, `valuta`, `betaald`, `datum` |
@@ -91,6 +92,8 @@ Het project heet `canada-2027-8635c`. We gebruiken Firestore en inloggen met Goo
 **Een reis zonder vaste route.** `buildTrip` in `js/reis.js` maakt de dagen uit `plekken`: de volgorde en het aantal nachten bepalen alles. Bij een wijziging berekent `dayMap` waar elke dag naartoe gaat en verplaatst `moveDays` activiteiten, statussen, tijden, notities en dagnamen mee, in één opdracht aan de database.
 
 **Voorbereiden.** `mergeActivities` legt de eigen activiteiten en aanpassingen over de dagen. De bron verandert niet. Een eigen of verplaatste activiteit komt op de plek met de minste omweg. Openingsdagen van reserveringen staan in `gids.reserveren` in `data/kaart.json` (`opent`: vaste dag, `vooraf`: maanden vóór aankomst). Het scherm toont ze als "nog nakijken" tot iemand bij het verblijf zelf een datum invult. Alleen de status Geboekt of Bevestigd telt als geboekt; Gekozen niet. Velden bewaren zodra je ze verlaat. Komen er intussen gegevens binnen, dan wacht het scherm tot je klaar bent met typen.
+
+**Plaats zoeken.** De site zoekt eerst rond de route van de gekozen dag en de dag ervoor (`dayBox`). Veel namen, zoals Beaver Lake, komen in Canada vaker voor. Zonder treffer in de buurt zoekt ze vanzelf verder. Met **Zoek verder weg** kan dat ook zelf.
 
 **Reservekopie.** Bij Instellingen is de hele planning van één reis als bestand te downloaden en terug te zetten (`reisplanner/2`, met de reiscode). Een kopie van een andere reis wordt geweigerd. Oude kopieën (`canada-reservekopie/1`) werken nog bij West-Canada. Terugzetten overschrijft documenten uit het bestand en verwijdert niets. De ledenlijst zit er niet in.
 
@@ -160,11 +163,13 @@ De tweede opdracht schrijft `reisbronnen/1` met `reis` en vijf lijsten naar stan
 | `kandidaten` | `stop` en `plek` | Locatiegebonden opties. Bewaar letters en voorloopnullen. Vul het privéveld `site` nooit vanuit de kandidatenlijst. |
 | `acties` | `id` | Suggestie voor een taak. De dag geeft het verband met de route aan en is geen vervaldag. |
 
+Bij een activiteit is `kenmerk` optioneel, met komma's ertussen: `Wow`, `Hidden gem`, `Voor kinderen` of `Regen`. Andere woorden keurt de controle af. `waarom` zegt in één of twee zinnen wat er bijzonder is, `aandachtspunt` waar je op let. Begin een titel met een plaatsnaam die op de kaart te vinden is en zet de rest achter ` - `. De site zoekt op het eerste deel. Kies voor `bron` een nieuwe code en hergebruik geen oude.
+
 Afstanden in km en duur in minuten zijn optioneel. Ontbrekende getallen worden `null`. De controle zoekt naar dubbele sleutels, ontbrekende dagen, onbekende locaties en enkele patronen van privégegevens. Lees ook vrije tekst, titels en de diff handmatig. Kopieer geen originele HTML, scripts, bijlagen of voorbeeldmails naar de openbare site. Geef tabelinhoud als tekst weer.
 
 ### Hoe de site de tabellen gebruikt
 
-`js/planner.js` haalt de drie bestanden van West-Canada op en `readTables` leest de rijen. Vaste taak-ID's (`advies-…`, `gids-…`) en het veld `bron` voorkomen dubbele voorstellen. Een volgende reis kan ook zonder tabellen. Wil je er wel een gids bij, breid dan het laden in `js/planner.js` uit met de map van die reiscode.
+`js/planner.js` haalt de drie bestanden van West-Canada op en `readTables` leest de rijen. Vaste taak-ID's (`advies-…`, `gids-…`) en het veld `bron` voorkomen dubbele voorstellen. De filterknoppen (`traits`) lezen `kenmerk`, `hulpmiddel` en `minuten`. Meer knoppen tegelijk maken de lijst korter. Bij stops van de vaste route hoort de gidsregel met dezelfde `sourceId`. Een weggelegd idee telt nergens meer mee en is te vinden onder Weggelegd, ook voor de ander. Een volgende reis kan ook zonder tabellen. Wil je er wel een gids bij, breid dan het laden in `js/planner.js` uit met de map van die reiscode.
 
 ## Opslag op het apparaat
 
@@ -180,7 +185,7 @@ Houd de stop-ID’s stabiel. Bij een andere volgorde, overnachting of stop-ID mo
 |---|---|---|
 | `routing.openstreetmap.de` | Routes en afstanden, hooguit één aanvraag per seconde | Kaartpunten, ook van een ingevuld hotel |
 | `tiles.openfreemap.org` | Kaarttegels | Het kaartgebied in beeld |
-| `nominatim.openstreetmap.org` | Plaats zoeken, alleen na een tik op Zoek | De ingetypte plaatsnaam en het adres van de site. Zonder dat adres weigert de dienst de aanvraag (`referrerPolicy`). |
+| `nominatim.openstreetmap.org` | Plaats zoeken, alleen na een tik op Zoek | De ingetypte plaatsnaam, het gebied rond de dag en het adres van de site. Zonder dat adres weigert de dienst de aanvraag (`referrerPolicy`). |
 | Google Firebase | Inloggen en gedeelde planning | Zie de tabel hierboven |
 | Google Maps en Uber | Pas na een tik op de link | De route of het hoteladres |
 
