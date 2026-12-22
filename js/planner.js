@@ -497,6 +497,12 @@ const acts={
  swapform(b){const s=stays().find(x=>x.key===b.dataset.key);place=null;page('Andere plek',form('swap','<input type="hidden" id="swapId" value="'+esc(s.id)+'"><p>De dagen blijven gelijk. De route loopt voortaan naar de nieuwe plek.</p>'+placePick(s.type==='bed'?'Zoek het hotel of adres':'Zoek de camping','',s.type==='bed'?'':'')+input('swapName','Naam','maxlength="80" data-name required'),'Kies deze plek'))},
  unswap:b=>save('punten/stay-'+b.dataset.id,null),
  pasteform:pasteForm,saveintake:saveIntake,
+ // Een gemiste plek zelf toevoegen. De site zoekt haar op zodra de naam is ingevuld.
+ addrow(b){
+  const kind=b.dataset.val,list=kind==='stay'?intake.stays:intake.acts,x={key:'n'+intakeRows().length,kind,naam:'',on:true,added:true,state:'nieuw',type:kind==='stay'?'camp':'activity',nachten:1,dag:list.at(-1)?.dag||intake.day||1,status:2,notitie:''};
+  list.push(x);showIntake();$('#in-'+x.key+' [data-k=naam]').focus()
+ },
+
  emptybook(){const a=document.createElement('a');a.href=URL.createObjectURL(emptyBook());a.download='reis-voorbeeld.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)},
  refind(b){const x=intakeRows().find(x=>x.key===b.dataset.id),el=b.closest('.inline5').querySelector('[data-k=zoek]');x.zoek=el.value.trim()||x.naam;x.state='wacht';document.activeElement.blur();if(intake.busy)showRow(x);else lookUp(x)},
  newstay:()=>acts.stayform(null),
@@ -626,7 +632,7 @@ function nearOf(x){
  for(let j=i-1;j>=0;j--)if(list[j].pos&&list[j].state==='goed')return list[j].pos;
  return intake.near||meta().pos||null
 }
-const stateText=x=>x.state==='goed'?ico('check')+esc((x.query||'').split(', ').slice(0,3).join(', ')||'Op de kaart'):x.state==='ver'?ico('bell')+'Ver weg ('+x.km+' km): '+esc(x.query):x.state==='zoekt'?'Zoeken…':x.state==='wacht'?'Wacht op zoeken':x.state==='open'?'Nog te kiezen, zonder kaartpunt':x.state==='fout'?ico('bell')+'Zoeken lukte niet':ico('bell')+'Niet gevonden. Typ een andere naam of plak een Google Maps-link.';
+const stateText=x=>x.state==='goed'?ico('check')+esc((x.query||'').split(', ').slice(0,3).join(', ')||'Op de kaart'):x.state==='ver'?ico('bell')+'Ver weg ('+x.km+' km): '+esc(x.query):x.state==='zoekt'?'Zoeken…':x.state==='wacht'?'Wacht op zoeken':x.state==='nieuw'?'Vul een naam in. De site zoekt de plek op.':x.state==='open'?'Nog te kiezen, zonder kaartpunt':x.state==='fout'?ico('bell')+'Zoeken lukte niet':ico('bell')+'Niet gevonden. Typ een andere naam of plak een Google Maps-link.';
 const dayMax=()=>intake.fresh?Math.max(1,intake.stays.filter(s=>s.on).reduce((t,s)=>t+s.nachten,0)+1):trip.days.length;
 function rowHtml(x){
  const f=(k,extra,v=x[k])=>'<input data-in="'+x.key+'" data-k="'+k+'" value="'+esc(v??'')+'" '+extra+'>',pickOne=(k,list)=>'<select data-in="'+x.key+'" data-k="'+k+'" aria-label="'+k+'">'+list.map(([v,t])=>'<option value="'+v+'"'+(String(x[k])===String(v)?' selected':'')+'>'+esc(t)+'</option>').join('')+'</select>';
@@ -637,7 +643,7 @@ function rowHtml(x){
 }
 const showRow=x=>{const box=$('#in-'+x.key);if(box&&!box.contains(document.activeElement))box.innerHTML=rowHtml(x);const m=$('#inmsg');if(m)m.textContent=intakeText()};
 function intakeText(){
- const list=intakeRows().filter(x=>x.on&&!(onWest()&&x.kind==='stay')),busy=list.filter(x=>['wacht','zoekt'].includes(x.state)).length,bad=list.filter(x=>['niets','fout'].includes(x.state));
+ const list=intakeRows().filter(x=>x.on&&x.naam&&!(onWest()&&x.kind==='stay')),busy=list.filter(x=>['wacht','zoekt'].includes(x.state)).length,bad=list.filter(x=>['niets','fout'].includes(x.state));
  return busy?'Plaatsen opzoeken: nog '+busy:bad.length?plural(bad.length,'plek staat','plekken staan')+' nog niet op de kaart. Zoek een andere naam. '+(bad.some(x=>x.kind==='act')?'Een activiteit zonder plaats wordt niet bewaard.':'Een overnachting mag ook later.'):'Alles staat op de kaart.'
 }
 function showIntake(){
@@ -646,19 +652,19 @@ function showIntake(){
  const notes=Object.keys(v.notes).length,box=(title,items)=>items.length?'<div class="tip"><div><b>'+title+'</b><ul>'+items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div></div>':'';
  page('Kijk na wat de site vond','<div id="intake" class="sheetform"><p>Zet uit wat niet hoort en verbeter wat niet klopt. Er is nog niets bewaard.</p>'+
   (v.fresh?'<div class="grid"><label class="field"><span>Naam van de reis</span><input id="inName" maxlength="60" value="'+esc(v.naam||'')+'" placeholder="Bijvoorbeeld: Noorwegen"></label><label class="field"><span>Startdatum</span><input id="inStart" type="date" value="'+esc(/^\d{4}-/.test(v.start)?v.start:'')+'"></label>'+select('inUnit','Valuta',currencies(v.valuta||'EUR'),v.valuta||'EUR')+select('inDrive','Vervoer',[['camper','Camper'],['auto','Auto']],v.stays.some(s=>s.type==='camp')?'camper':'auto')+'</div>':'')+
-  box('Let op',v.lost)+box('Niet overgenomen uit het bestand',v.unread)+part('Slaapplekken',v.stays)+part('Activiteiten',v.acts)+(!v.stays.length&&!v.acts.length?'<p>De site herkende geen plekken in deze tekst. Zet elke plek op een eigen regel, bijvoorbeeld "Overnachting: Bogstad Camping" of "Bezoek: Fram Museum".</p>':'')+(notes?'<p class="fine">Ook '+plural(notes,'dagnotitie','dagnotities')+' uit het bestand.</p>':'')+'<p class="fine" id="inmsg" role="status">'+intakeText()+'</p><p class="msg" role="status"></p><div class="row2">'+(v.stays.length||v.acts.length?button('saveintake',v.fresh?'Maak de reis':'Voeg toe aan '+esc(tripName()),{},'btn main'):'')+'</div></div>')
+  box('Let op',v.lost)+box('Niet overgenomen uit het bestand',v.unread)+part('Slaapplekken',v.stays)+part('Activiteiten',v.acts)+'<div class="row2">'+button('addrow',ico('plus')+'Slaapplek',{val:'stay'},'btn quiet')+button('addrow',ico('plus')+'Activiteit',{val:'act'},'btn quiet')+'</div>'+(!v.stays.length&&!v.acts.length?'<p>De site herkende geen plekken in deze tekst. Zet elke plek op een eigen regel, bijvoorbeeld "Overnachting: Bogstad Camping" of "Bezoek: Fram Museum".</p>':'')+(notes?'<p class="fine">Ook '+plural(notes,'dagnotitie','dagnotities')+' uit het bestand.</p>':'')+'<p class="fine" id="inmsg" role="status">'+intakeText()+'</p><p class="msg" role="status"></p><div class="row2">'+(v.stays.length||v.acts.length?button('saveintake',v.fresh?'Maak de reis':'Voeg toe aan '+esc(tripName()),{},'btn main'):'')+'</div></div>')
 }
 function editRow(el){
  const x=intakeRows().find(x=>x.key===el.dataset.in),k=el.dataset.k;if(!x)return;
  if(k==='on')x.on=el.checked;
  else if(k==='nachten')x.nachten=Math.min(60,Math.max(1,Math.round(+el.value)||1));
  else if(['dag','status'].includes(k))x[k]=+el.value;
- else if(k==='naam')x.naam=el.value.trim()||x.naam;else x[k]=el.value.trim();
+ else if(k==='naam'){x.naam=el.value.trim()||x.naam;if(x.added&&!x.pos&&x.naam){x.state='wacht';lookUp(x)}}else x[k]=el.value.trim();
  const m=$('#inmsg');if(m)m.textContent=intakeText()
 }
 // Zet de nagekeken lijst om in documenten en bewaart ze samen.
 async function saveIntake(b){
- const v=intake,on=v.stays.filter(x=>x.on),acts=v.acts.filter(x=>x.on),noPlace=acts.filter(x=>!x.pos);
+ const v=intake,on=v.stays.filter(x=>x.on&&x.naam),acts=v.acts.filter(x=>x.on&&x.naam),noPlace=acts.filter(x=>!x.pos);
  if(v.busy&&intakeRows().some(x=>x.on&&x.state==='wacht')){say('De plaatsen worden nog opgezocht. Een ogenblik.');return}
  if(!on.length&&!acts.length){say('Zet minstens één plek aan.');return}
  let base='',naam='',next=code;const rows=[],put=(path,row)=>rows.push([base+path,row]),cut=(t,n)=>String(t||'').trim().slice(0,n);

@@ -88,13 +88,15 @@ export async function readTrip(file){
 // Geplakte tekst. Zonder externe dienst: de site let op soortnamen, dagkoppen, opsommingen en vaste woorden.
 const upper='A-ZÀ-ÖØ-Þ',word="[A-Za-zÀ-ÖØ-öø-ÿ0-9'’&.-]+",name='(?:['+upper+"0-9][\\wÀ-ÖØ-öø-ÿ'’&.-]*)(?:\\s+(?:of|the|at|to|and|de|la|le|du|des|del|der|van|aan|en|op|&|-|['"+upper+"0-9][\\wÀ-ÖØ-öø-ÿ'’&.-]*)){0,6}";
 const stayWords='Campground|Campsite|Camping|Campingplatz|Camp|RV Park|RV Resort|Holiday Park|Hotel|Hostel|Hostal|Motel|Lodge|Inn|Resort|Guesthouse|Guest House|Gasthof|Pension|B&B|Bed and Breakfast|Bed & Breakfast|Cabins?|Chalets?|Cottages?|Glamping|Apartments?|Appartement(?:en)?|Refuge|Rifugio|Hütte|Huisjes?|Vakantiepark|Agriturismo';
-const actWords='Seawall|Promenade|Trail|Loop|Track|Hike|Walk|Boardwalk|Falls|Waterfall|Waterval|Lake|Lakes|Loch|Lac|Lago|Meer|Viewpoint|Lookout|Overlook|View Point|Uitkijkpunt|Uitzichtpunt|Canyon|Gorge|Kloof|Beach|Beaches|Strand|Bay|Island|Eiland|Museum|Gallery|Gondola|Kabelbaan|Skytram|Tramway|Skywalk|Hot Springs|Springs|Glacier|Gletsjer|Icefield|Bridge|Brug|Tower|Toren|Castle|Kasteel|Cathedral|Kathedraal|Kerk|Church|Gardens?|Tuinen?|Market|Markt|Aquarium|Zoo|Dierentuin|Lighthouse|Vuurtoren|Peak|Pass|Summit|Mountain|Mount|Fjord|Cave|Caves|Grot|Grotten|National Park|Nationaal Park|Provincial Park|State Park|Park|Harbour|Harbor|Haven|Old Town|Oude Stad|Ruins|Fort|Cruise|Safari|Farm|Boerderij|Playground|Speeltuin|Winery|Brewery';
+const actWords='Seawall|Promenade|Trail|Loop|Track|Hike|Walk|Boardwalk|Falls|Waterfall|Waterval|Lake|Lakes|Loch|Lac|Lago|Meer|Viewpoint|Lookout|Overlook|View Point|Uitkijkpunt|Uitzichtpunt|Canyon|Gorge|Kloof|Beach|Beaches|Strand|Bay|Island|Eiland|Museum|Gallery|Gondola|Kabelbaan|Skytram|Tramway|Skywalk|Hot Springs|Springs|Glacier|Gletsjer|Icefield|Bridge|Brug|Tower|Toren|Castle|Kasteel|Cathedral|Kathedraal|Kerk|Church|Gardens?|Tuinen?|Market|Markt|Aquarium|Zoo|Dierentuin|Lighthouse|Vuurtoren|Peak|Pass|Summit|Mountain|Mount|Fjord|Cave|Caves|Grot|Grotten|National Park|Nationaal Park|Provincial Park|State Park|Park|Harbour|Harbor|Haven|Old Town|Oude Stad|Ruins|Fort|Cruise|Safari|Farm|Boerderij|Playground|Speeltuin|Winery|Brewery|Distillery|Meadows?|Temple|Tempel|Abbey|Abdij|Palace|Paleis|Plaza|Square|Railway|Reserve|Natuurpark|Dunes|Duinen|Geyser|Geiser|Volcano|Vulkaan|Crater|Krater';
+// Samengestelde namen, zoals Vikingmuseum, Geirangerfjord of Briksdalsbreen.
+const joined='[A-ZÀ-ÖØ-Þ][a-zß-öø-ÿ]+(?:museum|waterval|strand|kasteel|gletsjer|fossen|foss|vatnet|breen|fjorden|fjord|toren|markt|tuin|natuurpark|dierenpark|schloss|wasserfall|gletscher)';
 const stayLine=/^(?:overnacht\w*|slapen|slaapplek\w*|slaapplaats\w*|verblij\w+|accommodatie\w*|accommodation|where to stay|waar slapen|we sliepen|stay(?:ing)?|sleep|hotel ?tip|campingtip|camping|overnight|lodging)\s*(?:in|bij|at|op|tip)?\s*[:–—-]\s*(.+)$/i;
 const actLine=/^(?:activiteit\w*|doen|bekijk|bezoek|must[- ]?(?:do|see)|wandeling|hike|uitstapje|tip|highlight|see|visit|things to do|stop)\s*\d*\s*[:–—-]\s*(.+)$/i;
 const verbs=/\b(?:slapen|sliepen|slaap|overnacht\w*|verbleven|verblijf|kampeer\w*|geboekt|stayed|stay|staying|slept|camped|camp|checked in|booked)\b/i;
 const dayHead=/^(?:#+\s*)?(?:dag|day|tag|jour)\s*(\d{1,2})(?:\s*(?:-|–|—|&|\+|t\/m|tot|to|en|and)\s*(?:dag|day)?\s*(\d{1,2}))?\b\s*[:.–—|-]*\s*(.*)$/i;
-const noise=/^(?:the|a|an|this|that|our|we|you|it|its|de|het|een|dit|deze|dat|onze|wij|je|jij|in|on|at|from|to|if|when|where|with|for|of|and|or|but|also|na|naar|als|waar|met|voor|en|of|maar|ook|tip|dag|day|visit|bezoek|see|bekijk|doe|do|try|take|neem|check|hier|here|there|er|then|dan|next|morning|afternoon|evening|ochtend|middag|avond|vandaag|today|after|before|near|bij|vanaf|langs|drive|rijd|walk|hike|explore|ontdek|stop|start|everyone|book|boek|stay|sleep|camp|slaap)\s+/i;
-const generic=new RegExp('^(?:'+stayWords+'|'+actWords+'|hike|hikes|activities|accommodation|activiteiten|wandelingen|national parks?|the park|the lake|canada|europe|tips?)$','i');
+const noise=/^(?:the|a|an|this|that|our|we|you|it|its|de|het|een|dit|deze|dat|onze|wij|je|jij|in|on|at|from|to|if|when|where|with|for|of|and|or|but|also|na|naar|als|waar|met|voor|en|of|maar|ook|tip|dag|day|visit|bezoek|see|bekijk|doe|do|try|take|neem|check|hier|here|there|er|then|dan|next|morning|afternoon|evening|ochtend|middag|avond|vandaag|today|after|before|near|bij|vanaf|langs|drive|rijd|walk|hike|explore|ontdek|stop|start|everyone|ride|discover|enjoy|follow|volg|geniet|book|boek|stay|sleep|camp|slaap)\s+/i;
+const generic=new RegExp('^(?:'+stayWords+'|'+actWords+'|hike|hikes|activities|accommodation|activiteiten|wandelingen|national parks?|the park|the lake|canada|europe|tips?|(?:image|photo) gallery|(?:.* )?national park service|u\\.?s\\.? national park)$','i');
 export function spanOf(text){
  const h=String(text||'').match(/(\d{1,2}(?:[.,]\d)?)\s*(?:-|–|à|to|tot)?\s*(?:\d{1,2}(?:[.,]\d)?)?\s*(?:uur|uren|u\b|hours?|hrs?\b|h\b)/i),m=String(text||'').match(/(\d{1,3})\s*(?:-\s*\d{1,3}\s*)?(?:minuten|minutes|mins?\b)/i);
  return h?Math.min(1440,Math.round(+h[1].replace(',','.')*60)):m?+m[1]:0
@@ -102,10 +104,12 @@ export function spanOf(text){
 const nightsOf=text=>{const m=String(text).match(/\b(\d{1,2}|een|één|twee|drie|vier|vijf|zes|zeven|one|two|three|four|five|six|seven)\s*(?:x\s*)?(?:nachten|nacht|nights?|overnachtingen)\b/i);if(!m)return 0;const w={een:1,één:1,one:1,twee:2,two:2,drie:3,three:3,vier:4,four:4,vijf:5,five:5,zes:6,six:6,zeven:7,seven:7};return +m[1]||w[m[1].toLowerCase()]||0};
 const tidy=v=>{v=v.replace(/https?:\/\/\S+/g,' ').replace(/[*_#`]+/g,'').replace(/\((?=[^)]*(?:\d|km|uur|min|hour|night|nacht))[^)]*\)/gi,' ').replace(/\s+/g,' ').trim();let was;do{was=v;v=v.replace(noise,'')}while(v!==was);return v.replace(/^[\s\-–—:,.;•·"“”'’()]+|[\s\-–—:,.;"“”(]+$/g,'').replace(/\s+(?:of|the|at|and|de|van|en|in|on|to|naar|bij|is|was|&|-)$/i,'').trim()};
 // 'Lost Lake en het Zeemuseum' zijn twee plekken, 'Bed and Breakfast' niet.
-const pairs=m=>{const p=m.split(/\s+(?:and|en|&)\s+(?:the\s+|de\s+|het\s+)?/);return p.length>1&&p.every(v=>new RegExp('\\b(?:'+actWords+')\\b').test(v))?p:[m]};
+const pairs=m=>{const p=m.split(/\s+(?:and|en|&)\s+(?:the\s+|de\s+|het\s+)?/);return p.length>1&&p.every(v=>new RegExp('\\b(?:'+actWords+')\\b|\\b'+joined+'\\b').test(v))?p:[m]};
 export function parseText(text){
  const stays=[],acts=[],seen=new Map();let day=0,lastDay=0,days=0,last=null,section='';
  const lines=String(text||'').slice(0,60000).replace(/\u00a0/g,' ').split(/\r?\n+/).map(v=>v.trim()).filter(Boolean);
+ // Een plaats uit een dagtitel is meestal een dorp en geen activiteit.
+ const heads=lines.map(l=>l.match(dayHead)?.[3]).filter(Boolean).map(plain).join(' ');
  function add(list,raw,line,sure){
   const naam=short(tidy(raw),80);if(naam.length<4||!RegExp('^['+upper+'0-9]').test(naam)||generic.test(naam)||!/[A-Za-zÀ-ÿ]{3}/.test(naam)||naam.split(' ').length>9)return null;
   const key=plain(naam),old=[...seen].find(([k])=>k===key||(' '+k+' ').includes(' '+key+' ')||key.length>8&&(' '+key+' ').includes(' '+k+' ')&&k.length>8);
@@ -131,9 +135,10 @@ export function parseText(text){
   if(a){last=add(acts,a[1].split(/[.(]|\s[–—-]\s/)[0],body,true)||last;continue}
   const listed=bullet||isHead,title=body.split(/\s[–—-]\s|[:(]|[.]\s/)[0];
   let hit=null;
-  const stayRe=new RegExp('(?:'+name+'\\s+(?:'+stayWords+')\\b(?!\\s+(?:Trail|Loop|Falls))|\\b(?:'+stayWords+')\\s+'+name+')','g'),actRe=new RegExp('(?:'+name+'\\s+(?:'+actWords+')\\b(?:\\s+(?:Trail|Loop|Viewpoint|Lookout|Falls|Beach|Museum))?|\\b(?:Mount|Lake|Lac|Lago|Loch|Museum|Kasteel|Strand|Eiland|Fort|Cape|Castle)\\s+'+name+')','g');
+  const stayRe=new RegExp('(?:'+name+'\\s+(?:'+stayWords+')\\b(?!\\s+(?:Trail|Loop|Falls))|\\b(?:'+stayWords+')\\s+'+name+')','g'),actRe=new RegExp('(?:'+name+'\\s+(?:'+actWords+')\\b(?:\\s+(?:Trail|Loop|Viewpoint|Lookout|Falls|Beach|Museum))?|\\b(?:Mount|Lake|Lac|Lago|Loch|Museum|Kasteel|Strand|Eiland|Fort|Cape|Castle)\\s+'+name+'|\\b'+joined+'\\b)','g');
   for(const part of parts){
    for(const m of part.match(stayRe)||[]){const x=add(stays,m,part);hit||=x}
+   for(const m of part.matchAll(new RegExp('\\b(?:bezochten?(?: we)?|bekeken(?: we)?|stopten(?: we)? bij|[Vv]isit(?:ed)?|[Ss]topped at|[Hh]iked)(?: ook| nog| even| the| de| het)* ('+name+')','g')))if(!heads.includes(plain(m[1]).split(' ')[0])&&!new RegExp('\\b(?:'+stayWords+')\\b').test(m[1]))for(const one of pairs(m[1])){const x=add(acts,one,part);hit||=x}
    for(const m of part.replace(stayRe,' ; ').match(actRe)||[])for(const one of pairs(m)){const x=add(acts,one,part);hit||=x}
   }
   if(!hit&&listed&&title.length>=4&&title.length<=70&&new RegExp('^['+upper+'0-9]').test(tidy(title))&&!/[?!]$/.test(body)&&(bullet&&(section||day&&/\S(?:\s[–—-]\s|:\s)\S/.test(body))||isHead&&section))hit=add(section==='stay'?stays:acts,title,body);
