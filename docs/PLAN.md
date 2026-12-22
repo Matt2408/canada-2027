@@ -22,7 +22,8 @@ Begin iedere projectchat op de nieuwste `main`. Lees eerst [AGENTS.md](../AGENTS
 | 6 | AllTrails zonder handwerk | Vervallen. De eigenaar regelt wandelsporen buiten de site. |
 | 7 | Kiezen op de routekaart, Snel kiezen per dag met foto's, nieuwe reis uit Excel, tekst plakken | Live |
 | 8 | Foto's kiezen, taken per dag, elke stop op de kaart aanpasbaar, filters passend op elk scherm, 134 extra wandelingen en uitkijkpunten | Live |
-| 9 | Google Maps-route met stops op de telefoon, dagpaneel met je vinger omhoog en omlaag vegen | Klaar voor controle door de eigenaar |
+| 9 | Google Maps-route met stops op de telefoon, dagpaneel met je vinger omhoog en omlaag vegen | Live. De Maps-app op de telefoon controleert de eigenaar nog. |
+| 10 | Kaartje bij Snel kiezen toont alleen de definitieve route en de huidige activiteit, Idee heet Grabbelbak | Klaar voor controle door de eigenaar |
 
 ## Wat je ingelogd kunt
 
@@ -31,8 +32,8 @@ Alles staat op `voorbereiden.html`. Zonder inloggen is daar niets te zien. Wijzi
 - **Overzicht:** aftellen, voortgang en wat nu te doen is, op datum
 - **Dagen:** naam van de dag, activiteiten met status en tijd, notitie en overnachting
 - **Verblijven:** te boeken, aangevraagd of geboekt, alle boekingsgegevens, advies per camping en een eigen top drie van plekken
-- **Snel kiezen:** per dag alle aanraders naast elkaar, met foto's, wat je ziet, waarom wel of niet, kosten, omweg en links. Bovenaan staat een strook met alle dagen, onderaan de routekaart van die dag. Kies Nee, Idee, Concept of Definitief en je gaat door naar de volgende. Blader door de foto's met de pijlen, de kleine foto's of door te vegen, en tik voor groot beeld.
-- **Grabbelbak:** alles op Idee bij elkaar. Maak die leeg vóór vertrek, zodat er alleen Definitief en Concept overblijft.
+- **Snel kiezen:** per dag alle aanraders naast elkaar, met foto's, wat je ziet, waarom wel of niet, kosten, omweg en links. Bovenaan staat een strook met alle dagen, onderaan de routekaart van die dag. Dat kaartje toont alleen de definitieve route en de activiteit in beeld. Kies Nee, Grabbelbak, Concept of Definitief en je gaat door naar de volgende. Blader door de foto's met de pijlen, de kleine foto's of door te vegen, en tik voor groot beeld.
+- **Grabbelbak:** alles bij elkaar wat jullie later kiezen. Maak die leeg vóór vertrek, zodat er alleen Definitief en Concept overblijft.
 - **Activiteiten:** 483 ideeën uit de reisgids, met per idee een advies, waarom het bijzonder is en waar je op let. Filteren op advies, Wow, Hidden gem, Voor kinderen, Bij regen, Met de buggy en Tot 45 minuten. Met één tik in de planning zetten, wegleggen met "Niet voor ons", of zelf iets toevoegen
 - **Tekst plakken:** plak een reisverslag van een website die kopiëren toestaat. De site herkent slaapplekken en activiteiten, zoekt ze op en laat je alles nakijken voordat er iets wordt bewaard.
 - **Taken:** elke taak kan bij een dag horen en een uiterste datum hebben. Bekijk ze op datum, per dag of per lijst. Bij een dag zelf staan de taken en voorstellen van die dag. Bij een taak kies je met één tik 3 maanden, 1 maand of 1 week vooraf.
@@ -65,7 +66,7 @@ De route in `data/route.json` blijft de openbare basis van West-Canada, zodat de
 - Alles van route, campings en boekingen mag in de database. Naam, adres en creditcardgegevens niet.
 - Google Maps gebruikt plaatsnamen, geen coördinaten, zodat stops onderweg herkenbaar en makkelijk te verwijderen zijn.
 - De Google Maps-knop volgt het gekozen filter.
-- De vier kolommen: Voorstellen (nog geen keuze), Idee (grabbelbak), Concept (back-up, als het uitkomt) en Definitief (moeten we doen). Vóór vertrek gaat elk idee naar een van de andere twee of weg.
+- De vier kolommen: Voorstellen (nog geen keuze), Grabbelbak (kiezen we later, heette eerst Idee), Concept (back-up, als het uitkomt) en Definitief (moeten we doen). Vóór vertrek gaat alles uit de grabbelbak naar een van de andere twee of weg.
 - De routekaart is de plek om te kiezen of iets op de route past. Bij een voorstel staat genoeg om direct te kiezen, zonder zelf te zoeken.
 - GPX en AllTrails zijn van de site gehaald.
 - Op dag 1 gaan we met Uber naar het hotel.

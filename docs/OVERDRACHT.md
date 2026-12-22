@@ -59,13 +59,13 @@ De kaart berekent de route met kaartpunten. Google Maps zoekt de plaatsnamen zel
 
 ## Gedrag van de planning
 
-- **Status:** elke activiteit is Voorstel, Idee, Concept of Definitief. Een voorstel is een stop met de bronstatus Idee zonder eigen keuze, of een idee uit de reisgids waar nog niets mee is gedaan. `tierOf` bepaalt dit. De filters lopen op: Definitief, daarna ook Concept, daarna ook Idee. **Voorstellen** toont de route van Definitief en Concept met de voorstellen en ideeën ernaast. Andere reizen hebben geen gids en dus drie filters. In het werkboek tellen Bevestigd als Definitief en Optioneel als Concept. Afvaller blijft verborgen tenzij een eigen status voor die dag en stop voorrang krijgt.
-- **Alternatieven:** met de status Idee staan ze buiten de route. Op Concept of Definitief komen ze op de plek met de minste omweg.
+- **Status:** elke activiteit is Voorstel, Grabbelbak, Concept of Definitief. Grabbelbak heette eerder Idee. In de database is het nog steeds `status` 2, en Idee in een werkboek of bron blijft leesbaar. Een voorstel is een stop met de bronstatus Idee zonder eigen keuze, of een idee uit de reisgids waar nog niets mee is gedaan. `tierOf` bepaalt dit. De filters lopen op: Definitief, daarna ook Concept, daarna ook Grabbelbak. **Voorstellen** toont de route van Definitief en Concept met de voorstellen en ideeën ernaast. Andere reizen hebben geen gids en dus drie filters. In het werkboek tellen Bevestigd als Definitief en Optioneel als Concept. Afvaller blijft verborgen tenzij een eigen status voor die dag en stop voorrang krijgt.
+- **Alternatieven:** in de Grabbelbak staan ze buiten de route. Op Concept of Definitief komen ze op de plek met de minste omweg.
 - **Voorstellen op de kaart:** staan los van de route. Tik je er een aan, dan loopt een witte stippellijn naar het dichtstbijzijnde punt van de route. Een keuze gaat door naar het volgende voorstel.
 - **Snel wijzigen (ingelogd):** status, dag eerder of later, tijd en ongedaan maken staan bij de activiteit zelf. Lang drukken of rechts klikken op de kaart voegt daar iets toe.
 - **Praktische stops:** ferry, terminal, pauze, rit en klus krijgen alleen tijd en notitie (`stopEdit`). `mayskip` bepaalt wat je mag overslaan. Dat schrijft `weg` bij `activiteiten/<dag>_<stop-ID>`, terug te zetten bij Instellingen. Zonder hoteladres rekent de route met het centrum; die rij heeft `hotel` met de nacht en opent `openStay`.
 - **Foto's:** `gallery` in `js/gids.js` toont één grote foto met een strook eronder. De keuze per idee staat in `shownPhoto`, zodat verversen haar niet terugzet. Tik voor groot beeld.
-- **Toetsen:** D, C, I en N kiezen, Z maakt ongedaan, V schakelt Voorstellen, pijltjes gaan naar een andere dag.
+- **Toetsen:** D, C, G en N kiezen (I werkt ook), Z maakt ongedaan, V schakelt Voorstellen, pijltjes gaan naar een andere dag.
 - **Lopen of camper:** op een dag met dezelfde camping lopen we binnen de ingestelde afstand (1, 2 of 3 km enkele reis, standaard 2). Daarboven gaat de camper mee. Per activiteit is dit zelf te kiezen.
 - **Onbereikbare stop:** de berekende route slaat alleen die stop over en toont een melding. De stop blijft in de Google Maps-link.
 - **Google Maps:** de knop volgt het gekozen filter en gebruikt plaatsnamen, geen coördinaten. De limiet is 9 tussenstops, of 3 in de browser van een telefoon zonder Maps-app. Gebruik altijd de gewone `https://www.google.com/maps/dir/?api=1`-link; de telefoon opent daarmee zelf de app. Eigen app-adressen zoals `comgooglemapsurl://` zijn weggehaald omdat de route met stops op de telefoon niet werkte. `mapLegs` geeft elk stuk als aparte link.
@@ -82,8 +82,8 @@ Het project heet `canada-2027-8635c`. We gebruiken Firestore en inloggen met Goo
 |---|---|---|
 | `leden` | Google-adres in kleine letters | Bepaalt wie toegang heeft, tot alle reizen. Alleen te beheren in Firebase. |
 | `reizen` | Reiscode | Instellingen: `naam`, `plaats`, `pos`, `valuta`, `koers` (1 euro in de reisvaluta), `budget` (euro), `soorten`, `groepen`, `vervoer` (`camper` of `auto`), `archief` |
-| `keuzes` | `<dag>_<stop-ID>` | `status` (0 Definitief, 1 Concept, 2 Idee), `vervoer` (`walk` of `camper`) |
-| `keuzes` | `<dag>_gids-<bron>` | Idee uit de reisgids met de keuze Idee: `status` 2. Een keuze mag leeg worden, maar bij West-Canada niet verdwijnen. |
+| `keuzes` | `<dag>_<stop-ID>` | `status` (0 Definitief, 1 Concept, 2 Grabbelbak), `vervoer` (`walk` of `camper`) |
+| `keuzes` | `<dag>_gids-<bron>` | Idee uit de reisgids met de keuze Grabbelbak: `status` 2. Een keuze mag leeg worden, maar bij West-Canada niet verdwijnen. |
 | `verblijven` | West-Canada: eerste dag. Andere reis: ID van de plek | `id`, `status`, `checkIn`, `checkOut`, `fee`, `site`, `ref`, `paid`, `deadline`, `cancel`, `info`, `opent` (reserveren vanaf) |
 | `punten` | `stay-<stop-ID>` | `name`, `pos`, `zoek`: hotel, andere camping of aangepast kaartpunt |
 | `planning` | `reis` | `start`, `version`, `times`, `statuses`, `notes` |
@@ -106,7 +106,7 @@ Het project heet `canada-2027-8635c`. We gebruiken Firestore en inloggen met Goo
 
 **Snel kiezen.** Het scherm `#kiezen` opent de eerste dag waar nog een aanrader wacht, `#kiezen/<dag>` één dag en `#kiezen/ideeen` de grabbelbak. `choicesOn` geeft alles van een dag: ideeën uit de gids en stops op de vaste route. Eerst staan er alleen Must do's en Aanraders; de rest komt erbij met één tik. De keuze loopt via `decide` in `js/gids.js`, net als op de kaart. Definitief en Concept maken een activiteit met een vaste code, zodat twee telefoons samen één activiteit maken. Zonder `pos` opent het formulier. Bij een routestop wijzigt alleen de status en verbergt Nee de stop. Ongedaan maken werkt tot je het scherm verlaat.
 
-**Het kaartje onder Snel kiezen** is `index.html?klein=1` in een frame (`#daymap`). In die stand toont `js/kaart.js` alleen de kaart (`tiny`). Een tik op een punt stuurt `{kies: <id>}` naar het venster erboven. Bij het wisselen van dag krijgt het frame een volledig adres; een los `#`-deel zou bij de voorbereiding zelf horen.
+**Het kaartje onder Snel kiezen** is `index.html?klein=1` in een frame (`#daymap`). In die stand toont `js/kaart.js` alleen de kaart (`tiny`), met de definitieve route en de activiteit uit het adres. De gewone kaart toont wel alle voorstellen. Een tik op een punt stuurt `{kies: <id>}` naar het venster erboven. Bij het wisselen van dag krijgt het frame een volledig adres; een los `#`-deel zou bij de voorbereiding zelf horen.
 
 **Inlezen.** Excel en geplakte tekst komen uit op hetzelfde nakijkscherm (`openIntake`, `showIntake`). Daar zoekt de site elke plaats op, hooguit één per seconde: eerst rond de overnachting van die dag, dan verder weg. Ligt de vondst meer dan 400 km van de vorige plek, dan staat dat erbij. Zelf een andere naam of een Google Maps-link invullen kan per regel. Pas `saveIntake` bewaart. Een activiteit zonder plaats wordt niet bewaard, een overnachting wel. Bij West-Canada komen slaapplekken bij Plekken vergelijken (`opties`), bij andere reizen achteraan als overnachting (`plekken`). Een tekst waarin mogelijk een naam of kaartnummer staat, blijft weg.
 

@@ -1,8 +1,8 @@
 // Het reismodel: statussen, tabellen en de opbouw van een zelf samengestelde reis. Geen weergave en geen opslag.
 import {WEST} from './database.js';
 export {WEST};
-export const levels=['Definitief','Concept','Idee'];
-// Elke activiteit is Definitief, Concept of Idee. Oudere benamingen uit het werkboek blijven leesbaar.
+export const levels=['Definitief','Concept','Grabbelbak'];
+// Elke activiteit is Definitief, Concept of Grabbelbak. In de database staat het nummer. De bron en oudere werkboeken noemen de laatste Idee. Oudere benamingen uit het werkboek blijven leesbaar.
 export const levelOf=status=>['Definitief','Gekozen','Geboekt','Bevestigd'].includes(status)?0:['Concept','Optioneel'].includes(status)?1:2;
 // Een gekozen camping is nog niet geboekt.
 export const isBooked=status=>/^(geboekt|bevestigd|gereserveerd)/i.test(status||'');

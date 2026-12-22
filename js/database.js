@@ -15,7 +15,7 @@ export const stayRules={
  fee:v=>/^\d{1,6}(,\d{2})?$/.test(v),site:text(40),
  ref:text(60),paid:text(60),deadline:v=>/^\d{4}-\d{2}-\d{2}$/.test(v),cancel:text(2000),info:text(2000),opent:v=>/^\d{4}-\d{2}-\d{2}$/.test(v)
 };
-const activityStatuses=['Bevestigd','Optioneel','Afvaller','Idee','Definitief','Concept','Gekozen','Open'];
+const activityStatuses=['Bevestigd','Optioneel','Afvaller','Idee','Grabbelbak','Definitief','Concept','Gekozen','Open'];
 export function shareable(v){
  const pick=(o,ok)=>Object.fromEntries(Object.entries(o||{}).filter(([k,x])=>ok(x,k)));
  const stays={},notes=pick(v.notes,text(3000));
