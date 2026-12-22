@@ -64,10 +64,16 @@ export function dayMap(before,after){
  map[old.length+1]=now.length+1;
  return map
 }
+// Een taak hoort bij een dag als de notitie begint met "Dag 12" of "Dag 12 · …". Zo is er geen extra veld nodig in de database.
+const taskPart=/^Dag (\d{1,3})(?: · |$)/;
+export const taskDay=t=>+(taskPart.exec(t?.info||'')?.[1]||0);
+export const taskNote=t=>(t?.info||'').replace(taskPart,'');
+export const taskInfo=(day,note)=>(day?'Dag '+day+(note?' · '+note:''):note||'').slice(0,1000);
 // Alle wijzigingen die nodig zijn om de planning mee te laten schuiven, als lijst voor db.write.
-export function moveDays(map,{activities,choices,planning,titles}){
+export function moveDays(map,{activities,choices,planning,titles,tasks={}}){
  const rows=[],to=n=>map[n]??n,changed=n=>to(n)!==n;
  for(const [id,a] of Object.entries(activities))if(a.dag&&changed(a.dag))rows.push(['activiteiten/'+id,{...a,dag:to(a.dag)}]);
+ for(const [id,t] of Object.entries(tasks)){const n=taskDay(t);if(n&&changed(n))rows.push(['taken/'+id,{...t,info:taskInfo(to(n),taskNote(t))}])}
  const shift=(all,name,split)=>{
   const next={};for(const [k,v] of Object.entries(all)){const [n,rest]=split(k);next[to(n)+rest]=v}
   for(const k of Object.keys(all))if(!(k in next))rows.push([name+k,null]);

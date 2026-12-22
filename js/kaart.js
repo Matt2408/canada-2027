@@ -50,7 +50,7 @@ const modeStyles={
 };
 const kindOf=item=>item.kind||locs[item.id].type;
 function symbolOf(item){
- const k=kindOf(item),[icon,label,tone]=symbols[k]||symbols.pin;
+ const k=item.hotel?'bed':kindOf(item),[icon,label,tone]=symbols[k]||symbols.pin;
  return {icon,label,tone,k}
 }
 const statusOf=item=>item.status||locs[item.id].status||'Planning';
@@ -636,7 +636,7 @@ function segmentsFor(day,items){
 }
 // Filter binnen de voorstellen van een dag.
 let look='';
-const looks={must:['Must do',s=>rankOf(guideFor(s))===0],top:['Aanrader',s=>rankOf(guideFor(s))===1],walk:['Wandeling',s=>kindOf(s)==='walk'],near:['Op de route',s=>{const i=guideFor(s)?.info;return !!i&&(!!i.lopen||i.omweg!==''&&+i.omweg<=10)}],kids:['Voor kinderen',s=>marks(guideFor(s)).includes('Voor kinderen')],buggy:['Met de buggy',s=>['Buggy ok','Beide'].includes(guideFor(s)?.hulpmiddel)]};
+const looks={must:['Must do',s=>rankOf(guideFor(s))===0],top:['Aanrader',s=>rankOf(guideFor(s))===1],walk:['Wandeling',s=>kindOf(s)==='walk'],near:['Op route',s=>{const i=guideFor(s)?.info;return !!i&&(!!i.lopen||i.omweg!==''&&+i.omweg<=10)}],kids:['Kinderen',s=>marks(guideFor(s)).includes('Voor kinderen')],buggy:['Buggy',s=>['Buggy ok','Beide'].includes(guideFor(s)?.hulpmiddel)]};
 function lookRow(){
  const all=fullStops(D),list=all.items.concat(all.other).filter(s=>activityKeys.has(kindOf(s))&&tierOf(s)>1&&statusOf(s)!=='Afvaller');
  if(list.length<4)return '';
@@ -664,7 +664,7 @@ function filterUI(n=0){
  if(n&&inDemo())return '';
  const list=(n?[sourceDays[n-1]]:sourceDays).flatMap(d=>{const {items,other}=fullStops(d.day);return items.concat(other)}).filter(s=>activityKeys.has(kindOf(s))&&statusOf(s)!=='Afvaller');
  const totals=modeChoices.map((_,i)=>list.filter(s=>tierOf(s)===i).length);
- return '<div class="filterrow" role="group" aria-label="Activiteiten op de kaart">'+modeChoices.map((s,i)=>'<button data-action="filter" data-val="'+i+'" aria-pressed="'+(choice===i)+'">'+s+'<small>'+totals[i]+'</small></button>').join('')+'</div>'+(n&&choice===PROPOSAL?lookRow():'')
+ return '<div class="filterrow" role="group" aria-label="Activiteiten op de kaart">'+modeChoices.map((s,i)=>'<button data-action="filter" data-val="'+i+'" aria-pressed="'+(choice===i)+'">'+s+'<small>'+totals[i]+'</small></button>').join('')+'</div>'
 }
 function proposalHint(day){
  if(choice===PROPOSAL)return '';
@@ -1063,7 +1063,7 @@ function dayPlan(n){
   const pending=usable.filter(a=>!rest&&a.from!=='start'&&isWalk(a)),walks=usable.filter(a=>isWalk(a)&&!pending.includes(a));
   const main=usable.filter(a=>!pending.includes(a)&&!walks.includes(a)&&!a.extra);
   for(const a of usable)if(a.extra&&!pending.includes(a)&&!walks.includes(a))insertStop(main,a,prev,night);
-  if(prev&&!prev.pos&&drive==='transfer'&&!d.mode)add({id:centre,label:'Voorlopig vertrek uit het centrum',status:'Voorstel'});
+  if(prev&&!prev.pos&&drive==='transfer'&&!d.mode)add({id:centre,label:'Tot die tijd rekenen we vanaf het centrum',status:'Nog te kiezen',hotel:n-1});
   // De camper staat bij parked. Na een wandeling of shuttle gaan we eerst daarheen terug.
   let parked=steps.at(-1),away='';
   const back=()=>{
@@ -1081,7 +1081,7 @@ function dayPlan(n){
    back();parked=add(a,kind==='ferry'?'ferry':drive);
    if(kind==='pickup')drive='camper';if(kind==='return')drive='transfer'
   }
-  if(d.mode==='uber'&&!night?.pos)add({id:centre,label:'Voorlopig eindpunt tot het hoteladres bekend is',status:'Voorstel'});
+  if(d.mode==='uber'&&!night?.pos)add({id:centre,label:'Tot die tijd rekenen we tot het centrum',status:'Nog te kiezen',hotel:n});
   if(night){
    if(away&&parked?.id===night.id)add(night,away);else{back();add(night)}
    if(pending.length){
@@ -1569,10 +1569,24 @@ function ideaMore(item,g){
 }
 // Foto's, uitleg en links uit de gids. Op de kaart en bij Snel kiezen staat dezelfde tekst.
 const about=(g,item)=>gallery(g)+'<div class="meta">'+factChips(g).map(t=>'<span>'+esc(t)+'</span>').join('')+'</div>'+story(g)+'<div class="links5">'+linkRow(g,'trackbtn',locs[item.id].query?locs[item.id].query+country:'')+'</div>';
+const timeField=id=>'<label class="trackbtn time5">Tijd<input type="time" data-time="'+esc(id)+'" value="'+esc(vault?.times?.[routeKey(D,id)]||'')+'"></label>';
 // Snel aanpassen zonder venster: een dag eerder of later, tijd, weghalen of alles.
 function quickEdit(item){
  const id=esc(item.id),b=(act,val,i,t,off)=>'<button class="trackbtn" data-action="'+act+'" data-val="'+val+'" data-id="'+id+'"'+(off?' disabled':'')+'>'+ico(i)+t+'</button>';
- return b('moveact',-1,'left','Dag '+(D>1?D-1:''),D<2)+b('moveact',1,'right','Dag '+(D<days.length?D+1:''),D>=days.length)+(shared.planning?'<label class="trackbtn time5">Tijd<input type="time" data-time="'+id+'" value="'+esc(vault?.times?.[routeKey(D,item.id)]||'')+'"></label>':'')+b('editact',id,'edit','Alles wijzigen')
+ return b('moveact',-1,'left','Dag '+(D>1?D-1:''),D<2)+b('moveact',1,'right','Dag '+(D<days.length?D+1:''),D>=days.length)+(shared.planning?timeField(item.id):'')+b('editact',id,'edit','Alles wijzigen')
+}
+// Ferry, tankstop, rit of klus: wel een tijd en notitie, geen keuze of andere dag. Alleen wat je kunt missen, mag eruit.
+const practicalKeys=new Set(['arrival','departure','ferry','checkin','watertaxi','pickup','return','camper','pause','rest','task']),mayskip=new Set(['camper','pause','rest','task']);
+function stopEdit(item){
+ const kind=kindOf(item),id=esc(item.id);
+ if(inDemo()||!practicalKeys.has(kind)||!findItem(D,item.id))return '';
+ if(db.state!=='aan')return '<button class="trackbtn" data-action="menu">Log in om dit aan te passen</button>';
+ return '<div class="line tools4 quick5">'+(shared.planning?timeField(item.id):'')+'<button class="trackbtn" data-action="editact" data-val="'+id+'" data-id="'+id+'">'+ico('edit')+'Notitie</button>'+(mayskip.has(kind)?'<button class="trackbtn" data-action="skipstop" data-id="'+id+'">'+ico('close')+'Overslaan</button>':'')+'</div>'
+}
+function skipStop(id){
+ const item=findItem(D,id);if(!item||!mayskip.has(kindOf(item)))return;
+ const step=[['activiteiten/'+(item.moved||D)+'_'+id,{weg:true},{weg:null}]];
+ undoList.push({step,n:D,id});F='';applyStep(step);toast((locs[id].short||locs[id].name)+' overgeslagen',true);updateUI()
 }
 function addIdea(g){prep.activityForm('',+g.dag,{...fromGuide(g),...(g.pos?{}:{vraag:shortName(g)})})}
 // Verplaatst een activiteit. De status, het vervoer en de tijd gaan mee.
@@ -1595,7 +1609,7 @@ function listDay(){
  const d=dayAt(D),p=run;if(!p)return;
  let html=p.steps.map((a,i)=>(i?journeyLine(p.segments[i-1]):'')+journeyRow(a)).join('');
  const open=choice===PROPOSAL&&west&&!inDemo(),left=d.other.filter(o=>tierOf(o)===PROPOSAL).length;
- $list.innerHTML=(open?'<section class="ideas">'+(d.other.length?'<h3>'+(left?left+(left===1?' voorstel':' voorstellen')+' om te kiezen':'Alles op deze dag is gekozen')+'</h3>'+d.other.map(ideaRow).join(''):'<p class="none">'+(look?'Geen voorstellen met dit filter.':guide.activiteiten.length?'Alles op deze dag is gekozen.':'De voorstellen worden geladen…')+'</p>')+(left||look?'':'<button class="trackbtn" data-action="nextopen">'+ico('right')+'Naar de volgende dag met voorstellen</button>')+'</section><h3 class="planhead">De dag tot nu toe</h3>':'')+
+ $list.innerHTML=(open?'<section class="ideas">'+lookRow()+(d.other.length?'<h3>'+(left?left+(left===1?' voorstel':' voorstellen')+' om te kiezen':'Alles op deze dag is gekozen')+'</h3>'+d.other.map(ideaRow).join(''):'<p class="none">'+(look?'Geen voorstellen met dit filter.':guide.activiteiten.length?'Alles op deze dag is gekozen.':'De voorstellen worden geladen…')+'</p>')+(left||look?'':'<button class="trackbtn" data-action="nextopen">'+ico('right')+'Naar de volgende dag met voorstellen</button>')+'</section><h3 class="planhead">De dag tot nu toe</h3>':'')+
  '<div class="ribbon4">'+html+'</div>'+p.notes.map(row).join('')+
  (inDemo()?'':skipNote(p)+onMapDay()+uberCard(p))+(inDemo()?'':privateNotes(D)+dayTools())+mapNote(p)
 }
@@ -1919,7 +1933,7 @@ function row(item){
  const k=item.id,v=locs[k],status=statusOf(item),yes=['Gekozen','Geboekt','Definitief'].includes(status),open=F===k;
  const {icon,label,tone,k:kind}=symbolOf(item);
  const c=kind==='camp'?bookModel.camp(D):null,changed=c&&bookModel.place(c)!==c[3];
- const title=changed?bookModel.place(c):v.name,note=changed?'Je koos een alternatief. Het kaartpunt geeft de regio van het oorspronkelijke verblijf aan.':item.note||v.note;
+ const title=item.hotel?'Hotel nog te kiezen':changed?bookModel.place(c):v.name,note=changed?'Je koos een alternatief. Het kaartpunt geeft de regio van het oorspronkelijke verblijf aan.':item.note||v.note;
  const going=travelText(item);
  let txt=item.label||'';
  if(norm(txt)===norm(label)||['Landen in Vancouver','Inchecken','Terugvlucht'].includes(txt))txt='';
@@ -1932,7 +1946,7 @@ function row(item){
  const g=!inDemo()&&activityKeys.has(kind)?guideFor(item):null,edit=db.state==='aan'&&!inDemo()&&activityKeys.has(kind);
  // De notitie uit de gids staat al in de uitleg.
  const text=note&&!(g?.waarom&&note.startsWith(g.waarom))?'<p>'+esc(note)+'</p>':'';
- let more='<div class="more appear">'+statusPicker(item)+(edit?'<div class="line tools4 quick5">'+quickEdit(item)+'</div>':'')+travelPicker(item)+text+(g?about(g,item):(meta.length?'<div class="meta">'+meta.map(s=>'<span>'+esc(s)+'</span>').join('')+'</div>':'')+(!note&&v.type==='camp'&&status!=='Geboekt'?'<p>Deze camping staat in de reisplanning. Er is nog geen boeking bevestigd.</p>':'')+'<div class="line">'+mapsLink(v)+url+'</div>')+'</div>';
+ let more='<div class="more appear">'+statusPicker(item)+(edit?'<div class="line tools4 quick5">'+quickEdit(item)+'</div>':'')+(item.hotel?'<button class="trackbtn main5" data-action="hotel" data-val="'+item.hotel+'">'+ico('bed')+'Hotel invullen</button>':stopEdit(item))+travelPicker(item)+text+(g?about(g,item):(meta.length?'<div class="meta">'+meta.map(s=>'<span>'+esc(s)+'</span>').join('')+'</div>':'')+(!note&&v.type==='camp'&&status!=='Geboekt'?'<p>Deze camping staat in de reisplanning. Er is nog geen boeking bevestigd.</p>':'')+'<div class="line">'+(item.hotel?'':mapsLink(v))+url+'</div>')+'</div>';
  if(!inDemo()){
   if(changed)more=more.replace(mapsLink(v),'<a class="openlink" rel="noopener" target="_blank" href="https://www.google.com/maps/search/?api=1&amp;query='+encodeURIComponent(title+country)+'">Zoek in Maps ↗</a>');
   if(k==='176'&&D===24)more=more.slice(0,-6)+'<p class="tripnotice">Johnston Canyon staat op dag 23 in de activiteitenlijst. Het dagadvies en de routekaart houden dag 24 aan.</p></div>';
@@ -2014,7 +2028,7 @@ function openDialog(isInfo){
 }
 
 const actions={
- menu:openMenu,filter:chooseMode,status:setStatus,travel:setTravel,savestay:()=>shareStay(),prep:v=>{location.href=prepUrl(v||(D&&!inDemo()?'dag-'+D:''))},newact:()=>prep.activityForm(),editact:k=>prep.activityForm(k),moveact:(v,b)=>moveActivity(b.dataset.id,D+ +v),addidea:(v,b)=>addIdea(guideFor({id:b.dataset.id})),undo:undoStatus,nextopen:nextOpen,look:v=>{look=v;F='';recalculate();updateUI()},dayfilter:v=>{dayFilter=v;for(const b of $('#dayfilter').children)b.setAttribute('aria-pressed',String(b.dataset.val===v));findDays()},daynote:()=>prep.noteForm(),staystatus:(v,b)=>{for(const x of b.parentNode.children)x.setAttribute('aria-pressed',String(x===b))},streets:toggleStreets,
+ menu:openMenu,filter:chooseMode,status:setStatus,travel:setTravel,savestay:()=>shareStay(),prep:v=>{location.href=prepUrl(v||(D&&!inDemo()?'dag-'+D:''))},newact:()=>prep.activityForm(),editact:k=>prep.activityForm(k),skipstop:(v,b)=>skipStop(b.dataset.id),hotel:n=>openStay(stayFor(+n)?.id,+n),moveact:(v,b)=>moveActivity(b.dataset.id,D+ +v),addidea:(v,b)=>addIdea(guideFor({id:b.dataset.id})),undo:undoStatus,nextopen:nextOpen,look:v=>{look=v;F='';recalculate();updateUI()},dayfilter:v=>{dayFilter=v;for(const b of $('#dayfilter').children)b.setAttribute('aria-pressed',String(b.dataset.val===v));findDays()},daynote:()=>prep.noteForm(),staystatus:(v,b)=>{for(const x of b.parentNode.children)x.setAttribute('aria-pressed',String(x===b))},streets:toggleStreets,
  segments:()=>routeDetail(),tonight:()=>{const s=run?.night||run?.last?.stay&&run.last||run?.prev;if(s)openStay(s.id)},retry:retryRoad,schematic:()=>{run.fallback=!run.fallback;if(calendar.open)calendar.close();$('#ride4').innerHTML=totalLine(run);fit()},
  lodging:k=>openStay(k),campmap:(d,b)=>openStay(b.dataset.stop,+d),savepos:()=>saveStay(),resetpos:()=>saveStay(true),
  stayfocus:k=>{calendar.close();if(F===k)F='';focusStop(k)},

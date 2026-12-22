@@ -822,7 +822,7 @@ body.reading{overflow:auto;background:#081610;color:#eff8f2;scrollbar-color:#476
 
 #openGuide.loaded svg{color:#bbf53f}#openGuide.loaded{border-color:#bbf53f}.contact5 a{overflow-wrap:anywhere}
 
-#daylabel small{display:block;max-width:min(44vw,220px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#daylabel small{display:block;margin-left:0;max-width:min(44vw,220px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 
 .statuspick{margin:2px 0 12px;max-width:340px}
@@ -859,12 +859,11 @@ h1.free span{width:auto;overflow-wrap:anywhere;hyphens:auto;display:-webkit-box;
 @media(max-width:760px){h1.free{font-size:clamp(25px,7.6vw,46px)}}
 
 /* Voorstellen op de kaart en kiezen */
-.lookrow{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin:9px -24px 0;padding:1px 24px 2px}
-.lookrow::-webkit-scrollbar{display:none}
-.lookrow button{flex:none;min-height:34px;padding:0 13px;border-radius:20px;border:1px solid #ffffff2b;font-size:13px;color:#d4e2d9}
+.lookrow{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+.lookrow button{flex:none;min-height:34px;padding:0 11px;border-radius:20px;border:1px solid #ffffff2b;font-size:13px;color:#d4e2d9}
 .lookrow button small{margin-left:6px;opacity:.75;font-size:11px}
 .lookrow button[aria-pressed=true]{background:#bbf53f24;border-color:var(--lime);color:#fff}
-#dayfilter{margin:12px -25px 0;padding:1px 25px 4px}#dayfilter:empty{display:none}
+#dayfilter{margin:12px 0 4px}#dayfilter:empty{display:none}
 #days .tally{color:#b9d79a;margin-top:2px}#days .tally:empty{display:none}
 .filterrow button{letter-spacing:-.01em}
 .ideas{border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:10px}
@@ -895,22 +894,35 @@ h1.free span{width:auto;overflow-wrap:anywhere;hyphens:auto;display:-webkit-box;
 .time5{cursor:pointer}.time5 input{border:0;background:none;color:#fff;font:700 13px DM;width:88px;min-height:24px;padding:0}
 .more h3{font-size:14px;color:#fff;margin:4px 0 3px}
 .more .watch{color:#ffd9a8}
-.gal{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 0 12px;border-radius:14px}
-.gal::-webkit-scrollbar{display:none}
-.gal figure{position:relative;flex:0 0 100%;margin:0;scroll-snap-align:start;border-radius:14px;overflow:hidden;background:#16301f;aspect-ratio:3/2}
-.gal figure:not(:only-child){flex-basis:92%}
-.gal img{width:100%;height:100%;object-fit:cover;display:block}
-.gal figcaption{position:absolute;left:0;right:0;bottom:0;display:flex;gap:8px;padding:20px 10px 7px;font-size:10.5px;line-height:1.3;color:#e6efe9;background:linear-gradient(transparent,#03100cd9)}
-.gal figcaption a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#toast{position:fixed;z-index:20;left:50%;bottom:calc(22px + var(--bt));transform:translate(-50%,24px);opacity:0;pointer-events:none;display:flex;align-items:center;gap:14px;max-width:calc(100vw - 28px);padding:11px 18px;border-radius:30px;background:#f3f8ef;color:#10200c;font:700 14px/1.3 DM;box-shadow:0 12px 34px #0009;transition:.2s}
+.gal{margin:0 0 12px;min-width:0}
+.gal figure{position:relative;margin:0;border-radius:14px;overflow:hidden;background:#16301f;aspect-ratio:3/2;touch-action:pan-y pinch-zoom}
+.galbig{display:block;width:100%;height:100%;padding:0;cursor:zoom-in}.galbig img{width:100%;height:100%;object-fit:cover;display:block}
+.galbig:focus-visible{outline:3px solid var(--lime);outline-offset:-3px}
+:is(.gal,.lightbox) figcaption{position:absolute;left:0;right:0;bottom:0;display:flex;gap:8px;padding:20px 10px 7px;font-size:10.5px;line-height:1.3;color:#e6efe9;background:linear-gradient(transparent,#03100cd9);pointer-events:none}
+:is(.gal,.lightbox) figcaption a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:auto}
+.galstep{position:absolute;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;background:#07150fb8;color:#fff;border:1px solid #ffffff40}
+.galstep svg{width:20px;height:20px}.galstep.prev{left:8px}.galstep.next{right:8px}
+.galstrip{position:relative;display:flex;gap:7px;margin-top:7px;padding:2px;overflow-x:auto;scrollbar-width:none}.galstrip::-webkit-scrollbar{display:none}
+.galstrip button{flex:1 1 0;min-width:58px;max-width:110px;height:50px;padding:0;overflow:hidden;border-radius:10px;border:2px solid transparent;background:#16301f;opacity:.72}
+.galstrip button[aria-pressed=true]{border-color:var(--lime);opacity:1}.galstrip img{width:100%;height:100%;object-fit:cover;display:block}
+.lightbox{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#03100cf5;color:#fff;overflow:hidden}
+.lightbox::backdrop{background:#03100c}
+.lightbox figure{position:absolute;inset:0;margin:0}.lightbox img{width:100%;height:100%;object-fit:contain;display:block}
+.lightbox figcaption{padding:24px 16px calc(14px + env(safe-area-inset-bottom));font-size:12.5px}
+.galclose{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;display:grid;place-items:center;width:46px;height:46px;padding:0;border-radius:50%;background:#07150fd9;border:1px solid #ffffff40;color:#fff}.galclose svg{width:20px;height:20px}
+#toast{position:fixed;z-index:20;left:50%;bottom:calc(22px + var(--bt));transform:translate(-50%,24px);opacity:0;pointer-events:none;display:flex;align-items:center;gap:14px;width:max-content;max-width:calc(100vw - 28px);padding:11px 18px;border-radius:30px;background:#f3f8ef;color:#10200c;font:700 14px/1.3 DM;box-shadow:0 12px 34px #0009;transition:.2s}
 #toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 #toast button{flex:none;color:#2c6a1c;text-decoration:underline;text-underline-offset:3px;min-height:26px}
 /* Kleine kaart onderaan Snel kiezen */
 #app.tiny header,#app.tiny #sheet,#app.tiny #intro,#app.tiny #controls,#app.tiny #key,#app.tiny .compass,#app.tiny .photo,#app.tiny .shade,#app.tiny #stages,#app.tiny~#toast{display:none!important}
 #app.tiny #layersInfo{bottom:3px!important;right:4px!important}
-@media(max-width:760px){.lookrow{margin:8px -18px 0;padding:1px 18px 2px}.filterrow button{font-size:12.5px;gap:4px;padding:0 2px}.idea5 .more{padding-left:0}}
-/* Vier knoppen naast elkaar: elk krijgt de breedte van zijn eigen tekst. */
-.filterrow button{white-space:nowrap}.filterrow:has(button:nth-child(4)) button{flex:1 1 auto}
+@media(max-width:760px){.filterrow button{font-size:12.5px;gap:4px;padding:0 2px}.idea5 .more{padding-left:0}}
+/* Vier knoppen naast elkaar: het aantal staat onder de naam, zodat de rij op elk scherm past. */
+.filterrow button{white-space:nowrap}
+#app .filterrow:has(button:nth-child(4)):has(small) button,#dialog .filterrow:has(button:nth-child(4)):has(small) button{flex:1 1 auto;flex-direction:column;gap:0;min-height:42px;line-height:1.2;border-radius:21px}
+.filterrow:has(button:nth-child(4)):has(small){border-radius:25px}
+@media(max-height:490px) and (orientation:landscape){#app .filterrow:has(button:nth-child(4)):has(small) button{min-height:32px;font-size:12px;line-height:1.1}}
+@media(max-width:340px){.filterrow:has(button:nth-child(4)) button{font-size:12px;letter-spacing:-.025em}}
 @media(max-width:760px){
  /* Bij Voorstellen telt de lijst. De overnachting staat er zodra je het venster groter maakt. */
  #app:not(.expanded):has(#filters button:nth-child(4)[aria-pressed=true]) :is(.nightSummary,.sleepPath,.status4){display:none}

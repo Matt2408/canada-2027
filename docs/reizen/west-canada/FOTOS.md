@@ -116,6 +116,7 @@ Foto's van Wikimedia Commons bij de ideeën in [REISGIDS.md](REISGIDS.md). De si
 | 81 | 8/8f/Ucluelet_Mini-Aquarium_from_Inside.JPG | Kram-bc | Publiek domein |
 | 81 | 0/05/Ea_anemones_in_Ucluelet_Aquarium.jpg | Kevstan | CC BY-SA 4.0 |
 | 82 | c/c8/Halfmoon_Bay.Near_Ucluelet_BC.Pacific_Rim_National_Park_Reserve.2521.jpg | Paul David Doherty (User:PDD) | CC BY-SA 3.0 |
+| 84 | 4/40/Radar_Hill_Beach_(39715870).jpeg | Maxtouriste | CC BY-SA 3.0 |
 | 85 | 2/28/Forested_islet_on_the_beach_at_Pacific_Sands_Resort_(5946356930).jpg | Roy Luck | CC BY 2.0 |
 | 85 | 1/19/Cox_Bay_from_Pacific_Sands_Resort_(5945799171).jpg | Roy Luck | CC BY 2.0 |
 | 85 | a/a3/Cox_Bay_from_Pacific_Sands_Resort_(5945761035).jpg | Roy Luck | CC BY 2.0 |
@@ -364,6 +365,22 @@ Foto's van Wikimedia Commons bij de ideeën in [REISGIDS.md](REISGIDS.md). De si
 | N16 | a/ae/Vancouver_Aquarium_-_panoramio.jpg | Jeff Hitchcock | CC BY 3.0 |
 | N16 | 4/47/Vancouver_Aquarium_entrance.jpg | GoToVan | CC BY 2.0 |
 | N16 | c/c7/Vancouver_Aquarium_(1)_(36562133184).jpg | Daniel | CC BY 2.0 |
+| N229 | a/ad/Mt._Seymour_(16521536628).jpg | Jennifer C. | CC BY 2.0 |
+| N229 | 2/21/Mount_Seymour.jpg | Andrew Plowright | CC BY-SA 4.0 |
+| N230 | 6/62/Blue_Earth_Slopes.jpg | Jmkwalkow | CC BY-SA 4.0 |
+| N230 | b/be/Cypress_Provincial_Park-1.jpg | Xiaoman Zhang | CC BY-SA 4.0 |
+| N231 | 2/21/Mount_Seymour.jpg | Andrew Plowright | CC BY-SA 4.0 |
+| N231 | a/ad/Mt._Seymour_(16521536628).jpg | Jennifer C. | CC BY 2.0 |
+| N232 | 1/11/Lynn_Headwaters_(7016878681).jpg | GoToVan | CC BY 2.0 |
+| N232 | 3/3e/Lynn_Headwaters_Park,_26_juillet_2008,_4.jpg | Philippe Giabbanelli | CC BY 3.0 |
+| N232 | c/c2/Welcome_to_Dagobah.jpg | Michael Scheltgen | CC BY 2.0 |
+| N233 | 1/1e/Kamui_Mintara_Totems.jpg | Jeff Hitchcock | CC BY 2.0 |
+| N233 | 4/42/Bby_Mountain.JPG | Supercraft99  (Uploads) | CC BY-SA 3.0 |
+| N233 | 0/09/Burnaby_Mountain_Park_(4413040236).jpg | GoToVan | CC BY 2.0 |
+| N233 | d/d2/View_from_Burnaby_Mountain1.jpg | The Cosmonaut | CC BY-SA 2.5 ca |
+| N234 | 6/62/Blue_Earth_Slopes.jpg | Jmkwalkow | CC BY-SA 4.0 |
+| N234 | 7/70/A_sea_of_clouds_over_the_Lower_Mainland.jpg | Sébastien Launay | CC BY 2.0 |
+| N234 | 2/25/Hollyburn_Mountain_Trail.JPG | user:Clayoquot | CC BY-SA 3.0 |
 | N17 | b/bc/Sandhill_Cranes_Reifel.jpg | D. Gordon E. Robertson | CC BY-SA 3.0 |
 | N17 | 0/04/Vessel_by_the_swamp_beneath_the_blue_cloudy_sky_in_George_C._Reifel_Bird_Sanctuary_in_British_Columbia.jpg | Meichen.chen | CC BY-SA 4.0 |
 | N17 | 5/5d/George_C._Reifel_Migratory_Bird_Sanctuary_(4553308670).jpg | GoToVan | CC BY 2.0 |
@@ -395,6 +412,27 @@ Foto's van Wikimedia Commons bij de ideeën in [REISGIDS.md](REISGIDS.md). De si
 | N32 | 1/1d/Victoria_Harbour_Airport.jpg | ConifersOfGnarnia | CC BY 4.0 |
 | N32 | d/d3/The_Empress_and_Inner_Harbour,_Victoria,_southwest_view_20240827_2.jpg | DXR | CC BY-SA 4.0 |
 | N32 | 7/76/Inner_Harbour_Causeway,_Victoria.JPG | Robthepiper | CC BY-SA 3.0 |
+| N235 | 4/48/Durrance_Lake_(4044918348).jpg | Hardo Müller | CC BY-SA 2.0 |
+| N236 | d/da/Thetis_Lake,_Canada_01.jpg | Michal Klajban | CC BY-SA 4.0 |
+| N236 | c/c5/Thetis_Lake,_Canada_04.jpg | Michal Klajban | CC BY-SA 4.0 |
+| N236 | b/b3/Thetis_Lake_2022.jpg | Alanarce | CC BY-SA 4.0 |
+| N236 | 3/32/Beach_at_Thetis_Lake,_Canada_09.jpg | Michal Klajban | CC BY-SA 4.0 |
+| N237 | 2/24/Saanich_Inlet_from_Gowlland_Tod_Provincial_Park,_Vancouver_Island,_Canada_09.jpg | Michal Klajban | CC BY-SA 4.0 |
+| N237 | e/ef/Gowlland_Tod_Provincial_Park,_Vancouver_Island,_Canada_02.jpg | Michal Klajban | CC BY-SA 4.0 |
+| N237 | 8/83/Gowlland_Tod_Provincial_Park,_Vancouver_Island,_Canada_01.jpg | Michal Klajban | CC BY-SA 4.0 |
+| N238 | 0/0b/View_from_Mount_Finlayson_(50218528776).jpg | David Stanley | CC BY 2.0 |
+| N238 | e/e7/View_from_Mount_Finlayson,_Goldstream_Provincial_Park,_Vancouver_Island,_Canada_16.jpg | Michal Klajban | CC BY-SA 4.0 |
+| N238 | a/ac/Mount_Finlayson,_Goldstream_Provincial_Park,_Canada_06.jpg | Michal Klajban | CC BY-SA 4.0 |
+| N238 | 8/84/View_from_Mount_Finlayson,_Goldstream_Provincial_Park,_Vancouver_Island,_Canada_13.jpg | Michal Klajban | CC BY-SA 4.0 |
+| N239 | 5/52/Aerial_photograph_of_Whiffin_Spit.jpg | Kyle Wilson | CC BY-SA 4.0 |
+| N239 | 0/0f/Aerial_photograph_of_Quimper_Park,_Sooke_British_Columbia.jpg | Kyle Wilson | CC BY-SA 4.0 |
+| N239 | 5/51/Looking_South_from_Whiffen_Spit.jpg | (WT-en) Emrvr at English Wikivoyage | Publiek domein |
+| N240 | 4/4b/JDFBridge.jpg | Colin Stepney | CC BY-SA 4.0 |
+| N240 | b/b1/OvergrownPath_1150H.jpg | The original uploader was JohnHarvey at English Wikipedia. | CC BY-SA 2.5 |
+| N241 | 4/4e/Sombrio_Beach,_Juan_de_Fuca_Trail,_Vancouver_Island,_Canada_16.jpg | Michal Klajban | CC BY-SA 4.0 |
+| N241 | 9/95/Sombrio_Beach,_Juan_de_Fuca_Trail,_Vancouver_Island,_Canada_17.jpg | Michal Klajban | CC BY-SA 4.0 |
+| N241 | 3/3d/Sombrio_Creek,_Juan_de_Fuca_Trail,_Vancouver_Island,_Canada_21.jpg | Michal Klajban | CC BY-SA 4.0 |
+| N241 | 0/08/Sombrio_Beach_-_20190511.jpg | Sikander Iqbal | CC BY-SA 4.0 |
 | N33 | b/b2/Bloedel_Stewart_&_Welch_Ltd_steam_locomotive_no_1.JPG | Nils Öberg | CC BY-SA 3.0 |
 | N33 | b/bb/Hillcrest_Lumber_Company_steam_locomotive_1_Shay_at_Forest_Museum_Duncan_BC_16-Jul-1995.jpg | SoftwareSimian | CC BY-SA 3.0 |
 | N35 | f/fa/Duncan_Totem_Poles_(5696833335).jpg | Doug Hay | CC BY 2.0 |
@@ -406,6 +444,12 @@ Foto's van Wikimedia Commons bij de ideeën in [REISGIDS.md](REISGIDS.md). De si
 | N40 | e/e2/Long-Beach_-_Pacific_Rim_National_Park_Reserve.jpg | gmariusica | CC BY-SA 4.0 |
 | N40 | b/b1/Combers-Beach.jpg | gmariusica | CC BY-SA 4.0 |
 | N40 | 1/1e/Long_Beach_Vancouver_Island_September_2011.jpg | rommy ghaly | CC BY 2.0 |
+| N242 | 6/67/Mt_Tzouhalem,_Duncan_BC_(62170022).jpg | Gerry Thomasen | CC BY 2.0 |
+| N242 | 1/1e/Mount_Tzouhalem.jpg | Gerry Thomasen | CC BY 2.0 |
+| N242 | b/b7/Arbutus_berries_on_Mt_Tzouhalem_(62169953).jpg | Gerry Thomasen | CC BY 2.0 |
+| N242 | d/d1/Cowichan_Bay_(20084171179).jpg | Graham | CC BY-SA 2.0 |
+| N243 | 5/5f/Alberni_Valley_Weather_(5830222023).jpg | Doug Hay | CC BY 2.0 |
+| N243 | 9/98/Port_Alberni,_British_Columbia.jpg | David Stanley | CC BY 2.0 |
 | N41 | 2/27/Tofino_Harbour_Water_Aerodrome.jpg | গীতাশ্ৰী গগৈ আপ্তে | CC0 |
 | N41 | 6/6f/Fog_is_leaving_Tofino_(2)_(28662127833).jpg | Kristina D.C. Hoeppner | CC BY-SA 2.0 |
 | N41 | 3/37/Seaplanes_Tofino.jpg | Wikimedia Commons | CC BY 2.5 |
@@ -428,6 +472,32 @@ Foto's van Wikimedia Commons bij de ideeën in [REISGIDS.md](REISGIDS.md). De si
 | N60 | 0/0c/Murrin_PP.JPG | Radiowallah | CC BY-SA 3.0 |
 | N61 | 0/09/Whisiter_gateway.jpg | Immortal21 | CC BY-SA 4.0 |
 | N61 | 7/77/Green_woods_near_Brohm_Lake_(Unsplash).jpg | Bryce Evans artofbryce | CC0 |
+| N244 | 6/6d/Ansicht_Parksville_Bay_vor_Vancouver_Island.jpg | marneejill | CC BY-SA 2.0 |
+| N245 | 5/5a/2018-05-05_Neck_Point_Park_(41220635404).jpg | Darren Kirby | CC BY-SA 2.0 |
+| N245 | 6/61/View_from_Neck_Point_Park_(41039521475).jpg | Darren Kirby | CC BY-SA 2.0 |
+| N245 | b/b3/Neck_Point,_BC_(2683674787).jpg | Andie | CC BY 2.0 |
+| N245 | 8/84/Neck_Point%27s_tombolo,_BC_(619747130).jpg | Andie | CC BY 2.0 |
+| N246 | d/d9/Ammonite_Falls_(51178732301).jpg | David Stanley | CC BY 2.0 |
+| N246 | 3/3f/Ammonite_Falls_(9648648063).jpg | David Stanley | CC BY 2.0 |
+| N246 | 0/0c/Angled_waterfall_(7975314928).jpg | Gerry Thomasen | CC BY 2.0 |
+| N246 | 3/30/Ammonite_Falls_Trail_(51179748803).jpg | David Stanley | CC BY 2.0 |
+| N247 | d/d1/Nanoosebaykjfmartin.JPG | Kevin JF Martin (user Kjfmartin) | CC BY-SA 3.0 |
+| N247 | b/b9/Nanoose_Bay_from_Notch_Hill_-_panoramio.jpg | Kiwibirdman | CC BY 3.0 |
+| N248 | 4/42/Horseshoe_Bay_Harbour.jpg | Darren Kirby | CC BY-SA 3.0 |
+| N248 | e/ed/Horseshoe_Bay_2005.jpg | Robert Werner | CC BY-SA 3.0 |
+| N248 | 8/88/Horseshoe_Bay_(5233429516).jpg | Guilhem Vellut | CC BY 2.0 |
+| N248 | 1/19/Boathouse_Restaurant_at_Horseshoe_Bay_01.jpg | Joe Mabel | CC BY 3.0 |
+| N249 | 6/66/Howe_sound,_north_of_Vancouver_(2288814281).jpg | KimonBerlin | CC BY-SA 2.0 |
+| N250 | 9/96/Bend_in_a_lakeside_road_(Unsplash).jpg | Larry Chen chen_idragon | CC0 |
+| N250 | c/c3/Murrin_provincial_park_quercus_point.jpg | AmazingAce123 | CC0 |
+| N250 | 0/0c/Murrin_PP.JPG | Radiowallah | CC BY-SA 3.0 |
+| N251 | c/c6/Stawamus_Chief_from_Chief_Overlook_Panorama_Trail_Sea_to_Sky_Gondola_Squamish_dllu.jpg | Daniel Lu (User:dllu) | CC BY-SA 4.0 |
+| N251 | 1/17/Stawamus_Chief_Provincial_Park,_BC_(DSCF7828).jpg | Trougnouf | CC BY 4.0 |
+| N252 | 1/17/Hiking_The_Chief_in_Squamish_13-1010_-_17.jpg | McKay Savage | CC BY 2.0 |
+| N252 | e/e4/Squamish_River_Valley_001.jpg | James Abbott | CC BY-SA 2.0 |
+| N252 | 8/86/Squamish_River_Valley_003.jpg | James Abbott | CC BY-SA 2.0 |
+| N253 | 9/95/Cheakamus_River_from_the_suspension_bridge_(29598740917).jpg | Ruth Hartnup | CC BY 2.0 |
+| N253 | c/c1/Cheakamus_Canyon_with_view_of_rail_that_goes_over_Cheakamus_River.jpg | Kevin Teague | CC BY 2.0 |
 | N62 | a/ae/Olympic_black_bear_(Ursus_americanus_altifrontalis)_male_Whistler.jpg | Charles J. Sharp | CC BY-SA 4.0 |
 | N62 | e/ee/Whistler_ski_jumps_01.jpg | yvr101 | CC BY 3.0 |
 | N63 | a/a7/Whistler_Mountain,_Lake_Harmony_Bowl_-_panoramio.jpg | Yoshio Kohara | CC BY 3.0 |
@@ -444,6 +514,18 @@ Foto's van Wikimedia Commons bij de ideeën in [REISGIDS.md](REISGIDS.md). De si
 | N67 | 4/4b/Squamish_Lilwat_design_3_(8050759593).jpg | Tony Hisgett | CC BY 2.0 |
 | N67 | a/a8/Door_Design_(8050742909).jpg | Tony Hisgett | CC BY 2.0 |
 | N69 | f/fc/Autumn_colours_and_plenty_of_dogs_to_pet_(37560004544).jpg | Ruth Hartnup | CC BY 2.0 |
+| N254 | 2/2e/Along_the_High_note_trail_atop_Whistler_Mtn._(7958952046).jpg | Murray Foubister | CC BY-SA 2.0 |
+| N254 | 1/1a/Along_the_High_note_trail_atop_Whistler_Mtn._(7958953652).jpg | Murray Foubister | CC BY-SA 2.0 |
+| N254 | c/ca/Starting_the_High_Note_trail_(29666774517).jpg | Ruth Hartnup | CC BY 2.0 |
+| N254 | 7/76/High_Note_trail_above_the_cloud_(1402827002).jpg | Ruth Hartnup | CC BY 2.0 |
+| N255 | 6/6a/Blackcomb_Whistler.jpg | Arturo Mann | Publiek domein |
+| N256 | e/ec/Loggers_lake_1.jpg | Jangr88 | CC BY-SA 4.0 |
+| N256 | 7/72/Contemplating_Loggers_Lake_(31080710697).jpg | Ruth Hartnup | CC BY 2.0 |
+| N256 | b/b2/Basalt_at_Loggers_Lake_(45295519294).jpg | Ruth Hartnup | CC BY 2.0 |
+| N256 | 8/87/Deadfall_trees_in_Loggers_Lake_(31080700187).jpg | Ruth Hartnup | CC BY 2.0 |
+| N257 | 1/15/Cheakamus_river.jpg | Sealnice | CC BY-SA 4.0 |
+| N257 | 8/8a/Cheakamus_River_flows_out_of_Cheakamus_Lake_(26373549039).jpg | Ruth Hartnup | CC BY 2.0 |
+| N257 | 7/7d/Cheakamus_River_from_MacLaurin%27s_Crossing_(42404152195).jpg | Ruth Hartnup | CC BY 2.0 |
 | N71 | 4/49/Fraser_River_at_Towinock_Reserve_2,_British_Columbia.jpg | Sébastien Launay | CC BY 2.0 |
 | N71 | 2/21/Bridge_of_the_Twenty-Three_Camels_2018-06-02.jpg | waferboard | CC BY 2.0 |
 | N72 | 7/78/Hat_Creek_House.jpg | David Stanley | CC BY 2.0 |
@@ -458,6 +540,15 @@ Foto's van Wikimedia Commons bij de ideeën in [REISGIDS.md](REISGIDS.md). De si
 | N78 | 8/8e/Dutch_Lake.jpg | Koppertone | CC BY-SA 4.0 |
 | N79 | b/b3/Triple_Decker_Falls.jpg | ChickenChocken | CC BY-SA 4.0 |
 | N79 | 3/3c/Triple_Decker_Falls_-_panoramio.jpg | Kiwibirdman | CC BY 3.0 |
+| N260 | 5/53/Kamloops_Lake_from_the_HWY_1_viewpoint_(15366128204).jpg | Murray Foubister | CC BY-SA 2.0 |
+| N260 | c/cf/Kamloops_Lake_near_Savona_(13657751115).jpg | Murray Foubister | CC BY-SA 2.0 |
+| N260 | 7/7e/Kamloops_Lake_at_Copper_Creek_from_Savona_(Steelhead_Prov._Park)_^^Blue_color_from_copper_oxyde_-_panoramio.jpg | Roger Sylvia | CC BY-SA 3.0 |
+| N262 | 5/51/LacDuBoisBC.JPG | Straitgate | CC BY-SA 3.0 |
+| N262 | 8/82/Lac_du_Bois_Grasslands_Protected_Area_(4043429977).jpg | tuchodi | CC BY 2.0 |
+| N262 | a/a0/Grassland.jpg | Ghune | CC0 |
+| N263 | 5/5a/A_late_afternoon_hike_from_the_Dewdrop_to_Red_Plateau_-_Kamloops,and_the_Thompson_River_from_above_(13657808795).jpg | Murray Foubister | CC BY-SA 2.0 |
+| N263 | 0/0b/A_late_afternoon_hike_from_the_Dewdrop_to_Red_Plateau_-_Kamloops,and_the_Thompson_River_from_above_(13657813455).jpg | Murray Foubister | CC BY-SA 2.0 |
+| N264 | 0/04/Paul_Lake_Provincial_Park,_British_Columbia.jpg | Koppertone | CC BY-SA 4.0 |
 | N80 | a/ab/Wells_Gray_Provincial_Park6.jpg | Gopi.Perumal | CC BY-SA 4.0 |
 | N80 | 6/6f/Dawson_Falls,_Wells_Gray_Provincial_Park.jpg | pentaboxes | CC BY-SA 2.0 |
 | N81 | a/ac/Ray_Farm.jpg | ChickenChocken | CC BY-SA 4.0 |
@@ -466,6 +557,25 @@ Foto's van Wikimedia Commons bij de ideeën in [REISGIDS.md](REISGIDS.md). De si
 | N83 | 4/4e/Clearwater_Lake,_Wells_Gray_Park,_BC,_Canada_(54880133127).jpg | Christoph Strässler | CC BY-SA 4.0 |
 | N83 | d/da/Wells_Grey_Clearwater_Lake.jpg | Rkwitkoski77 | CC BY-SA 4.0 |
 | N83 | 2/2c/Clearwater_Lake_(3817835967).jpg | Jason Hollinger | CC BY 2.0 |
+| N265 | e/e8/Trophy_Meadows_1.jpg | Murray Foubister | CC BY-SA 2.0 |
+| N265 | b/b7/Trophy_Mtn_flower_meadows_-_10_days_past_full_bloom_(at_least_2_weeks_early)_-_Common_Paintbrush_(Castilleja_miniata)_-_(19653518410).jpg | Murray Foubister | CC BY-SA 2.0 |
+| N265 | e/e3/Raft_Mountain_from_Trophy_Meadows_-_Flickr_-_pellaea.jpg | Jason Hollinger | CC BY 2.0 |
+| N265 | 9/9c/Trollius_albiflorus_(1).jpg | Jason Hollinger | CC BY 2.0 |
+| N266 | e/ef/Helmcken_Falls,_Wells_Gray_Park_(13657805703).jpg | Murray Foubister | CC BY-SA 2.0 |
+| N266 | 9/95/Helmcken_Falls,_Wells_Gray_Park,_BC,_Canada_(54880316137).jpg | Christoph Strässler | CC BY-SA 4.0 |
+| N266 | 1/1a/Helmken_Falls_on_the_Murtle_River…Wells_Gray_Park_(8466099079).jpg | Murray Foubister | CC BY-SA 2.0 |
+| N266 | 6/6c/Helmcken_Falls,_Wells_Gray_Provincial_Park.jpg | Adam Jones | CC BY-SA 2.0 |
+| N267 | f/f8/DEVIL%27S_PUNCHBOWL,_BRITISH_COLUMBIA.jpg | JERRYE AND ROY KLOTZ MD | CC BY-SA 3.0 |
+| N267 | 1/1c/Murtle_river,_Wells_Grays_Provincial_Park_-_panoramio.jpg | aoiaio | CC BY 3.0 |
+| N268 | 8/85/View_fron_Eagles_View_over_Clearwater_Lake,_Wells_Gray_Park,_BC,_Canada_(54881218623).jpg | Christoph Strässler | CC BY-SA 4.0 |
+| N268 | e/ec/Clearwater_Lake,_Wells_Gray_Park,_BC,_Canada_(54881003421).jpg | Christoph Strässler | CC BY-SA 4.0 |
+| N268 | 4/4e/Clearwater_Lake,_Wells_Gray_Park,_BC,_Canada_(54880133127).jpg | Christoph Strässler | CC BY-SA 4.0 |
+| N268 | b/ba/Scenery_along_Clearwater_Lake_02.jpg | Adam Jones | CC BY 2.0 |
+| N269 | 2/26/Silvertip_Falls.jpg | ChickenChocken | CC BY-SA 4.0 |
+| N270 | 0/0b/MAHOOD_FALLS,_WELL-GRAY_PROVINCIAL_PARK.jpg | JERRYE AND ROY KLOTZ MD | CC BY-SA 3.0 |
+| N271 | 8/80/The_Kettle_Clearwater_River.jpg | Roland Neave at English Wikipedia | CC BY 3.0 |
+| N271 | e/e2/Baileys_Chute_Clearwater_River.jpg | Roland Neave | CC BY 4.0 |
+| N271 | 3/39/Clearwater_River_(4037098405).jpg | Jason Hollinger | CC BY 2.0 |
 | N84 | a/a1/Moul_Falls1.jpg | Roland Neave | CC BY 3.0 |
 | N84 | 4/40/Moul_Falls_pool.jpg | Ronald Neave | CC BY 3.0 |
 | N84 | 2/2b/Moul.Falls.Wells.Gray.Provincial.Park.Caveview.P1033668.jpg | Bautsch | CC0 |
@@ -475,10 +585,22 @@ Foto's van Wikimedia Commons bij de ideeën in [REISGIDS.md](REISGIDS.md). De si
 | N89 | 9/90/Mount_Robson_Provincial_Park2.jpg | Gopi.Perumal | CC BY-SA 4.0 |
 | N89 | e/ed/Mount_Robson_Park-British_Columbia-Canada.JPG | Tobi 87 | CC BY-SA 4.0 |
 | N89 | 8/89/Hoary_marmot_in_Mount_Robson_Provincial_Park.jpg | Florin Chelaru | CC BY 2.0 |
+| N272 | e/e8/Pyramid_Falls_(6009959792).jpg | Andrew Bowden | CC BY-SA 2.0 |
+| N272 | a/a6/Pyramid_Falls,_British_Columbia.jpg | Neil Willsey | CC BY-SA 2.0 |
+| N272 | 3/36/Pyramid_Creek_Falls01.JPG | Eminoro & Simon Villeneuve | CC BY-SA 3.0 |
+| N273 | 3/32/Mount_Terry_Fox_Provincial_Park_-_panoramio.jpg | qwesy qwesy | CC BY 3.0 |
+| N276 | 0/07/British_Columbia_)_Alberta,_Yellowhead_Highway_-_panoramio.jpg | qwesy qwesy | CC BY 3.0 |
+| N276 | 4/4d/Yellowhead_Lake_in_Mount_Robson_Prov_Park_BC_^^Lac_Tête_Jaune_dans_le_Mt_Robson_Prov._Parc_-_panoramio.jpg | Roger Sylvia | CC BY-SA 3.0 |
 | N91 | 3/39/%27Maligne_Lake_Boat_House%27_--_Jasper,_Alberta,_Canada_September_2019_(49124100058).jpg | Ron Cogswell | CC BY 2.0 |
 | N91 | a/a0/Sunrise_at_Maligne_lake_3.jpg | Sergey Pesterev | CC BY-SA 4.0 |
 | N91 | b/b3/Maligne_Lake_and_Samson_Peak,_Jasper_National_Park,_Canada_(54880321502).jpg | Christoph Strässler | CC BY-SA 4.0 |
 | N95 | b/be/A_part_of_Jasper_National_Park,_Alberta,_Canada19.jpg | Joli Rumi | CC BY-SA 4.0 |
+| N277 | d/d1/Backcountry_canoe_trip_on_Malign_Lake.jpg | Lauratrout2 | CC BY-SA 4.0 |
+| N277 | 8/84/2025-06-09-202903_CAN_Alberta_Western_Alberta_(Jasper)_1663.1.jpg | Hansueli Krapf | CC BY-SA 4.0 |
+| N277 | e/eb/2025-06-09-194034_CAN_Alberta_Western_Alberta_(Jasper)_1662.4.jpg | Hansueli Krapf | CC BY-SA 4.0 |
+| N278 | b/b3/Absence_Makes_The_Heart_Grow_Fonder_(243191243).jpeg | Bhasker Thodla | CC BY 3.0 |
+| N278 | 4/41/20130701_33_Maligne_Lake_(11789195994).jpg | David Wilson | CC BY 2.0 |
+| N278 | e/eb/2025-06-09-194034_CAN_Alberta_Western_Alberta_(Jasper)_1662.4.jpg | Hansueli Krapf | CC BY-SA 4.0 |
 | N96 | 1/11/Jasper_Lake_shore.jpg | Zhantongz | CC BY-SA 4.0 |
 | N97 | 6/62/RockyMountainsAlberta.JPG | ChrisStubbs | CC BY-SA 3.0 |
 | N98 | d/df/Lake_Annette.jpg | Andrea Belvedere | CC BY 2.0 |
@@ -498,6 +620,11 @@ Foto's van Wikimedia Commons bij de ideeën in [REISGIDS.md](REISGIDS.md). De si
 | N103 | e/e9/2025-06-10-224259_CAN_Alberta_Western_Alberta_(Jasper)_2405.6.jpg | Hansueli Krapf | CC BY-SA 4.0 |
 | N104 | 5/53/Lake_Kinney_mit_Mount_Whitehorn.jpg | Florian Fuchs | CC BY 3.0 |
 | N104 | 7/7b/Mount_Robson_Provincial_Park_-_Kinney_Lake.jpg | Don McIntosh | CC BY-SA 4.0 |
+| N279 | e/e9/2025-06-10-224259_CAN_Alberta_Western_Alberta_(Jasper)_2405.6.jpg | Hansueli Krapf | CC BY-SA 4.0 |
+| N279 | b/b4/Whistlers_Peak_-_panoramio.jpg | qwesy qwesy | CC BY 3.0 |
+| N279 | f/f7/2025-06-10-223856_CAN_Alberta_Western_Alberta_(Jasper)_2420.7.jpg | Hansueli Krapf | CC BY-SA 4.0 |
+| N279 | 1/18/2025-06-10-221643_CAN_Alberta_Western_Alberta_(Jasper)_2415.1.jpg | Hansueli Krapf | CC BY-SA 4.0 |
+| N280 | 5/50/Wabasso_(4620129005).jpg | Fil.Al | CC BY 2.0 |
 | N105 | c/c6/Maligne_River_-_panoramio.jpg | Jack Borno | CC BY-SA 3.0 |
 | N105 | 8/8d/Maligne_River_-_panoramio_-_Jack_Borno.jpg | Jack Borno | CC BY-SA 3.0 |
 | N105 | e/e7/Maligne-river-1485060.jpg | dennisflarsen | CC0 |
@@ -505,6 +632,12 @@ Foto's van Wikimedia Commons bij de ideeën in [REISGIDS.md](REISGIDS.md). De si
 | N106 | 1/19/Pyramid_Lake_JNP.JPG | Wheateater | Publiek domein |
 | N109 | e/ec/Miette_Hot_Springs_From_Above.jpg | Benfwilliamson | CC BY-SA 4.0 |
 | N109 | 1/1e/Trail_to_the_head_2,_Miette_Hot_Springs,_Jasper,_AB.jpg | Jon Eeuwes | CC BY-SA 4.0 |
+| N281 | e/ec/Miette_Hot_Springs_From_Above.jpg | Benfwilliamson | CC BY-SA 4.0 |
+| N281 | f/f3/20130701_40_Goat_@_Miette_Hot_Springs_(11789620566).jpg | David Wilson | CC BY 2.0 |
+| N283 | 6/64/POCAHONTAS_MINE_1914_(8605288538).jpg | Jason Woodhead | CC BY 2.0 |
+| N284 | 4/47/Pyramid_Mountain_Jasper_Alberta_05-A.jpg | WinterforceMedia (WinterE229) | CC0 |
+| N284 | c/c4/Patricia_Lake,_Jasper_(7743170566).jpg | InSapphoWeTrust | CC BY-SA 2.0 |
+| N284 | 1/1d/Pyramid_&_Patricia_Lakes_02.jpg | Khoshhat | CC BY 4.0 |
 | N111 | d/d1/Cove_at_Horseshoe_Lake_--_Jasper_National_Park_Alberta_(CA)_September_2019_(50091432207).jpg | Ron Cogswell | CC BY 2.0 |
 | N111 | 6/65/Horseshoe_Lake_Alberta_3.jpg | MyName Zeitlupe | CC BY-SA 3.0 |
 | N111 | 1/1b/Cliff_Jumping_at_Horseshoe_Lake_on_a_Saturday_in_Late_Summer_--_Jasper_National_Park_Alberta_(CA)_September_2019_(50091439277).jpg | Ron Cogswell | CC BY 2.0 |
@@ -531,6 +664,9 @@ Foto's van Wikimedia Commons bij de ideeën in [REISGIDS.md](REISGIDS.md). De si
 | N124 | 0/07/Panther_Falls.jpg | Geradcoles | CC BY 3.0 |
 | N125 | 3/3d/Weeping_Wall_viewed_from_Icefields_Parkway.jpg | Ethan Sahagun | CC BY-SA 4.0 |
 | N125 | 5/51/Weeping_Wall,_Banff_National_Park,_Alberta,_Canada.jpg | Ethan Sahagun | CC BY 4.0 |
+| N287 | a/ac/NigelCreek4.JPG | Erik Lizee | Publiek domein |
+| N287 | b/b4/NigelCreek1.JPG | Erik Lizee | Publiek domein |
+| N288 | 7/7c/Saskatchewan_River_Crossing_Shoreline.jpg | Ezra Comeau | CC BY-SA 4.0 |
 | N126 | 4/42/2025-06-07-224104_CAN_Alberta_Kananaskis_Country_(Claresholm)_1428.8.jpg | Hansueli Krapf | CC BY-SA 4.0 |
 | N126 | a/a5/Saskatchewan_River_Crossing.jpg | Phil Whitehouse | CC BY 2.0 |
 | N126 | c/c2/DavidThompsonHighway.JPG | Eriklizee at English Wikipedia | Publiek domein |
@@ -548,6 +684,18 @@ Foto's van Wikimedia Commons bij de ideeën in [REISGIDS.md](REISGIDS.md). De si
 | N132 | f/fc/Herbert_Lake_-_panoramio_(1).jpg | Jack Borno | CC BY-SA 3.0 |
 | N132 | d/d2/Banff_National_Park_Lake_Herbert_Mount_Niblock.jpg | Philippe Cabot | CC BY-SA 4.0 |
 | N132 | 4/4b/Mt._Niblock_reflected_in_Lake_Herbert.jpg | Holly Occhipinti | CC BY 2.0 |
+| N289 | 5/50/Howse_River.jpg | Benfwilliamson | CC0 |
+| N289 | c/c7/Howse_Pass_2013.jpg | Royalbroil | CC BY-SA 3.0 |
+| N289 | 2/25/Glacier_Lake_in_Banff_National_Park.jpg | 潘世博 | CC BY-SA 2.0 |
+| N290 | c/c7/Mount_Murchison.jpg | The Cosmonaut | CC BY-SA 2.5 ca |
+| N290 | 8/85/Mount_Murchison_(Alberta).jpeg | Wikimedia Commons | CC BY-SA 4.0 |
+| N290 | 0/0e/Mistaya_River_Valley.jpeg | Ron Clausen | CC BY-SA 4.0 |
+| N291 | 9/95/Mt_Chephren_(3307)_above_Waterfowl_Lakes_(7897965236).jpg | Murray Foubister | CC BY-SA 2.0 |
+| N291 | 0/01/White_Pyramid_and_Mt._Chephren.jpg | Thomas Kriese | CC BY 2.0 |
+| N291 | 7/70/Howse_Peak_(3290m)&_Mt_Chephren_(3307m)_(7897964306).jpg | Murray Foubister | CC BY-SA 2.0 |
+| N292 | 4/4d/Cirque_Peak_and_Helen_Lake.jpg | Edna Winti | CC BY 2.0 |
+| N292 | 4/48/Bow_Lake_Lookout_(49355094823).jpg | Bernd Thaller | CC BY 2.0 |
+| N292 | 2/2c/Bow_Lake_--_Banff_National_Park_Alberta_(CA)_September_2019_(49395982803).jpg | Ron Cogswell | CC BY 2.0 |
 | N134 | e/e0/1_morants_curve_2019.jpg | Chensiyuan | CC BY-SA 4.0 |
 | N134 | e/ed/Morant%27s_Curve_-_Most_Canadian_Pacific_Railway_publicity_photos_taken_here._-_panoramio.jpg | R. Sieben | CC BY 3.0 |
 | N134 | 3/3e/Morant%27s_Curve.jpg | PPster | CC BY-SA 4.0 |
@@ -560,6 +708,42 @@ Foto's van Wikimedia Commons bij de ideeën in [REISGIDS.md](REISGIDS.md). De si
 | N140 | 2/2a/Marble_Canyon,_Kootenay_National_Park,_British_Columbia,_2025-07-11_02.jpg | Chris Woodrich | CC BY-SA 4.0 |
 | N140 | 8/85/Banff-Windermere_Highway_from_Marble_Canyon,_Kootenay_National_Park,_British_Columbia,_2025-07-11_01.jpg | Chris Woodrich | CC BY-SA 4.0 |
 | N140 | e/e0/Waterfall_at_Marble_Canyon,_Kootenay_National_Park,_British_Columbia,_2025-07-11_01.jpg | Chris Woodrich | CC BY-SA 4.0 |
+| N293 | 1/1b/Lake_Louise_(2725656005).jpg | RAF-YYC | CC BY-SA 2.0 |
+| N293 | a/a2/Lake_Louise_area_from_Ski_Louise.jpg | BrettA343 | CC BY-SA 4.0 |
+| N293 | e/ed/Cloudy_Victoria_Peak_at_Lake_Louise.jpg | LASZLO ILYES | CC BY 2.0 |
+| N293 | 2/21/Lake_Louise_and_Mount_Victoria.jpeg | Wikimedia Commons | CC BY-SA 4.0 |
+| N294 | 6/6c/3_lakes.jpg | Hortila | CC BY-SA 4.0 |
+| N294 | 1/17/Lake_Louise_from_the_Lake_Agnes_Trail.jpg | Pete Klosterman | CC BY 2.0 |
+| N294 | 1/1e/Lake_Agnes_Tea_House_-_panoramio.jpg | qwesy qwesy | CC BY 3.0 |
+| N294 | b/bc/Lake_Agnes_im_Banff_National_Park.jpg | Florian Fuchs | CC BY 3.0 |
+| N295 | 5/5d/View_of_Lake_Louise_from_the_Big_Beehive_Hike_(33866197851).jpg | m | CC BY-SA 2.0 |
+| N295 | 4/41/LakeLouiseFromBigBeehive.jpg | StevePolychronopolous | Publiek domein |
+| N295 | 1/15/Looking_down_at_the_Fairmont_Lake_Louise_from_Big_Beehive_(32405625946).jpg | m | CC BY-SA 2.0 |
+| N295 | 1/1a/On_the_hike_to_Big_Beehive_(31998435174).jpg | m | CC BY-SA 2.0 |
+| N296 | b/b7/Larch_Valley,_Banff_National_Park,_Canada_(54881503085).jpg | Christoph Strässler | CC BY-SA 4.0 |
+| N296 | f/f6/Lake_Moraine-Banff_National_Park.jpg | Florian Fuchs | CC BY 3.0 |
+| N296 | 9/92/Snow_covered_mountain_peaks_in_Moraine_Lake_(Unsplash).jpg | Ezra Jeffrey emcomeau | CC0 |
+| N297 | c/c1/Mount_Temple_from_Saddle_Mountain_south_of_Lake_Louise.jpg | Don N. Page | CC BY-SA 4.0 |
+| N297 | 5/57/Mount_Temple_from_the_summit_of_Saddle_Mountain.jpg | 潘世博 | CC BY-SA 2.0 |
+| N297 | 9/90/.Mount_Temple_Summit.jpg | Khoshhat | CC BY-SA 4.0 |
+| N297 | 9/9f/.Moraine_Lake_&_Mount_Fay_seen_from_Mount_Temple_Summit.jpg | Khoshhat | CC BY-SA 4.0 |
+| N298 | e/e1/Bow_River_in_Lake_Louise_AB.jpg | Royalbroil | CC BY-SA 3.0 |
+| N299 | e/e9/Boom_Lake_im_Banff_National_Park.jpg | Florian Fuchs | CC BY 3.0 |
+| N299 | a/a7/Sunset_by_the_Boom_Lake.jpg | Jakub Fryš | CC BY-SA 4.0 |
+| N299 | 1/1e/Boom_Lake_-_Banff.jpg | Jakub Fryš | CC BY-SA 4.0 |
+| N300 | 8/86/20100725t1542-1-03g.jpg | Eoin Coll | CC BY-SA 4.0 |
+| N300 | 8/89/Stanley_Valley.jpg | The Cosmonaut | CC BY-SA 2.5 ca |
+| N300 | b/b3/Stanley_Glacier.jpg | Kevin Gabbert - User: (WT-shared) Kevin James at wts wikivoy | Publiek domein |
+| N301 | 8/81/Castle_mountain_2003.jpg | Kmf164 | CC BY-SA 2.5 |
+| N301 | 1/17/Scenery_at_Banff_-_Alberta_-_Canada_-_02.jpg | Adam Jones, Ph.D. | CC BY-SA 3.0 |
+| N301 | d/d8/Mountain_Highway_in_BC_(3809923075).jpg | dave_7 | CC BY 2.0 |
+| N301 | 0/04/Castle_Mountain_und_Bow_River_(15465189534).jpg | Kevin He | CC BY-SA 2.0 |
+| N303 | c/cd/The_Ink_Pots,_Johnston_Canyon,_Banff_National_Park,_Alberta,_2025-07-12_03.jpg | Chris Woodrich | CC BY-SA 4.0 |
+| N303 | f/fc/The_Ink_Pots,_Johnston_Canyon,_Banff_National_Park,_Alberta,_2025-07-12_02.jpg | Chris Woodrich | CC BY-SA 4.0 |
+| N304 | 1/15/Vermilion_Pass,_view_towards_Boom_Mountain.jpg | Aude | CC BY-SA 4.0 |
+| N304 | a/a5/Continental_Divide,_Banff-Windermere_Highway,_British_Columbia,_2025-07-11_05.jpg | Chris Woodrich | CC BY-SA 4.0 |
+| N304 | b/bd/Fireweed_along_a_trail_at_Vermilion_Pass.jpg | Aude | CC BY-SA 4.0 |
+| N304 | f/fe/Continental_Divide,_Banff-Windermere_Highway,_British_Columbia,_2025-07-11_03.jpg | Chris Woodrich | CC BY-SA 4.0 |
 | N144 | 7/77/Mount_Rundle,_as_seen_from_First_Vermillion_Lake_20240821_2.jpg | DXR | CC BY-SA 4.0 |
 | N144 | 8/80/Vermilion_Lakes_2_-_Banff.jpg | Jakub Fryš | CC BY-SA 4.0 |
 | N144 | 1/10/Vermillions_Lakes_-_Banff_-_panoramio.jpg | Jack Borno | CC BY-SA 3.0 |
@@ -567,6 +751,16 @@ Foto's van Wikimedia Commons bij de ideeën in [REISGIDS.md](REISGIDS.md). De si
 | N146 | 0/07/Bow_River_3.jpg | Phil Whitehouse | CC BY 2.0 |
 | N147 | c/ca/Tunnel_Mountain_Sleeping_Buffalo.jpg | Harvey Locke | CC BY-SA 3.0 |
 | N148 | 9/91/Banff_Springs_Hotel_-_Fall_2013-2.jpg | James Levy | CC BY-SA 3.0 |
+| N305 | 3/36/View_from_Mount_Norquay,_Banff_National_park,_Alberta_(20038020195).jpg | Larry | CC BY 2.0 |
+| N305 | e/e8/View_from_Mount_Norquay,_Banff_National_Park_(19417814543).jpg | Larry | CC BY 2.0 |
+| N305 | 4/44/Mt_Norquay_Banff_Avenue.jpg | Adam Bishop | CC BY-SA 4.0 |
+| N306 | d/d6/Banff_golf_course_and_the_Bow_River_-_panoramio.jpg | Jack Borno | CC BY-SA 3.0 |
+| N306 | 4/44/Bow_River_-_Banff_-_panoramio.jpg | Jack Borno | CC BY-SA 3.0 |
+| N306 | 6/63/Banff_-_panoramio.jpg | Jack Borno | CC BY-SA 3.0 |
+| N306 | 9/94/Bow_River,_near_Banff_20240820_1.jpg | DXR | CC BY-SA 4.0 |
+| N307 | e/e5/Cascade_Falls_-_panoramio_(1).jpg | Jack Borno | CC BY-SA 3.0 |
+| N307 | c/cd/Cascade_Mountain_and_Ponds_-_panoramio.jpg | Jack Borno | CC BY-SA 3.0 |
+| N307 | c/ca/Cascade_Falls_-_panoramio.jpg | Jack Borno | CC BY-SA 3.0 |
 | N149 | c/cd/Cascade_Mountain_and_Ponds_-_panoramio.jpg | Jack Borno | CC BY-SA 3.0 |
 | N149 | c/c2/Cascade_Ponds_-_panoramio.jpg | Jack Borno | CC BY-SA 3.0 |
 | N149 | a/af/Cascade_Ponds_-_Banff_-_panoramio_(1).jpg | Jack Borno | CC BY-SA 3.0 |
@@ -581,6 +775,13 @@ Foto's van Wikimedia Commons bij de ideeën in [REISGIDS.md](REISGIDS.md). De si
 | N152 | 2/2f/Banff_National_Park_(AB,_Canada),_Stewart_Canyon_--_2022_--_2279.jpg | Dietmar Rabich | CC BY-SA 4.0 |
 | N153 | e/e4/Banff_National_Park_(AB,_Canada),_Lake_Minnewanka_--_2022_--_2277.jpg | Dietmar Rabich | CC BY-SA 4.0 |
 | N153 | b/ba/Banff_National_Park_(AB,_Canada),_Lake_Minnewanka_--_2022_--_2274.jpg | Dietmar Rabich | CC BY-SA 4.0 |
+| N308 | 3/3d/Banff_National_Park_(AB,_Canada),_Bankhead,_Lower_Bankhead,_Lamphouse_--_2022_--_2213.jpg | Dietmar Rabich | CC BY-SA 4.0 |
+| N308 | 0/05/Banff_National_Park_(AB,_Canada),_Bankhead,_Lower_Bankhead,_Blick_auf_Mt_Astley_--_2022_--_2217.jpg | Dietmar Rabich | CC BY-SA 4.0 |
+| N308 | e/e2/Banff_National_Park_(AB,_Canada),_Bankhead,_Lower_Bankhead,_Lamphouse_--_2022_--_2215.jpg | Dietmar Rabich | CC BY-SA 4.0 |
+| N309 | 0/08/Two_Jack_Lake_Banff_September_2024_002.jpg | King of Hearts | CC BY-SA 4.0 |
+| N309 | 1/1f/Two_Jack_Lake_Banff_September_2024_001.jpg | King of Hearts | CC BY-SA 4.0 |
+| N309 | 4/42/Two_Jack_Lake_near_Banff_(220439493).jpg | Tony Hisgett | CC BY 2.0 |
+| N309 | 1/1e/Two_Jack_Lake,_north_view_20240821_1.jpg | DXR | CC BY-SA 4.0 |
 | N154 | f/f8/Canada_-_Alberta,_Banff_Gondola_Mountain_-_panoramio_(2).jpg | randreu | CC BY 3.0 |
 | N154 | e/e7/Banff_Gondola_-_Sulpher_Mountain_-_panoramio_(1).jpg | Jack Borno | CC BY-SA 3.0 |
 | N156 | c/ca/Tunnel_Mountain_Sleeping_Buffalo.jpg | Harvey Locke | CC BY-SA 3.0 |
@@ -597,15 +798,46 @@ Foto's van Wikimedia Commons bij de ideeën in [REISGIDS.md](REISGIDS.md). De si
 | N163 | 8/82/Grassi_Lakes_–_clear_turquoise_water.jpg | Punteador | CC BY-SA 4.0 |
 | N163 | d/d3/Cairn_Formation_outcrop_at_Grassi_Lakes,_Alberta..JPG | Georgialh | CC BY-SA 4.0 |
 | N163 | 7/70/Canmore_Grassi_Lakes_Trail.jpg | McKay Savage | CC BY 2.0 |
+| N310 | 7/77/Mount_Rundle,_as_seen_from_First_Vermillion_Lake_20240821_2.jpg | DXR | CC BY-SA 4.0 |
+| N310 | 1/10/Vermillions_Lakes_-_Banff_-_panoramio.jpg | Jack Borno | CC BY-SA 3.0 |
+| N310 | 5/5e/Vermillion_Lakes_-_Banff_-_Reflections_-_panoramio.jpg | Jack Borno | CC BY-SA 3.0 |
+| N311 | 8/84/Bow_Falls,_Banff,_south_view_20240820_1.jpg | DXR | CC BY-SA 4.0 |
+| N311 | 9/94/Bow_River,_near_Banff_20240820_1.jpg | DXR | CC BY-SA 4.0 |
+| N311 | 2/22/Banff_Bridge_over_the_Bow_River_-_panoramio.jpg | Jack Borno | CC BY-SA 3.0 |
+| N313 | 3/31/Canada,_Banff,_Sulphur_mountain_cable_car_-_panoramio.jpg | David Broad | CC BY 3.0 |
+| N313 | f/f0/Banff_Canada_seen_from_the_sulphur_mountain_gondola.jpg | Jon Sullivan | Publiek domein |
+| N314 | 9/9b/Grotto_Mountain.jpg | The Cosmonaut | CC BY-SA 2.5 ca |
+| N315 | f/f7/Three_Sisters_from_Police_Creek.jpg | Jakub Fryš | CC BY-SA 4.0 |
+| N315 | a/a9/Three_Sisters_Rockey_Mountains_Canmore.jpg | Bhasker Garudadri garudadri.org | CC BY 3.0 |
+| N315 | b/b0/Canmore_-_Alberta_-_panoramio.jpg | Jack Borno | CC BY-SA 3.0 |
 | N164 | 1/19/Power_exits_Lower_Spiral.jpg | David R. Spencer | CC BY-SA 3.0 |
 | N164 | 6/68/Spiraltunnelxx.jpg | Eikenhein | CC BY 2.5 |
 | N166 | f/fa/Kicking_Horse_River_from_Field_Access_Road_Bridge,_Field,_British_Columbia,_2025-07-11_02.jpg | Chris Woodrich | CC BY-SA 4.0 |
 | N166 | e/ee/20130628_72_CP_Railway,_Field,_BC.jpg | David Wilson | CC BY 2.0 |
 | N166 | b/b5/.Field,_British_Columbia_02.jpg | Khoshhat | CC BY 4.0 |
+| N316 | b/ba/20250903_Canon_R5_Emerald_Lake-6097.jpg | Balon Greyjoy | CC BY-SA 3.0 |
+| N316 | 7/76/20250903_Canon_R5_Emerald_Lake_View-6100.jpg | Balon Greyjoy | CC BY-SA 3.0 |
+| N317 | 9/94/Mt._Ogden,_Sherbrooke_Lake.jpg | eileenmak | CC BY 2.0 |
+| N317 | 2/28/Sherbrooke_Lake_-_Sep_2024.jpg | WingedMoss | CC BY-SA 4.0 |
+| N317 | c/c1/Mount_Niles,_Sherbrooke_Lake.jpg | eileenmak | CC BY 2.0 |
+| N317 | 0/04/SherbrookeLakeBC.jpg | CutOffTies | CC BY-SA 3.0 |
+| N318 | 4/40/Yoho_National_Park,_AB_Canada_by_Kdruzhki.jpg | Ksenia Druzhkina | CC BY-SA 4.0 |
+| N318 | b/b6/Narao_Peak.jpg | Ksenia Druzhkina | CC BY-SA 4.0 |
 | N167 | 6/61/Kicking_Horse_River_-_panoramio_(1).jpg | Jack Borno | CC BY-SA 3.0 |
 | N167 | d/d7/Kicking_Horse_River_In_Late_Fall.jpg | Terry Ott | CC BY 2.0 |
 | N170 | 0/00/Angels_Staircase_fall_IMG_4829.JPG | Deror_avi | CC BY-SA 4.0 |
 | N170 | 5/57/Awesome_Takakkaw_Falls_IMG_4655.JPG | Deror_avi | CC BY-SA 4.0 |
+| N321 | 4/48/Laughing_Falls,_Iceline_Trail,_Yoho_National_Park.jpg | Juliane Schultz | CC BY-SA 2.0 |
+| N321 | 3/3b/Laughing_Falls_at_1608m_on_the_Little_Yoho_Riv…Sanne_(7897951332).jpg | Murray Foubister | CC BY-SA 2.0 |
+| N322 | 5/55/Michael_Peak_from_Yoho_Lake.jpg | Wikimedia Commons | CC BY-SA 2.0 |
+| N323 | 5/55/Lake_McArthur_-_panoramio.jpg | Jack Borno | CC BY-SA 3.0 |
+| N323 | f/f4/Trail_to_Lake_McArthur_-_panoramio.jpg | Jack Borno | CC BY-SA 3.0 |
+| N323 | e/e9/Lake_McArthur.JPG | Erik Lizee | Publiek domein |
+| N323 | f/f4/Lake_McArthur.jpg | Cindyg99 | CC BY-SA 4.0 |
+| N324 | 8/81/Glaciers_everywhere,_Iceline_Trail,_Yoho_National_Park.jpg | Juliane Schultz | CC BY-SA 2.0 |
+| N324 | f/fa/Small_Glacier_at_Iceline_Trail,_Yoho_National_Park,_Canada_(54881422148).jpg | Christoph Strässler | CC BY-SA 4.0 |
+| N324 | 5/5d/View_from_Iceline_Trail_towards_Waputik_Glacier,_Yoho_National_Park,_Canada_(54881421453).jpg | Christoph Strässler | CC BY-SA 4.0 |
+| N324 | 4/44/Crossing_the_Iceline_trial…looking_down_to_the_falls,_the_Yoho_Valley_and_Mt_Victoia_on_the_right_horizon_(7897939478).jpg | Murray Foubister | CC BY-SA 2.0 |
 | N171 | 6/67/Wapta_Falls_2008.JPG | Keith Young | CC BY-SA 3.0 |
 | N171 | f/ff/Wapta_Falls_-_Yoho_-_panoramio.jpg | Jack Borno | CC BY-SA 3.0 |
 | N171 | 9/96/Sunset_by_Wapta_Falls.jpg | Jakub Fryš | CC BY-SA 4.0 |
@@ -621,6 +853,13 @@ Foto's van Wikimedia Commons bij de ideeën in [REISGIDS.md](REISGIDS.md). De si
 | N178 | 8/89/Mountains_at_Rogers_Pass.jpg | Eggbones | CC BY-SA 4.0 |
 | N179 | 0/01/Rogers_Pass_and_Hermit_Range.jpg | Marcin Chady | CC BY 2.0 |
 | N179 | 0/0c/Rogers_Pass_South.jpg | bulliver | CC BY-SA 2.0 |
+| N325 | 3/3b/On_top_of_Kicking_Horse_-_panoramio.jpg | Jack Borno | CC BY-SA 3.0 |
+| N325 | b/be/Gondola_Ride_-_Kicking_Horse_-_panoramio.jpg | Jack Borno | CC BY-SA 3.0 |
+| N325 | 0/04/Kicking_Horse_Mountain_Sunset.jpg | Terry janzen | CC BY-SA 4.0 |
+| N326 | 1/1f/Glacier_National_Park_-_August_2015.jpg | Michael Cannon | CC BY-SA 4.0 |
+| N326 | 4/47/Glacier_National_Park_valley.jpg | naserke | CC BY-SA 2.0 |
+| N327 | 4/4a/IllGlacier2.JPG | The Interior | CC BY-SA 3.0 |
+| N327 | 6/6f/Glacier_np_canada2.JPG | Sesivany | CC BY-SA 3.0 |
 | N181 | 2/20/Giant_Cedars_Boardwalk_Trail.jpg | JvL | CC BY 2.0 |
 | N181 | 6/6e/Giant_Cedars_Boardwalk_Trail_Mount_Revelstoke_NP.jpg | Ymblanter | CC BY-SA 4.0 |
 | N182 | a/a3/Steller%27s_Jay_as_Seen_from_the_Back.jpg | Wing-Chi Poon | CC BY-SA 2.5 |
@@ -636,6 +875,16 @@ Foto's van Wikimedia Commons bij de ideeën in [REISGIDS.md](REISGIDS.md). De si
 | N187 | e/ec/Revelstoke_-_Musée_ferroviaire_2.JPG | Tifoultoute | CC BY-SA 3.0 |
 | N187 | 8/8c/Revelstoke_Railway_Museum_-_panoramio.jpg | qwesy qwesy | CC BY 3.0 |
 | N189 | 7/75/View-of-Columbia-Valley-and-Revelstoke.jpg | Mascdman | CC BY-SA 2.5 |
+| N330 | 7/75/Summit_Fire_Lookout,_Mount_Revelstoke_National_Park_20240825_3.jpg | DXR | CC BY-SA 4.0 |
+| N330 | a/a0/Summit_Fire_Lookout,_Mount_Revelstoke_National_Park_20240825_1.jpg | DXR | CC BY-SA 4.0 |
+| N330 | 1/13/Mount_Revelstoke_NP_lake_next_to_North_Parapet_2.jpg | Ymblanter | CC BY-SA 4.0 |
+| N330 | 5/52/Heather_Lake_Mount_Revelstoke_NP_from_the_north.jpg | Ymblanter | CC BY-SA 4.0 |
+| N331 | 1/13/Mount_Revelstoke_NP_lake_next_to_North_Parapet_2.jpg | Ymblanter | CC BY-SA 4.0 |
+| N331 | 5/52/Heather_Lake_Mount_Revelstoke_NP_from_the_north.jpg | Ymblanter | CC BY-SA 4.0 |
+| N331 | 4/43/Path_in_Mount_Revelstoke_National_Park_20240825_2.jpg | DXR | CC BY-SA 4.0 |
+| N334 | a/ac/Eva_Lake,_Mount_Revelstoke_National_Park.jpg | Mary Ann Labrie | CC BY-SA 4.0 |
+| N334 | e/e5/Eva_Lake,_Mount_Revelstoke_National_Park2.jpg | Mary Ann Labrie | CC BY-SA 4.0 |
+| N334 | 3/34/Lake_Eva_Revelstoke_Nationalpark.jpg | Stuecky53 | CC BY-SA 4.0 |
 | N192 | 4/43/Last_Spike_Monument,_Craigellachie_(2017).jpg | Jeffrey Wynne | CC BY-SA 4.0 |
 | N192 | 5/58/Craigellachie_(BC,_Canada),_The_Last_Spike,_Denkmal_--_2022_--_2186.jpg | Dietmar Rabich | CC BY-SA 4.0 |
 | N192 | c/c6/LastSpike_Craigellachie_BC_Canada.jpg | Ross, Alexander, Best & Co., Winnipeg | Publiek domein |
@@ -645,6 +894,22 @@ Foto's van Wikimedia Commons bij de ideeën in [REISGIDS.md](REISGIDS.md). De si
 | N195 | 1/18/Nature%27s_colour_palette,_Kalamalka_Lake.jpg | marneejill | CC BY-SA 2.0 |
 | N195 | a/a3/Scenery_around_Rattlesnake_Point_-_Kalamalka_Lake_Provincial_Park_-_Vernon_-_BC_-_Canada_-_01_(29824543661)_(2).jpg | Adam Jones | CC BY-SA 2.0 |
 | N195 | 1/1a/Scenery_around_Rattlesnake_Point_-_Kalamalka_Lake_Provincial_Park_-_Vernon_-_BC_-_Canada_-_05_(29281482773)_(2).jpg | Adam Jones | CC BY-SA 2.0 |
+| N335 | 8/84/Margarete_Falls_Herald,_Provincial_Park_(558211858).jpg | grampymoose | CC BY-SA 2.0 |
+| N336 | 0/0d/Knox_Mountain_-_Kelowna_-_British_Columbia_-_Canada_-_08_(22535062793)_(2).jpg | Adam Jones | CC BY-SA 2.0 |
+| N336 | 2/2c/Knox_Mountain_-_Kelowna_-_British_Columbia_-_Canada_-_11_(23162065295)_(2).jpg | Adam Jones | CC BY-SA 2.0 |
+| N336 | 5/5b/Autumn_at_Knox_Mountain_Park_-_Kelowna_-_BC_-_Canada_-_05_(23869909688)_(2).jpg | Adam Jones | CC BY-SA 2.0 |
+| N336 | 9/9c/Kelowna_from_Knox_Mountain,_December_2019.jpg | Lewin Bormann | CC BY-SA 2.0 |
+| N337 | 0/08/Mill_Creek_Regional_Park_in_Autumn_-_Kelowna_-_BC_-_Canada_-_01_(52372281282).jpg | Adam Jones | CC BY 2.0 |
+| N337 | 3/38/Mill_Creek_Regional_Park_in_Autumn_-_Kelowna_-_BC_-_Canada_-_03_(52372280912).jpg | Adam Jones | CC BY 2.0 |
+| N337 | c/c9/Mill_Creek_Regional_Park_in_Autumn_-_Kelowna_-_BC_-_Canada_-_05_(52373540814).jpg | Adam Jones | CC BY 2.0 |
+| N338 | 8/89/Bear_Creek_Provincial_Park,_Central_Okanagan,_BC.png | Preeteesh | CC BY-SA 4.0 |
+| N338 | f/f2/Kelowna_from_Bear_Creek_Prov_Park.JPG | Orlandkurtenbach | Publiek domein |
+| N339 | 1/1a/Scenery_around_Rattlesnake_Point_-_Kalamalka_Lake_Provincial_Park_-_Vernon_-_BC_-_Canada_-_05_(29281482773)_(2).jpg | Adam Jones | CC BY-SA 2.0 |
+| N339 | a/a3/Scenery_around_Rattlesnake_Point_-_Kalamalka_Lake_Provincial_Park_-_Vernon_-_BC_-_Canada_-_01_(29824543661)_(2).jpg | Adam Jones | CC BY-SA 2.0 |
+| N339 | 1/18/Nature%27s_colour_palette,_Kalamalka_Lake.jpg | marneejill | CC BY-SA 2.0 |
+| N339 | 7/7c/Reflections_on_Kalamalka_Lake_near_Oyama,_BC_(16032810838).jpg | Murray Foubister | CC BY-SA 2.0 |
+| N341 | b/b8/Enderby_Cliff_Panoramic.jpg | LPeezy | CC BY-SA 4.0 |
+| N341 | d/d5/Enderby_Cliff.jpg | LPeezy | CC BY-SA 4.0 |
 | N200 | 2/25/Kettle_Valley_steam_train_at_Troat_Creek_Bridge_2011.JPG | Nils Öberg | CC BY-SA 3.0 |
 | N200 | d/df/Kettle_Valley_Railroad_-_panoramio.jpg | Jack Borno | CC BY-SA 3.0 |
 | N200 | 4/48/Kettle_Valley_Steam_Railway_(30315178896).jpg | Mack Male | CC BY-SA 2.0 |
@@ -668,6 +933,20 @@ Foto's van Wikimedia Commons bij de ideeën in [REISGIDS.md](REISGIDS.md). De si
 | N209 | d/db/Hedley,_BC_Canada,_Gold_Mining_-_panoramio.jpg | B&B-Traveller | CC BY-SA 3.0 |
 | N210 | 8/8b/Bromley_Rock.jpg | AndrewEnns | CC BY-SA 3.0 |
 | N210 | b/b0/Similkameen_River_(14457794488).png | waferboard | CC BY 2.0 |
+| N342 | d/d1/Penticton_munson_2.jpg | Copyright  Darren Kirby. (WT-en) Bulliver at English Wikivoy | CC BY-SA 1.0 |
+| N342 | 4/42/Penticton_munson.jpg | Copyright  Darren Kirby. (WT-en) Bulliver at English Wikivoy | CC BY-SA 1.0 |
+| N342 | 1/1c/Munson_Mountain_Okanagan_Lake.JPG | Greenhyena | CC BY-SA 3.0 |
+| N342 | a/ab/Gazebo_on_Munson_Mountain.JPG | Greenhyena | CC BY-SA 3.0 |
+| N344 | 8/83/Okanagan_Lake_from_Naramata.jpg | Insiya Rasiwala-Finn | CC BY-SA 2.0 |
+| N344 | 4/4b/Okanagan_Lake_from_the_Naramata_Bench_(7631780744).jpg | Becks | CC BY 2.0 |
+| N344 | c/c2/Vineyards_in_Naramata,_BC.jpg | Andrew Rusk | CC BY 2.0 |
+| N345 | 2/25/Kettle_Valley_steam_train_at_Troat_Creek_Bridge_2011.JPG | Nils Öberg | CC BY-SA 3.0 |
+| N345 | 4/48/Kettle_Valley_Steam_Railway_(30315178896).jpg | Mack Male | CC BY-SA 2.0 |
+| N346 | e/eb/Vaseux_Lake_BC_Jl_%2713_-_P1100485.jpg | Ruthpc48 | CC BY-SA 3.0 |
+| N347 | e/ee/Looking_up_at_monolithic_Peach_Cliff_on_a_spring_afternoon_in_Okanagan_Falls.JPG | Extemporalist | CC0 |
+| N347 | 7/7d/Okanagan_Falls.jpg | Gerry Thomasen | CC BY 2.0 |
+| N348 | 1/14/InuksukOsoyoos2.jpg | Zefr | CC BY-SA 4.0 |
+| N349 | d/d6/Anarchist_Mountain_Lookout,_Osoyoos_(43845647144).jpg | GoToVan | CC BY 2.0 |
 | N211 | f/f8/Cascade_Mountains_(33036661586).jpg | simpf | CC BY-SA 2.0 |
 | N211 | b/bd/E.C._Manning_Provincial_Park.jpg | Andrew Plowright | CC BY-SA 4.0 |
 | N212 | f/f8/Blown_(9531487765).jpg | Akos Kokai | CC BY 2.0 |
@@ -675,6 +954,12 @@ Foto's van Wikimedia Commons bij de ideeën in [REISGIDS.md](REISGIDS.md). De si
 | N212 | 0/0f/Slope_(9534267740).jpg | Akos Kokai | CC BY 2.0 |
 | N213 | c/c2/Foregone_conclusion_(9534422962).jpg | Akos Kokai | CC BY 2.0 |
 | N213 | 5/58/Cascades_in_layers_(9534250968).jpg | Akos Kokai | CC BY 2.0 |
+| N351 | d/de/View_from_Heather_Trail,_Manning_Provincial_Park,_Canada_(54881234969).jpg | Christoph Strässler | CC BY-SA 4.0 |
+| N351 | b/bf/View_from_Heather_Trail,_Manning_Provincial_Park,_Canada_(54880994951).jpg | Christoph Strässler | CC BY-SA 4.0 |
+| N352 | d/d4/Lightning_Lake_NE.jpg | Jonhall | CC BY 3.0 |
+| N352 | e/e0/RainbowBridge1.JPG | Cjstepney | CC BY-SA 3.0 |
+| N352 | d/d3/Lightning_Lake_in_Manning_Park_(4829069973).jpg | einstraus | CC BY-SA 2.0 |
+| N352 | 4/48/Lightning_lake_in_Manning_park_BC,_Canada.jpg | Migjohanson | CC BY-SA 4.0 |
 | N221 | a/af/Hope_Slide,_British_Columbia.jpg | Mike | CC BY-SA 2.0 |
 | N221 | 7/7d/Hope_slide,_BC.jpg | Fawcett5 at English Wikipedia | Publiek domein |
 | N221 | 7/76/The_Hope_Slide_(4294095780).jpg | Hardo Müller | CC BY-SA 2.0 |
@@ -687,6 +972,24 @@ Foto's van Wikimedia Commons bij de ideeën in [REISGIDS.md](REISGIDS.md). De si
 | N226 | 0/03/Harrison_Hot_Spr_Waterfront_2012.JPG | Straitgate | CC BY-SA 3.0 |
 | N226 | 3/39/Kdesi_nad_Harrison_Hot_Springs_-_panoramio.jpg | Juraj Tatár | CC BY-SA 3.0 |
 | N226 | 8/8e/Harrison_Hot_Springs,_8_juin_2008,_4.jpg | Philippe Giabbanelli | CC BY 3.0 |
+| N353 | 5/56/Second_Alexandra_Bridge,_BC,_c.1950.jpg | J.C. Walker | CC0 |
+| N354 | e/e5/Hell%27s_Gate_Airtram_(51561179511).jpg | David Stanley | CC BY 2.0 |
+| N354 | b/ba/HELL%27S_GATE_CABLE_CAR,_BRITISH_COLUMBIA.jpg | JERRYE AND ROY KLOTZ MD | CC BY-SA 3.0 |
+| N357 | 0/0c/Falls_Lake_(15307740501).jpg | kcxd | CC BY 2.0 |
+| N357 | 0/0e/Falls_Lake_(15124315538).jpg | kcxd | CC BY 2.0 |
+| N358 | f/fa/Mt._Cheam_BC.png | Agassizlabs | CC0 |
+| N358 | 2/26/Cheam_Peak.jpg | Jack Borno | CC BY-SA 3.0 |
+| N358 | 9/92/Mount_Cheam_sunset.png | Agassizlabs | CC0 |
+| N359 | 3/39/Harrison_Lake_from_Bear_Creek_Drive_on_28_July_2009,_BC_Canada_-_panoramio.jpg | B&B-Traveller | CC BY-SA 3.0 |
+| N359 | 8/82/Harrison_Lake_-_panoramio.jpg | Jack Borno | CC BY-SA 3.0 |
+| N360 | 9/95/Lindeman_lake.jpg | Jack chart | CC BY-SA 4.0 |
+| N360 | 3/32/Lindeman_Lake.jpg | Jonhall | CC BY 3.0 |
+| N360 | 0/01/Greendrop_Lake.jpg | Jonhall | CC BY 3.0 |
+| N361 | 1/1b/Dock_on_Cultus_Lake.jpg | Kayoty | CC BY-SA 4.0 |
+| N361 | a/ae/Cultus_lake.JPG | The High Fin Sperm Whale | CC BY-SA 3.0 |
+| N362 | 9/97/Cascade_Falls_Suspension_Bridge.jpg | Kaden Van Buren | CC BY-SA 4.0 |
+| N362 | e/e0/Cascade_Falls_Regional_Park_BC.jpg | Casey Yee | CC BY-SA 2.0 |
+| N362 | a/aa/Cascade_Falls_Long_Exposure.jpg | Kaden Van Buren | CC BY-SA 4.0 |
 | N227 | b/b1/Vancouver_International_Airport,_2026_-_02.jpg | Another Believer | CC BY-SA 4.0 |
 | N227 | 1/10/Vancouver_International_Airport,_2026_-_01.jpg | Another Believer | CC BY-SA 4.0 |
 | N228 | 8/88/Ready_For_Takeoff_(98200205).jpeg | Beej Nodora | CC BY-SA 3.0 |

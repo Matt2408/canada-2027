@@ -38,14 +38,73 @@ function index(guide){
 const photoUrl=(f,size)=>'https://thumb.wikimedia.org/wikipedia/commons/thumb/'+f.bestand+'/'+size+'px-'+f.bestand.split('/').pop();
 const photoPage=f=>'https://commons.wikimedia.org/wiki/File:'+f.bestand.split('/').pop();
 export const thumb=(g,size=330)=>g?.fotos?.length?'<img src="'+esc(photoUrl(g.fotos[0],size))+'" alt="" loading="lazy" decoding="async">':'';
+// Eén grote foto met pijlen en een strook om uit te kiezen. De gekozen foto blijft staan als het scherm opnieuw wordt opgebouwd.
+const galleries=new Map(),shownPhoto=new Map();
+const photoAt=g=>Math.min(shownPhoto.get(g.bron)||0,g.fotos.length-1);
+const credit=(g,i)=>'<figcaption>'+(g.fotos.length>1?'<b>'+(i+1)+' / '+g.fotos.length+'</b>':'')+'<a href="'+esc(photoPage(g.fotos[i]))+'" target="_blank" rel="noopener noreferrer">'+esc(g.fotos[i].maker)+' · '+esc(g.fotos[i].licentie)+'</a></figcaption>';
+const arrows=g=>g.fotos.length<2?'':'<button type="button" class="galstep prev" data-galstep="-1" aria-label="Vorige foto">'+ico('left')+'</button><button type="button" class="galstep next" data-galstep="1" aria-label="Volgende foto">'+ico('right')+'</button>';
+const altText=(g,i)=>esc(shortName(g))+(g.fotos.length>1?', foto '+(i+1)+' van '+g.fotos.length:'');
+function galleryInner(g){
+ const i=photoAt(g);
+ return '<figure><button type="button" class="galbig" aria-label="Foto vergroten"><img src="'+esc(photoUrl(g.fotos[i],960))+'" alt="'+altText(g,i)+'" decoding="async"></button>'+arrows(g)+credit(g,i)+'</figure>'+
+  (g.fotos.length>1?'<div class="galstrip" role="group" aria-label="Kies een foto">'+g.fotos.map((f,n)=>'<button type="button" data-galpick="'+n+'" aria-pressed="'+(n===i)+'" aria-label="Foto '+(n+1)+'"><img src="'+esc(photoUrl(f,330))+'" alt="" loading="lazy" decoding="async"></button>').join('')+'</div>':'')
+}
 export function gallery(g){
  if(!g?.fotos?.length)return '';
- return '<div class="gal" tabindex="0" role="group" aria-label="Foto’s van '+esc(shortName(g))+'">'+g.fotos.map((f,i)=>'<figure><img src="'+esc(photoUrl(f,960))+'" alt="'+esc(shortName(g))+(g.fotos.length>1?', foto '+(i+1):'')+'"'+(i?' loading="lazy"':'')+' decoding="async"><figcaption>'+(g.fotos.length>1?'<b>'+(i+1)+' / '+g.fotos.length+'</b>':'')+'<a href="'+esc(photoPage(f))+'" target="_blank" rel="noopener noreferrer">'+esc(f.maker)+' · '+esc(f.licentie)+'</a></figcaption></figure>').join('')+'</div>'
+ galleries.set(g.bron,g);
+ return '<div class="gal" data-gal="'+esc(g.bron)+'" role="group" aria-label="Foto’s van '+esc(shortName(g))+'">'+galleryInner(g)+'</div>'
 }
+let big=null;
+function lightbox(){
+ if(big)return big;
+ big=document.createElement('dialog');big.className='lightbox';big.setAttribute('aria-label','Foto');document.body.append(big);
+ big.addEventListener('keydown',e=>{e.stopPropagation();const step={ArrowLeft:-1,ArrowRight:1}[e.key];if(step){e.preventDefault();stepPhoto(big.dataset.gal,step)}});
+ big.addEventListener('click',e=>{if(e.target===big||e.target.closest('[data-galclose]'))big.close()});
+ big.addEventListener('close',()=>{big.innerHTML='';document.querySelector('.gal[data-gal="'+CSS.escape(big.dataset.gal)+'"] .galbig')?.focus({preventScroll:true})});
+ return big
+}
+function drawLightbox(g){
+ const i=photoAt(g),box=lightbox();box.dataset.gal=g.bron;
+ box.innerHTML='<figure><img src="'+esc(photoUrl(g.fotos[i],1280))+'" alt="'+altText(g,i)+'" data-small="'+esc(photoUrl(g.fotos[i],960))+'">'+arrows(g)+credit(g,i)+'</figure><button type="button" class="galclose" data-galclose aria-label="Sluiten">'+ico('close')+'</button>'
+}
+function redrawGallery(g){
+ for(const box of document.querySelectorAll('.gal[data-gal="'+CSS.escape(g.bron)+'"]')){
+  if(!g.fotos.length){box.remove();continue}
+  const had=box.contains(document.activeElement)&&document.activeElement,mark=had&&['data-galstep','data-galpick'].find(a=>had.hasAttribute(a)),x=box.querySelector('.galstrip')?.scrollLeft||0;
+  box.innerHTML=galleryInner(g);
+  const strip=box.querySelector('.galstrip'),on=strip?.querySelector('[aria-pressed=true]');
+  if(strip){strip.scrollLeft=x;if(on.offsetLeft<strip.scrollLeft||on.offsetLeft+on.offsetWidth>strip.scrollLeft+strip.clientWidth)strip.scrollLeft=on.offsetLeft-strip.clientWidth/2+on.offsetWidth/2}
+  if(had)(mark==='data-galpick'?on:mark&&box.querySelector('['+mark+'="'+had.getAttribute(mark)+'"]')||box.querySelector('.galbig'))?.focus({preventScroll:true})
+ }
+ if(big?.open&&big.dataset.gal===g.bron){if(!g.fotos.length)return big.close();const step=document.activeElement?.dataset?.galstep;drawLightbox(g);(step&&big.querySelector('[data-galstep="'+step+'"]')||big.querySelector('.galclose')).focus()}
+}
+function stepPhoto(bron,step){
+ const g=galleries.get(bron);if(!g||g.fotos.length<2)return;
+ shownPhoto.set(bron,(photoAt(g)+step+g.fotos.length)%g.fotos.length);redrawGallery(g)
+}
+document.addEventListener('click',e=>{
+ const box=e.target.closest?.('[data-gal]');if(!box)return;
+ const g=galleries.get(box.dataset.gal),step=e.target.closest('[data-galstep]'),pick=e.target.closest('[data-galpick]');if(!g)return;
+ if(step)stepPhoto(g.bron,+step.dataset.galstep);
+ else if(pick){shownPhoto.set(g.bron,+pick.dataset.galpick);redrawGallery(g)}
+ else if(e.target.closest('.galbig')){drawLightbox(g);if(!big.open)big.showModal();big.querySelector('.galclose').focus()}
+});
+// Vegen op de grote foto, ook in het grote venster. Met twee vingers zoomen blijft gewoon werken.
+let swipe=null;
+document.addEventListener('touchstart',e=>{const fig=e.target.closest?.('[data-gal] figure');swipe=fig&&e.touches.length===1?{bron:fig.closest('[data-gal]').dataset.gal,x:e.touches[0].clientX,y:e.touches[0].clientY}:null},{passive:true});
+document.addEventListener('touchmove',e=>{if(e.touches.length>1)swipe=null},{passive:true});
+document.addEventListener('touchend',e=>{
+ if(!swipe)return;const t=e.changedTouches[0],dx=t.clientX-swipe.x,dy=t.clientY-swipe.y,bron=swipe.bron;swipe=null;
+ if(Math.abs(dx)<40||Math.abs(dx)<1.4*Math.abs(dy)||(window.visualViewport?.scale||1)>1.05)return;
+ if(e.cancelable)e.preventDefault();stepPhoto(bron,dx<0?1:-1)
+});
 document.addEventListener('error',e=>{
  const img=e.target;if(img?.tagName!=='IMG'||!img.src.startsWith('https://thumb.wikimedia.org/'))return;
- const box=img.closest('figure');if(!box){img.remove();return}
- const all=box.parentNode;box.remove();if(!all.children.length)all.remove()
+ const box=img.closest('[data-gal]'),small=img.dataset.small;
+ if(small){delete img.dataset.small;img.src=small;return}
+ if(!box){img.remove();return}
+ const g=galleries.get(box.dataset.gal);if(!g||img.closest('.galstrip')){img.remove();return}
+ g.fotos=g.fotos.filter(f=>photoUrl(f,960)!==img.src);redrawGallery(g)
 },true);
 
 // Uitleg waarmee je meteen kunt kiezen.
