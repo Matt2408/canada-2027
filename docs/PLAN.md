@@ -21,7 +21,8 @@ Begin iedere projectchat op de nieuwste `main`. Lees eerst [AGENTS.md](../AGENTS
 | 5 | Eigen voorbereidingssite voor elke reis, ter vervanging van Excel | Live. Werkt volledig zodra de eigenaar `firestore.rules` heeft gepubliceerd. |
 | 6 | AllTrails zonder handwerk | Vervallen. De eigenaar regelt wandelsporen buiten de site. |
 | 7 | Kiezen op de routekaart, Snel kiezen per dag met foto's, nieuwe reis uit Excel, tekst plakken | Live |
-| 8 | Foto's kiezen, taken per dag, elke stop op de kaart aanpasbaar, filters passend op elk scherm, 134 extra wandelingen en uitkijkpunten | Klaar voor controle door de eigenaar |
+| 8 | Foto's kiezen, taken per dag, elke stop op de kaart aanpasbaar, filters passend op elk scherm, 134 extra wandelingen en uitkijkpunten | Live |
+| 9 | Google Maps-route met stops op de telefoon, dagpaneel met je vinger omhoog en omlaag vegen | Klaar voor controle door de eigenaar |
 
 ## Wat je ingelogd kunt
 
@@ -44,6 +45,8 @@ Op de routekaart kun je ingelogd bijna hetzelfde:
 - De vierde kolom **Voorstellen** toont alles waar nog geen keuze over is, met foto, uitleg en de afstand tot de route. Filteren kan op Must do, Aanrader, Wandeling, Uitzicht en meer.
 - Status met één tik, met **Ongedaan maken**. Ook een dag eerder of later zetten, een tijd invullen of een plek toevoegen door lang op de kaart te drukken.
 - Ook een ferry, tankstop of rit is aan te passen: tijd en notitie. Een pauze, rit of klus kun je overslaan. Is het hotel nog niet gekozen, dan staat er **Hotel nog te kiezen** met een knop om het in te vullen.
+- Op de telefoon veeg je het dagpaneel omhoog of omlaag. Tikken op het streepje werkt ook nog.
+- Onder de dag staat **Route per stuk openen**: elk stuk van de route als eigen Google Maps-link.
 - De dagkiezer filtert op Nog kiezen, Must do open, Met ideeën, Nog leeg, Rijdagen en Op één plek.
 
 ## Wat nog ontbreekt
@@ -85,6 +88,7 @@ Controleer bij de beheerder of een vaste openingsdag, een voortschrijdend venste
 
 ## Nog te controleren
 
+- Google Maps-route met stops op de telefoon van de eigenaar. De link is getest als iPhone en als computer in Chromium, niet in de Maps-app zelf.
 - Herkent Google Maps elke plaatsnaam? Vooral dag 8, 12, 15, 23, 28 en 31.
 - Kaartpunt van Okanagan Lake North (dag 31): bronnen spreken elkaar tegen.
 - Parkeerplaats van Moul Falls (dag 15): afgeleid uit de kaart, niet bevestigd.
