@@ -383,7 +383,8 @@ function showMap(){
  dayMap5.querySelector('h2').textContent='Route van dag '+day;dayMap5.querySelector('p').textContent=x?(x.a&&!locs[x.a.id]?.pos||!x.a&&!x.g.pos?'Voor deze activiteit is nog geen kaartpunt. Dat kies je bij Definitief of Concept.':'De witte stippellijn loopt van '+x.name+' naar de route.'):'Alles wat gekozen is, met de voorstellen ernaast.';
  dayMap5.querySelector('a').href='index.html'+to;
  if(mapAt===to)return;
- if(!mapAt)frame.src='index.html?klein=1'+to;else try{frame.contentWindow.location.replace(to)}catch{frame.src='index.html?klein=1'+to}
+ // Het volledige adres: een los #-deel zou bij deze pagina horen en niet bij het kaartje.
+ const url=new URL('index.html?klein=1'+to,location.href).href;if(!mapAt)frame.src=url;else try{frame.contentWindow.location.replace(url)}catch{frame.src=url}
  mapAt=to
 }
 const hideMap=()=>{mapAt='';frame.src='about:blank'};

@@ -909,3 +909,9 @@ h1.free span{width:auto;overflow-wrap:anywhere;hyphens:auto;display:-webkit-box;
 #app.tiny header,#app.tiny #sheet,#app.tiny #intro,#app.tiny #controls,#app.tiny #key,#app.tiny .compass,#app.tiny .photo,#app.tiny .shade,#app.tiny #stages,#app.tiny~#toast{display:none!important}
 #app.tiny #layersInfo{bottom:3px!important;right:4px!important}
 @media(max-width:760px){.lookrow{margin:8px -18px 0;padding:1px 18px 2px}.filterrow button{font-size:12.5px;gap:4px;padding:0 2px}.idea5 .more{padding-left:0}}
+/* Vier knoppen naast elkaar: elk krijgt de breedte van zijn eigen tekst. */
+.filterrow button{white-space:nowrap}.filterrow:has(button:nth-child(4)) button{flex:1 1 auto}
+@media(max-width:760px){
+ /* Bij Voorstellen telt de lijst. De overnachting staat er zodra je het venster groter maakt. */
+ #app:not(.expanded):has(#filters button:nth-child(4)[aria-pressed=true]) :is(.nightSummary,.sleepPath,.status4){display:none}
+}

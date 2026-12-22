@@ -1963,7 +1963,7 @@ function sizeSheet(mode){
 const norm=v=>v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
 // Filter bij de dagkeuze: welke dagen vragen nog een keuze?
 let dayFilter='';
-const dayFilters={'':['Alle dagen',()=>true],open:['Nog kiezen',n=>activitiesOf(n).some(s=>tierOf(s)===PROPOSAL&&rankOf(guideFor(s))<2)],must:['Must do open',n=>activitiesOf(n).some(s=>tierOf(s)===PROPOSAL&&rankOf(guideFor(s))===0)],idee:['Met ideeën',n=>activitiesOf(n).some(s=>tierOf(s)===2)],leeg:['Nog leeg',n=>!activitiesOf(n).some(s=>tierOf(s)<2)],rij:['Rijdagen',n=>!!byNight(n-1)&&!!byNight(n)&&!restDay(n)],plek:['Op één plek',restDay]};
+const dayFilters={'':['Alle dagen',()=>true],open:['Nog kiezen',n=>activitiesOf(n).some(s=>tierOf(s)===PROPOSAL&&rankOf(guideFor(s))<2)],must:['Must do open',n=>activitiesOf(n).some(s=>tierOf(s)===PROPOSAL&&rankOf(guideFor(s))===0)],idee:['Met ideeën',n=>activitiesOf(n).some(s=>tierOf(s)===2)],leeg:['Nog leeg',n=>!activitiesOf(n).some(s=>tierOf(s)<2)],rij:['Rijdagen',n=>!!byNight(n-1)&&!restDay(n)],plek:['Op één plek',restDay]};
 function dayFilterRow(){
  if(!west&&dayFilter!=='leeg')dayFilter='';
  $('#dayfilter').innerHTML=Object.entries(dayFilters).filter(([k])=>west||['','leeg','rij','plek'].includes(k)).map(([k,[t,ok]])=>[k,t,trip.days.filter(d=>ok(d.day)).length]).map(([k,t,c])=>'<button data-action="dayfilter" data-val="'+k+'" aria-pressed="'+(dayFilter===k)+'">'+t+'<small>'+c+'</small></button>').join('')
