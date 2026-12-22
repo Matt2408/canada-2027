@@ -11,7 +11,7 @@ De gegevens staan op drie plekken:
 | Plek | Wat | Wie ziet het |
 |---|---|---|
 | Git (`data/`) | Route, stops, kaartpunten, algemene campinginformatie | Iedereen |
-| Firestore | Statussen, vervoer, reisdatums, tijden, dagnotities, boekingen, hotelpunt | Alleen leden, na inloggen |
+| Firestore | Statussen, vervoer, reisdatums, tijden, dagnotities, boekingen, hotelpunt, eigen activiteiten, taken | Alleen leden, na inloggen |
 | Het apparaat | Filter, instellingen, GPX-sporen, kopie van de keuzes | Alleen die browser |
 
 Niet inloggen mag. Dan toont de site de openbare gegevens en de keuzes op het apparaat.
@@ -29,6 +29,7 @@ De kaart berekent de route met kaartpunten. Google Maps zoekt de plaatsnamen zel
 | `index.html` | Opbouw van de pagina en het beveiligingsbeleid (CSP). Een nieuwe externe dienst moet hierin staan. |
 | `js/kaart.js` | Kaart, dagplanning, routes, statussen, menu's en verblijven |
 | `js/database.js` | Inloggen, synchroniseren, veldregels en het tegenhouden van persoonlijke gegevens |
+| `js/voorbereiden.js` | Voorbereiden: activiteiten, dagnotities, taken, boekingslijst, kosten en reservekopie |
 | `js/firebase.js` | Gebundelde Firebase SDK. Niet met de hand wijzigen. |
 | `js/excel.js` | Leest het werkboek in de browser |
 | `css/site.css` | Alle vormgeving |
@@ -68,9 +69,16 @@ Het project heet `canada-2027-8635c`. We gebruiken Firestore en inloggen met Goo
 |---|---|---|
 | `leden` | Google-adres in kleine letters | Bepaalt wie toegang heeft. Alleen te beheren in Firebase. |
 | `keuzes` | `<dag>_<stop-ID>` | `status` (0 Definitief, 1 Concept, 2 Idee), `vervoer` (`walk` of `camper`) |
-| `verblijven` | Eerste dag van het verblijf | `id`, `status`, `checkIn`, `checkOut`, `fee`, `site`, `ref`, `paid`, `deadline`, `cancel`, `info` |
+| `verblijven` | Eerste dag van het verblijf | `id`, `status`, `checkIn`, `checkOut`, `fee`, `site`, `ref`, `paid`, `deadline`, `cancel`, `info`, `opent` (reserveren vanaf) |
 | `punten` | `stay-<stop-ID>` | `name`, `pos`: hotel of aangepast kaartpunt van een verblijf |
 | `planning` | `reis` | `start`, `version`, `times`, `statuses`, `notes` |
+| `activiteiten` | `eigen-…` | Eigen activiteit: `dag`, `naam`, `type`, `pos`, `zoek` (naam voor Google Maps), `notitie`, `link`, `minuten` |
+| `activiteiten` | `<oorspronkelijke dag>_<stop-ID>` | Aanpassing op de vaste route: `dag` (verplaatst), `weg` (verborgen), `notitie` |
+| `taken` | Willekeurige code | `tekst`, `gereed`, `datum`, `bedrag` |
+
+**Voorbereiden.** `mergeActivities` legt de eigen activiteiten en aanpassingen over de dagen uit `route.json`. De bron verandert niet. Een eigen of verplaatste activiteit komt op de plek met de minste omweg. Openingsdagen van reserveringen staan in `gids.reserveren` in `data/kaart.json` (`opent`: vaste dag, `vooraf`: maanden vóór aankomst). Het scherm toont ze als "nog nakijken" tot iemand bij het verblijf zelf een datum invult. Alleen de status Geboekt of Bevestigd telt als geboekt; Gekozen niet.
+
+**Reservekopie.** Via Voorbereiden is de hele gedeelde planning als bestand te downloaden en terug te zetten. Terugzetten overschrijft documenten uit het bestand en verwijdert niets. De ledenlijst zit er niet in.
 
 **Synchroniseren.** Wijzigingen verschijnen direct op het andere apparaat. Bij de eerste koppeling van een apparaat gelden de gedeelde waarden; alleen wat daar ontbreekt, wordt vanaf het apparaat toegevoegd. Is de site al geopend, dan worden wijzigingen zonder verbinding bewaard en later gedeeld. De site zelf openen vraagt verbinding.
 
@@ -125,6 +133,7 @@ Houd de stop-ID’s stabiel. Bij een andere volgorde, overnachting of stop-ID mo
 |---|---|---|
 | `routing.openstreetmap.de` | Routes en afstanden, hooguit één aanvraag per seconde | Kaartpunten, ook van een ingevuld hotel |
 | `tiles.openfreemap.org` | Kaarttegels | Het kaartgebied in beeld |
+| `nominatim.openstreetmap.org` | Plaats zoeken, alleen na een tik op "Zoek plaats" | De ingetypte plaatsnaam |
 | Google Firebase | Inloggen en gedeelde planning | Zie de tabel hierboven |
 | Google Maps en Uber | Pas na een tik op de link | De route of het hoteladres |
 

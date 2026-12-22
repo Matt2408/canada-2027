@@ -13,7 +13,7 @@ const clock=/^([01]\d|2[0-3]):[0-5]\d$/;
 export const stayRules={
  status:text(40),checkIn:v=>clock.test(v),checkOut:v=>clock.test(v),
  fee:v=>/^\d{1,5}(,\d{2})?$/.test(v),site:text(40),
- ref:text(60),paid:text(60),deadline:v=>/^\d{4}-\d{2}-\d{2}$/.test(v),cancel:text(2000),info:text(2000)
+ ref:text(60),paid:text(60),deadline:v=>/^\d{4}-\d{2}-\d{2}$/.test(v),cancel:text(2000),info:text(2000),opent:v=>/^\d{4}-\d{2}-\d{2}$/.test(v)
 };
 const activityStatuses=['Bevestigd','Optioneel','Afvaller','Idee','Definitief','Concept','Gekozen','Open'];
 export function shareable(v){
@@ -28,7 +28,7 @@ export function shareable(v){
 }
 export function createDatabase(scope,{data,state:notify}){
  const linkKey=scope+'db',queueKey=scope+'dbwacht';
- let sdk=null,loading=null,auth=null,store=null,user=null,state='uit',message='',stops=[],waiting={},queue={};
+ let sdk=null,loading=null,auth=null,store=null,user=null,state='uit',message='',stops=[],waiting={},queue={},latest={},outdated=false;
  const read=k=>{try{return localStorage.getItem(k)}catch{return null}},write=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}};
  try{queue=JSON.parse(read(queueKey)||'{}')}catch{}
  const set=(next,text='')=>{state=next;message=text;notify()};
@@ -43,20 +43,21 @@ export function createDatabase(scope,{data,state:notify}){
  }
  function halt(){for(const stop of stops)stop();stops=[]}
  const failed=e=>{if(e?.code==='permission-denied'){halt();data('leeg',null);set('geen',explain(e))}else set('fout',explain(e))};
+ // Een geweigerde wijziging draait de database zelf terug. De toegang blijkt uit het lezen.
+ const rejected=()=>data('fout',null);
+ const clean=o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k,v===null?sdk.deleteField():typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length?clean(v):v]));
  function send(path,fields){
   const ref=sdk.doc(store,...path.split('/'));
-  if(!fields)return sdk.deleteDoc(ref).catch(failed);
-  const values=Object.fromEntries(Object.entries(fields).map(([k,v])=>[k,v===null?sdk.deleteField():v]));
-  return sdk.setDoc(ref,values,{merge:true}).catch(failed)
+  if(!fields)return sdk.deleteDoc(ref).catch(rejected);
+  return sdk.setDoc(ref,clean(fields),{merge:true}).catch(rejected)
  }
  function listen(){
-  halt();set('laden');
-  const watch=(name,next)=>stops.push(sdk.onSnapshot(sdk.collection(store,name),{includeMetadataChanges:true},snap=>{
-   const rows=Object.fromEntries(snap.docs.map(d=>[d.id,d.data()]));next(rows,snap)
-  },failed));
+  halt();outdated=false;latest={};set('laden');
+  const watch=(name,next,error=failed)=>stops.push(sdk.onSnapshot(sdk.collection(store,name),{includeMetadataChanges:true},snap=>{
+   const rows=Object.fromEntries(snap.docs.map(d=>[d.id,d.data()]));latest[name]=rows;waiting[name]=snap.metadata.hasPendingWrites;next(rows,snap)
+  },error));
   // Bij de eerste koppeling gelden de gedeelde waarden. Alleen wat daar nog ontbreekt, komt van dit apparaat.
   const sync=name=>watch(name,(rows,snap)=>{
-   waiting[name]=snap.metadata.hasPendingWrites;
    const linked=(read(linkKey)||'').split(','),first=!linked.includes(name);
    if(first&&snap.metadata.fromCache)return;
    const todo={};
@@ -75,10 +76,19 @@ export function createDatabase(scope,{data,state:notify}){
   });
   sync('keuzes');sync('punten');
   watch('verblijven',rows=>data('verblijven',rows));
-  watch('planning',rows=>data('planning',rows.reis||null))
+  watch('planning',rows=>data('planning',rows.reis||null));
+  // Zonder de nieuwste toegangsregels blijft de rest van de planning werken.
+  const later=name=>watch(name,rows=>data(name,rows),()=>{outdated=true;notify()});
+  later('activiteiten');later('taken')
  }
  return {
-  get state(){return state},get message(){return message},get email(){return user?.email||''},get unsaved(){return Object.values(waiting).some(Boolean)},get ready(){return !!sdk},
+  get state(){return state},get message(){return message},get email(){return user?.email||''},get unsaved(){return Object.values(waiting).some(Boolean)},get ready(){return !!sdk},get outdated(){return outdated},
+  backup(){return JSON.parse(JSON.stringify(latest))},
+  async restore(all){
+   const batch=sdk.writeBatch(store);
+   for(const name of ['keuzes','verblijven','punten','planning','activiteiten','taken'])for(const [id,row] of Object.entries(all?.[name]||{}))batch.set(sdk.doc(store,name,id),row);
+   await batch.commit()
+  },
   load,
   resume(){if(read(linkKey)){set('laden');load()}},
   async login(){

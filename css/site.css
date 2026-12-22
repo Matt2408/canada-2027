@@ -838,3 +838,18 @@ body.reading{overflow:auto;background:#081610;color:#eff8f2;scrollbar-color:#476
 .back .row{cursor:default}
 #info .stayInfo .fileHead{margin-top:28px}
 #info .stayEdit textarea{display:block;width:100%;margin-top:7px;padding:10px;border:1px solid #b4eeca30;border-radius:12px;background:#071711;color:#f6faf3;font:400 16px/1.45 DM,sans-serif;resize:vertical}
+.preplist{display:grid;margin:8px 0}
+.preplist>button,.preplist>div{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:9px 0;border-bottom:1px solid var(--rule);text-align:left}
+.preplist>div>button:first-child{display:flex;align-items:center;gap:12px;flex:1;min-width:0;min-height:44px;text-align:left}
+.preplist span{flex:1;min-width:0;overflow-wrap:anywhere}
+.preplist strong,.preplist small{display:block}
+#info .stayInfo .preplist small{color:#b6cbbb;font:500 13px/1.4 DM,sans-serif;margin:3px 0 0;padding:0;border:0}
+#info .stayInfo .preplist strong{color:#f6faf3;font-size:15px;margin:0;padding:0;border:0}
+.preplist svg{width:16px;height:16px;flex:none}
+.preplist .tick{width:22px;height:22px;flex:none;border:2px solid #b4eeca80;border-radius:7px}
+.preplist [aria-pressed=true] .tick{background:var(--lime);border-color:var(--lime)}
+.preplist .done strong{text-decoration:line-through;opacity:.7}
+#info .prep select{display:block;width:100%;margin:5px 0;padding:12px;color:#f3f8e9;font:400 16px/1.3 DM,sans-serif;background:#061911;border:1px solid #c4d6c750;border-radius:12px}
+#info .prep summary{padding:12px 0;font-weight:700}
+.daytools{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.daytools svg{width:16px;height:16px}
