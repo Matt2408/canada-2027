@@ -126,9 +126,9 @@ Het bestand moet bij de route passen: dezelfde `revision`, dagen en verblijven. 
 
 ### Van werkboek naar gedeelde planning
 
-1. Controleer de kaartversie, de opeenvolgende dagnummers en de grenzen van elk verblijf. Controleer ook de datumnotatie bij een maandwissel. De import zet numerieke Excel-datums om en laat tekstwaarden staan.
+1. Controleer de kaartversie, de opeenvolgende dagnummers en de grenzen van elk verblijf. Controleer ook de datumnotatie bij een maandwissel. De import leest Excel-datums en ook tekst zoals `15 mei 2030` of `15-05-2030` (dag eerst). Bedragen mogen CAD of een punt voor duizendtallen bevatten.
 2. Controleer vanaf rij 4 de activiteit-ID’s in Q. Rijen zonder ID worden overgeslagen en dubbele ID’s stoppen de import. De lijst met verblijven eindigt bij de eerste lege cel in N. De tijden staan in een apart blok onder `Stop-ID` met dag, stop-ID en tijd in A, B en C.
-3. Kies het bestand bij **Voorbereiden, Instellingen, Excel overzetten**. Vergelijk de aantallen in de vraag met wat je verwacht. Alleen bekijken zonder te delen kan op de kaart onder **Reisgegevens**. Sluit een verouderd bestand met **Bestand sluiten**. Opnieuw delen kan recentere gedeelde waarden vervangen.
+3. Kies het bestand bij **Voorbereiden, Instellingen, Excel overzetten**. De site toont per verblijf wat er verandert, wat niet te lezen is en welke kolommen of tabbladen ze niet kent. Er wordt pas iets bewaard na **Zet over**. Daarna leest de site de database terug en meldt ze of alles gelijk is. Alleen bekijken zonder te delen kan op de kaart onder **Reisgegevens**. Sluit een verouderd bestand met **Bestand sluiten**. Bij Voorbereiden gaat Excel voor en blijven tijden, notities en velden staan die alleen op de site zijn ingevuld. Delen via de kaart vervangt de hele planning.
 4. Controleer na het delen zonder geladen bestand wat een tweede ingelogd apparaat ziet. Bij een afwijkende activiteit kan een eigen keuze voor de combinatie van dag en stop de geïmporteerde status overschrijven.
 
 **Privé-JSON downloaden** exporteert het geladen bestand uit dit tabblad. Latere wijzigingen in Firestore komen niet automatisch terug in Excel of die download. Gebruik deze export dus niet als volledige reservekopie van de gedeelde planning.
@@ -180,7 +180,7 @@ Houd de stop-ID’s stabiel. Bij een andere volgorde, overnachting of stop-ID mo
 |---|---|---|
 | `routing.openstreetmap.de` | Routes en afstanden, hooguit één aanvraag per seconde | Kaartpunten, ook van een ingevuld hotel |
 | `tiles.openfreemap.org` | Kaarttegels | Het kaartgebied in beeld |
-| `nominatim.openstreetmap.org` | Plaats zoeken, alleen na een tik op Zoek | De ingetypte plaatsnaam |
+| `nominatim.openstreetmap.org` | Plaats zoeken, alleen na een tik op Zoek | De ingetypte plaatsnaam en het adres van de site. Zonder dat adres weigert de dienst de aanvraag (`referrerPolicy`). |
 | Google Firebase | Inloggen en gedeelde planning | Zie de tabel hierboven |
 | Google Maps en Uber | Pas na een tik op de link | De route of het hoteladres |
 

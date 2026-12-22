@@ -5,7 +5,7 @@ export const levels=['Definitief','Concept','Idee'];
 // Elke activiteit is Definitief, Concept of Idee. Oudere benamingen uit het werkboek blijven leesbaar.
 export const levelOf=status=>['Definitief','Gekozen','Geboekt','Bevestigd'].includes(status)?0:['Concept','Optioneel'].includes(status)?1:2;
 // Een gekozen camping is nog niet geboekt.
-export const isBooked=status=>/^(geboekt|bevestigd)/i.test(status||'');
+export const isBooked=status=>/^(geboekt|bevestigd|gereserveerd)/i.test(status||'');
 export const validPoint=p=>Array.isArray(p)&&p.length>=2&&Number.isFinite(p[0])&&Number.isFinite(p[1])&&Math.abs(p[0])<=80&&Math.abs(p[1])<=180;
 export const inWest=p=>validPoint(p)&&p[0]>=47&&p[0]<=55&&p[1]>=-128&&p[1]<=-113;
 export const tripCode=()=>{const code=new URLSearchParams(location.search).get('reis')||'';return /^[a-z0-9]+(-[a-z0-9]+)*$/.test(code)&&code.length<=50?code:WEST};

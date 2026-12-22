@@ -166,3 +166,4 @@ details[open]>summary:before{transform:rotate(45deg)}
  .hero2{min-height:270px;padding:32px}
  #toast{bottom:34px}
 }
+.tip ul,#info ul{margin:6px 0 0;padding-left:18px;display:grid;gap:4px;overflow-wrap:anywhere}.planner #info summary .state{margin-left:auto}.planner #info s{opacity:.6}.planner #info h3{font-size:18px}
