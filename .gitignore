@@ -6,6 +6,8 @@
 !index.html
 !README.md
 !AGENTS.md
+!/CLAUDE.md
+!/docs/*.md
 !/css/site.css
 !/js/kaart.js
 !/js/excel.js
