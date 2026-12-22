@@ -28,7 +28,8 @@ Alles staat op `voorbereiden.html`. Zonder inloggen is daar niets te zien. Wijzi
 - **Overzicht:** aftellen, voortgang en wat nu te doen is, op datum
 - **Dagen:** naam van de dag, activiteiten met status en tijd, notitie en overnachting
 - **Verblijven:** te boeken, aangevraagd of geboekt, alle boekingsgegevens, advies per camping en een eigen top drie van plekken
-- **Activiteiten:** 349 ideeën uit de reisgids, met per idee waarom het bijzonder is en waar je op let. Filteren op Wow, Hidden gem, Voor kinderen, Bij regen, Met de buggy en Tot 45 minuten. Met één tik in de planning zetten, wegleggen met "Niet voor ons", of zelf iets toevoegen
+- **Snel kiezen:** één idee tegelijk, met Ja, Misschien of Nee. Eerst de must do's, dan de aanraders en daarna wat optioneel is. Ja zet het idee als concept op de kaart. Afgeraden ideeën leg je in één keer weg.
+- **Activiteiten:** 349 ideeën uit de reisgids, met per idee een advies, waarom het bijzonder is en waar je op let. Filteren op advies, Wow, Hidden gem, Voor kinderen, Bij regen, Met de buggy en Tot 45 minuten. Met één tik in de planning zetten, wegleggen met "Niet voor ons", of zelf iets toevoegen
 - **Taken:** eigen lijsten en voorstellen uit het boekingsplan
 - **Kosten:** soorten, twee valuta, wisselkoers en budget
 - **Instellingen:** naam, startdatum, valuta, lijsten, reservekopie, Excel eenmalig overzetten en nieuwe reizen
@@ -86,6 +87,8 @@ Controleer bij de beheerder of een vaste openingsdag, een voortschrijdend venste
 - Nairn Falls (dag 12, staat op de route): het uitkijkplatform is door een storm beschadigd.
 - Maligne Canyon en de weg naar Mount Edith Cavell waren in december 2026 nog gesloten.
 - De nieuwe activiteiten zijn in december 2026 opgezocht, vooral bij parkbeheerders, toeristenbureaus en reisblogs. Reddit en Instagram waren niet rechtstreeks te lezen. Controleer seizoen, prijs en regels voor een baby vóór je boekt.
+- De adviezen Must do, Aanrader, Optioneel en Overslaan zijn een redactionele keuze op uitzicht, omweg, haalbaarheid met een jong kind en overlap. Pas ze aan als jullie anders kiezen.
+- De kaartpunten bij de ideeën komen uit OpenStreetMap en zijn alleen op afstand tot de route nagekeken. Bij 37 ideeën ontbreekt het punt, onder andere bij Kalamalka Lake Viewpoint (dag 31).
 - Lake O'Hara werkt met een loting. Toegangsregels voor Joffre Lakes in 2027 zijn nog niet bekend.
 
 ## Reisvoorbereiding voor deze en volgende reizen
@@ -98,7 +101,7 @@ De openbare inhoud uit drie eerdere HTML-bestanden staat nu in herbruikbare tabe
 | [Campingkeuzes](reizen/west-canada/CAMPINGKEUZES.md) | 30 kandidaten op 10 locaties met pluspunt en controle per plek | "Plekken vergelijken" bij het verblijf. De voorkeur staat los van het geboekte plaatsnummer. |
 | [Reisgids](reizen/west-canada/REISGIDS.md) | 35 dagideeën en 435 gidsregels inclusief varianten en logistiek | Dagidee bij de dag. Van de gidsregels staan er 349 als idee bij Activiteiten. De rest staat al op de route of is logistiek. |
 
-De site leest deze tabellen rechtstreeks. Een gidsregel komt pas op de kaart nadat iemand hem in de planning zet en de plaats bevestigt. Ritten, ferry's en rust staan onder de soort Praktisch en worden hooguit een taak. Oude bevestigingen, tijden, bedragen, correspondentie en persoonsgegevens zijn weggelaten. Beschouw routes, geschiktheid en toegangsregels als aanwijzingen die opnieuw controle vragen.
+De site leest deze tabellen rechtstreeks. Een gidsregel komt pas op de kaart nadat iemand hem kiest. De meeste ideeën hebben al een kaartpunt. Zonder kaartpunt vraagt de site om de plaats. Ritten, ferry's en rust staan onder de soort Praktisch en worden hooguit een taak. Oude bevestigingen, tijden, bedragen, correspondentie en persoonsgegevens zijn weggelaten. Beschouw routes, geschiktheid en toegangsregels als aanwijzingen die opnieuw controle vragen.
 
 ## Eerdere versies
 

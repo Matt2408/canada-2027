@@ -12,12 +12,13 @@ TABLES = {
     "CAMPINGKEUZES": {"kandidaten": "stop plek pluspunt controle"},
     "REISGIDS": {
         "dagen": "dag gebied voorstel",
-        "activiteiten": "bron dag titel type km minuten hulpmiddel kenmerk waarom aandachtspunt",
+        "activiteiten": "bron dag titel type km minuten hulpmiddel kenmerk advies pos zoek waarom aandachtspunt",
     },
 }
-OPTIONAL = {"km", "minuten", "hulpmiddel", "kenmerk", "waarom", "aandachtspunt", "alternatieven"}
-# De filters in js/planner.js gebruiken precies deze woorden.
+OPTIONAL = {"km", "minuten", "hulpmiddel", "kenmerk", "advies", "pos", "zoek", "waarom", "aandachtspunt", "alternatieven"}
+# De filters en Snel kiezen in js/planner.js gebruiken precies deze woorden.
 MARKS = {"Wow", "Hidden gem", "Voor kinderen", "Regen"}
+ADVICE = {"Must do", "Aanrader", "Optioneel", "Overslaan"}
 SENSITIVE = re.compile(
     r"@|https?://|\d{7}|\d{1,4}[-/.]\d{1,2}[-/.]\d{1,4}|\b\d{1,2}:\d{2}\b|"
     r"\b\d{1,2}\s+(?:jan|feb|maa|apr|mei\b|jun|jul|aug|sep|okt|nov|dec)|"
@@ -59,6 +60,10 @@ def parse(path, tables):
                 if key == "kenmerk" and value:
                     marks = value.split(", ")
                     check(len(set(marks)) == len(marks) and set(marks) <= MARKS, f"Onbekend kenmerk in {where}")
+                if key == "advies" and value:
+                    check(value in ADVICE, f"Onbekend advies in {where}")
+                if key == "pos" and value:
+                    check(re.fullmatch(r"-?\d{1,2}[.]\d+,-?\d{1,3}[.]\d+", value) and row["zoek"], f"Kaartpunt klopt niet in {where}")
                 if key in {"dag", "minuten", "km"}:
                     pattern = r"[0-9]+(?:[.][0-9]+)?" if key == "km" else r"[0-9]+"
                     check(not value or re.fullmatch(pattern, value), where)

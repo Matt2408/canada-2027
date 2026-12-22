@@ -75,10 +75,11 @@ Het project heet `canada-2027-8635c`. We gebruiken Firestore en inloggen met Goo
 | `leden` | Google-adres in kleine letters | Bepaalt wie toegang heeft, tot alle reizen. Alleen te beheren in Firebase. |
 | `reizen` | Reiscode | Instellingen: `naam`, `plaats`, `pos`, `valuta`, `koers` (1 euro in de reisvaluta), `budget` (euro), `soorten`, `groepen`, `vervoer` (`camper` of `auto`), `archief` |
 | `keuzes` | `<dag>_<stop-ID>` | `status` (0 Definitief, 1 Concept, 2 Idee), `vervoer` (`walk` of `camper`) |
+| `keuzes` | `<dag>_gids-<bron>` | Idee uit de reisgids op Misschien: `status` 2. Een keuze mag leeg worden, maar bij West-Canada niet verdwijnen. |
 | `verblijven` | West-Canada: eerste dag. Andere reis: ID van de plek | `id`, `status`, `checkIn`, `checkOut`, `fee`, `site`, `ref`, `paid`, `deadline`, `cancel`, `info`, `opent` (reserveren vanaf) |
 | `punten` | `stay-<stop-ID>` | `name`, `pos`, `zoek`: hotel, andere camping of aangepast kaartpunt |
 | `planning` | `reis` | `start`, `version`, `times`, `statuses`, `notes` |
-| `activiteiten` | `eigen-…` | Eigen activiteit: `dag`, `naam`, `type`, `pos`, `zoek` (naam voor Google Maps), `notitie`, `link`, `minuten`, `bron` (code uit de reisgids) |
+| `activiteiten` | `eigen-…`, uit Snel kiezen `eigen-gids<bron>` | Eigen activiteit: `dag`, `naam`, `type`, `pos`, `zoek` (naam voor Google Maps), `notitie`, `link`, `minuten`, `bron` (code uit de reisgids) |
 | `activiteiten` | `<oorspronkelijke dag>_<stop-ID>` | Aanpassing op de vaste route: `dag` (verplaatst), `weg` (verborgen), `notitie` |
 | `activiteiten` | `<dag>_gids-<bron>` | Idee uit de reisgids met "Niet voor ons" weggelegd: `weg`. Terugzetten verwijdert het document. |
 | `taken` | Willekeurige code, `advies-<id>` of `gids-<bron>` | `tekst`, `gereed`, `datum`, `bedrag`, `groep`, `info` |
@@ -92,6 +93,8 @@ Het project heet `canada-2027-8635c`. We gebruiken Firestore en inloggen met Goo
 **Een reis zonder vaste route.** `buildTrip` in `js/reis.js` maakt de dagen uit `plekken`: de volgorde en het aantal nachten bepalen alles. Bij een wijziging berekent `dayMap` waar elke dag naartoe gaat en verplaatst `moveDays` activiteiten, statussen, tijden, notities en dagnamen mee, in één opdracht aan de database.
 
 **Voorbereiden.** `mergeActivities` legt de eigen activiteiten en aanpassingen over de dagen. De bron verandert niet. Een eigen of verplaatste activiteit komt op de plek met de minste omweg. Openingsdagen van reserveringen staan in `gids.reserveren` in `data/kaart.json` (`opent`: vaste dag, `vooraf`: maanden vóór aankomst). Het scherm toont ze als "nog nakijken" tot iemand bij het verblijf zelf een datum invult. Alleen de status Geboekt of Bevestigd telt als geboekt; Gekozen niet. Velden bewaren zodra je ze verlaat. Komen er intussen gegevens binnen, dan wacht het scherm tot je klaar bent met typen.
+
+**Snel kiezen.** Het scherm `#kiezen`, of `#kiezen/<dag>` voor één dag, toont alles waar nog een keuze nodig is (`undecided`): ideeën uit de gids en stops op de vaste route die nog Idee zijn. Bij een idee maakt Ja een activiteit met een vaste code, zodat twee telefoons samen één activiteit maken. Zonder `pos` opent het formulier. Bij een routestop zet Ja de status op Concept en verbergt Nee de stop. Ongedaan maken werkt tot je het scherm verlaat. De volgorde is het `advies` en daarna de dag.
 
 **Plaats zoeken.** De site zoekt eerst rond de route van de gekozen dag en de dag ervoor (`dayBox`). Veel namen, zoals Beaver Lake, komen in Canada vaker voor. Zonder treffer in de buurt zoekt ze vanzelf verder. Met **Zoek verder weg** kan dat ook zelf.
 
@@ -163,7 +166,7 @@ De tweede opdracht schrijft `reisbronnen/1` met `reis` en vijf lijsten naar stan
 | `kandidaten` | `stop` en `plek` | Locatiegebonden opties. Bewaar letters en voorloopnullen. Vul het privéveld `site` nooit vanuit de kandidatenlijst. |
 | `acties` | `id` | Suggestie voor een taak. De dag geeft het verband met de route aan en is geen vervaldag. |
 
-Bij een activiteit is `kenmerk` optioneel, met komma's ertussen: `Wow`, `Hidden gem`, `Voor kinderen` of `Regen`. Andere woorden keurt de controle af. `waarom` zegt in één of twee zinnen wat er bijzonder is, `aandachtspunt` waar je op let. Begin een titel met een plaatsnaam die op de kaart te vinden is en zet de rest achter ` - `. De site zoekt op het eerste deel. Kies voor `bron` een nieuwe code en hergebruik geen oude.
+Bij een activiteit is `kenmerk` optioneel, met komma's ertussen: `Wow`, `Hidden gem`, `Voor kinderen` of `Regen`. Andere woorden keurt de controle af. `advies` is `Must do`, `Aanrader`, `Optioneel` of `Overslaan` en bepaalt de ronde in Snel kiezen. Bij Overslaan begint `aandachtspunt` met de reden. `pos` is het kaartpunt als `breedte,lengte` en `zoek` de naam voor Google Maps. Vul ze samen in. Neem bij een boottocht of gondel het vertrekpunt. `waarom` zegt in één of twee zinnen wat er bijzonder is, `aandachtspunt` waar je op let. Begin een titel met een plaatsnaam die op de kaart te vinden is en zet de rest achter ` - `. De site zoekt op het eerste deel. Kies voor `bron` een nieuwe code en hergebruik geen oude.
 
 Afstanden in km en duur in minuten zijn optioneel. Ontbrekende getallen worden `null`. De controle zoekt naar dubbele sleutels, ontbrekende dagen, onbekende locaties en enkele patronen van privégegevens. Lees ook vrije tekst, titels en de diff handmatig. Kopieer geen originele HTML, scripts, bijlagen of voorbeeldmails naar de openbare site. Geef tabelinhoud als tekst weer.
 
