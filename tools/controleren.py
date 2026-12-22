@@ -1,5 +1,5 @@
 """Voer lokaal uit vóór de eerste push. Controleer daarnaast de diff handmatig."""
-import re, json, pathlib
+import re, json, pathlib, subprocess, sys
 root = pathlib.Path(__file__).resolve().parents[1]
 def read(file):
     return json.loads((root / file).read_text(encoding="utf-8"))
@@ -35,7 +35,9 @@ for p in root.rglob("*"):
         continue
     check(p.suffix.lower() not in {".xlsx",".pdf",".gpx",".csv",".zip",".env"},"Verwijder privébestanden")
     if p.suffix.lower()==".json":
-        check(p.parent==root/"data" and p.name in {"route.json","kaart.json"},"Onverwacht JSON-bestand")
+        check(p.parent==root/"data" and p.name in {"route.json","kaart.json","wereld.json"},"Onverwacht JSON-bestand")
     if p.suffix.lower() in {'.js','.css','.html'}:
         check(not re.search(r"libfile_|account_id=|\d{4}-\d{2}-\d{2}|\b\d{1,2} (?:juni|juli)\b",p.read_text(encoding="utf-8"),re.I),"Mogelijke privéwaarde in website")
+for source in sorted((root/"docs"/"reizen").iterdir()):
+    check(not source.is_dir() or subprocess.run([sys.executable,str(root/"tools"/"reisbronnen.py"),str(source)]).returncode==0,"De reisbronnen kloppen niet")
 print(len(route['days']),"dagen gecontroleerd. Beoordeel namen, adressen en vrije tekst ook handmatig.")

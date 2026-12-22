@@ -4,17 +4,17 @@ Dit document beschrijft de site zoals die nu in `main` staat. Waar we naartoe ga
 
 ## In het kort
 
-Een persoonlijke reisplanner voor 35 dagen met de camper door West-Canada, met een baby. De site draait op GitHub Pages: https://matt2408.github.io/canada-2027/. Er is geen eigen server en geen bouwstap. Pages publiceert `main` automatisch.
+Een persoonlijke reisplanner. De eerste reis is 35 dagen met de camper door West-Canada, met een baby. Volgende reizen werken op dezelfde manier. De kaart staat op `index.html`, de voorbereiding op `voorbereiden.html` (alleen na inloggen). Achter beide adressen kiest `?reis=<code>` een andere reis; zonder code is het West-Canada. De site draait op GitHub Pages: https://matt2408.github.io/canada-2027/. Er is geen eigen server en geen bouwstap. Pages publiceert `main` automatisch.
 
 De gegevens staan op drie plekken:
 
 | Plek | Wat | Wie ziet het |
 |---|---|---|
 | Git (`data/`) | Route, stops, kaartpunten, algemene campinginformatie | Iedereen |
-| Firestore | Statussen, vervoer, reisdatums, tijden, dagnotities, boekingen, hotelpunt, eigen activiteiten, taken | Alleen leden, na inloggen |
+| Firestore | Alle voorbereiding: statussen, vervoer, reisdatums, tijden, notities, boekingen, activiteiten, taken, kosten, instellingen en andere reizen | Alleen leden, na inloggen |
 | Het apparaat | Filter, instellingen, GPX-sporen, kopie van de keuzes | Alleen die browser |
 
-Niet inloggen mag. Dan toont de site de openbare gegevens en de keuzes op het apparaat.
+Zonder inloggen toont de kaart van West-Canada de openbare gegevens en de keuzes op het apparaat. Voorbereiden en andere reizen vragen altijd een login.
 
 ## Een dag op de kaart controleren
 
@@ -29,12 +29,17 @@ De kaart berekent de route met kaartpunten. Google Maps zoekt de plaatsnamen zel
 | `index.html` | Opbouw van de pagina en het beveiligingsbeleid (CSP). Een nieuwe externe dienst moet hierin staan. |
 | `js/kaart.js` | Kaart, dagplanning, routes, statussen, menu's en verblijven |
 | `js/database.js` | Inloggen, synchroniseren, veldregels en het tegenhouden van persoonlijke gegevens |
-| `js/voorbereiden.js` | Voorbereiden: activiteiten, dagnotities, taken, boekingslijst, kosten en reservekopie |
+| `voorbereiden.html`, `js/planner.js`, `css/planner.css` | De voorbereidingssite met alle schermen, vensters en opslag per veld |
+| `js/voorbereiden.js` | Gedeeld door kaart en voorbereiding: activiteit en dagnotitie bewerken, plaats zoeken |
+| `js/reis.js` | Gedeelde rekenregels: reiscode, reis opbouwen uit overnachtingen, dagen verschuiven, gidstabellen lezen |
+| `js/iconen.js` | Alle iconen |
 | `js/firebase.js` | Gebundelde Firebase SDK. Niet met de hand wijzigen. |
 | `js/excel.js` | Leest het werkboek in de browser |
 | `css/site.css` | Alle vormgeving |
 | `data/route.json` | Dagen, stops, locaties en verbindingen |
 | `data/kaart.json` | Voorbeelddag, geografie, correcties op kaartpunten (`kaartpunten`) en `gids`: campings, activiteiten, contacten en campinginformatie |
+| `data/wereld.json` | Landgrenzen voor reizen buiten West-Canada (Natural Earth, publiek domein) |
+| `.nojekyll` | Zorgt dat Pages de tabellen in `docs/reizen/` als tekst aanbiedt. Niet verwijderen. |
 | `firestore.rules` | Toegangsregels van de database |
 | `tools/controleren.py` | Controle vóór elke commit |
 | `tools/meten.py` | Meet loopafstanden en extra rijtijd |
@@ -67,18 +72,27 @@ Het project heet `canada-2027-8635c`. We gebruiken Firestore en inloggen met Goo
 
 | Verzameling | Document-ID | Inhoud |
 |---|---|---|
-| `leden` | Google-adres in kleine letters | Bepaalt wie toegang heeft. Alleen te beheren in Firebase. |
+| `leden` | Google-adres in kleine letters | Bepaalt wie toegang heeft, tot alle reizen. Alleen te beheren in Firebase. |
+| `reizen` | Reiscode | Instellingen: `naam`, `plaats`, `pos`, `valuta`, `koers` (1 euro in de reisvaluta), `budget` (euro), `soorten`, `groepen`, `vervoer` (`camper` of `auto`), `archief` |
 | `keuzes` | `<dag>_<stop-ID>` | `status` (0 Definitief, 1 Concept, 2 Idee), `vervoer` (`walk` of `camper`) |
-| `verblijven` | Eerste dag van het verblijf | `id`, `status`, `checkIn`, `checkOut`, `fee`, `site`, `ref`, `paid`, `deadline`, `cancel`, `info`, `opent` (reserveren vanaf) |
-| `punten` | `stay-<stop-ID>` | `name`, `pos`: hotel of aangepast kaartpunt van een verblijf |
+| `verblijven` | West-Canada: eerste dag. Andere reis: ID van de plek | `id`, `status`, `checkIn`, `checkOut`, `fee`, `site`, `ref`, `paid`, `deadline`, `cancel`, `info`, `opent` (reserveren vanaf) |
+| `punten` | `stay-<stop-ID>` | `name`, `pos`, `zoek`: hotel, andere camping of aangepast kaartpunt |
 | `planning` | `reis` | `start`, `version`, `times`, `statuses`, `notes` |
-| `activiteiten` | `eigen-…` | Eigen activiteit: `dag`, `naam`, `type`, `pos`, `zoek` (naam voor Google Maps), `notitie`, `link`, `minuten` |
+| `activiteiten` | `eigen-…` | Eigen activiteit: `dag`, `naam`, `type`, `pos`, `zoek` (naam voor Google Maps), `notitie`, `link`, `minuten`, `bron` (code uit de reisgids) |
 | `activiteiten` | `<oorspronkelijke dag>_<stop-ID>` | Aanpassing op de vaste route: `dag` (verplaatst), `weg` (verborgen), `notitie` |
-| `taken` | Willekeurige code | `tekst`, `gereed`, `datum`, `bedrag` |
+| `taken` | Willekeurige code, `advies-<id>` of `gids-<bron>` | `tekst`, `gereed`, `datum`, `bedrag`, `groep`, `info` |
+| `opties` | `<stop-ID>_<plek>` of `eigen-…` | Plekken vergelijken: `verblijf`, `naam`, `plus`, `let`, `keus` (1 tot 3), `link` |
+| `kosten` | Willekeurige code | `naam`, `soort`, `bedrag`, `valuta`, `betaald`, `datum` |
+| `dagen` | Dagnummer | `titel`: eigen naam van de dag |
+| `plekken` | Willekeurige code | Alleen bij andere reizen. Overnachting: `naam`, `type` (`camp` of `bed`), `pos`, `zoek`, `nachten`, `volgorde`, `link`, `notitie` |
 
-**Voorbereiden.** `mergeActivities` legt de eigen activiteiten en aanpassingen over de dagen uit `route.json`. De bron verandert niet. Een eigen of verplaatste activiteit komt op de plek met de minste omweg. Openingsdagen van reserveringen staan in `gids.reserveren` in `data/kaart.json` (`opent`: vaste dag, `vooraf`: maanden vóór aankomst). Het scherm toont ze als "nog nakijken" tot iemand bij het verblijf zelf een datum invult. Alleen de status Geboekt of Bevestigd telt als geboekt; Gekozen niet.
+**Meerdere reizen.** West-Canada staat in de hoofdverzamelingen, zodat bestaande gegevens op hun plek blijven. Elke andere reis heeft dezelfde verzamelingen onder `reizen/<code>/`. Gelijke dag- en stopcodes in twee reizen raken elkaar daardoor niet. Ook de opslag op het apparaat is per reis gescheiden.
 
-**Reservekopie.** Via Voorbereiden is de hele gedeelde planning als bestand te downloaden en terug te zetten. Terugzetten overschrijft documenten uit het bestand en verwijdert niets. De ledenlijst zit er niet in.
+**Een reis zonder vaste route.** `buildTrip` in `js/reis.js` maakt de dagen uit `plekken`: de volgorde en het aantal nachten bepalen alles. Bij een wijziging berekent `dayMap` waar elke dag naartoe gaat en verplaatst `moveDays` activiteiten, statussen, tijden, notities en dagnamen mee, in één opdracht aan de database.
+
+**Voorbereiden.** `mergeActivities` legt de eigen activiteiten en aanpassingen over de dagen. De bron verandert niet. Een eigen of verplaatste activiteit komt op de plek met de minste omweg. Openingsdagen van reserveringen staan in `gids.reserveren` in `data/kaart.json` (`opent`: vaste dag, `vooraf`: maanden vóór aankomst). Het scherm toont ze als "nog nakijken" tot iemand bij het verblijf zelf een datum invult. Alleen de status Geboekt of Bevestigd telt als geboekt; Gekozen niet. Velden bewaren zodra je ze verlaat. Komen er intussen gegevens binnen, dan wacht het scherm tot je klaar bent met typen.
+
+**Reservekopie.** Bij Instellingen is de hele planning van één reis als bestand te downloaden en terug te zetten (`reisplanner/2`, met de reiscode). Een kopie van een andere reis wordt geweigerd. Oude kopieën (`canada-reservekopie/1`) werken nog bij West-Canada. Terugzetten overschrijft documenten uit het bestand en verwijdert niets. De ledenlijst zit er niet in.
 
 **Synchroniseren.** Wijzigingen verschijnen direct op het andere apparaat. Bij de eerste koppeling van een apparaat gelden de gedeelde waarden; alleen wat daar ontbreekt, wordt vanaf het apparaat toegevoegd. Is de site al geopend, dan worden wijzigingen zonder verbinding bewaard en later gedeeld. De site zelf openen vraagt verbinding.
 
@@ -86,7 +100,7 @@ Het project heet `canada-2027-8635c`. We gebruiken Firestore en inloggen met Goo
 
 **Regels wijzigen.** Pas `firestore.rules` aan en laat de eigenaar de tekst plakken in Firebase bij Firestore, tabblad Rules, en op Publish klikken. Git publiceert de regels niet. Publiceer regels voor een nieuw veld vóórdat de site dat veld gaat schrijven.
 
-**Een veld toevoegen** raakt vier plekken: `stayRules` of `shareable` in `js/database.js`, het formulier `stayForm` en `shareStay` in `js/kaart.js`, `firestore.rules` en de tabel hierboven.
+**Een veld toevoegen** raakt het scherm in `js/planner.js`, `firestore.rules` en de tabel hierboven. Bij een verblijf ook `stayRules` in `js/database.js` en het formulier `stayForm` en `shareStay` in `js/kaart.js`. Zijn de regels nog niet gepubliceerd, dan toont Voorbereiden de melding "Nieuwe regels nodig" en blijven de bestaande onderdelen werken.
 
 **De SDK opnieuw bundelen** (nu versie 13.5.1). Installeer `firebase` en `esbuild` buiten de repository en maak `entry.js`:
 
@@ -114,7 +128,7 @@ Het bestand moet bij de route passen: dezelfde `revision`, dagen en verblijven. 
 
 1. Controleer de kaartversie, de opeenvolgende dagnummers en de grenzen van elk verblijf. Controleer ook de datumnotatie bij een maandwissel. De import zet numerieke Excel-datums om en laat tekstwaarden staan.
 2. Controleer vanaf rij 4 de activiteit-ID’s in Q. Rijen zonder ID worden overgeslagen en dubbele ID’s stoppen de import. De lijst met verblijven eindigt bij de eerste lege cel in N. De tijden staan in een apart blok onder `Stop-ID` met dag, stop-ID en tijd in A, B en C.
-3. Bekijk het bestand lokaal onder **Reisgegevens**. Vergelijk de aantallen in het deelvenster met wat je verwacht. Sluit een verouderd bestand met **Bestand sluiten**. Opnieuw delen kan recentere gedeelde waarden vervangen.
+3. Kies het bestand bij **Voorbereiden, Instellingen, Excel overzetten**. Vergelijk de aantallen in de vraag met wat je verwacht. Alleen bekijken zonder te delen kan op de kaart onder **Reisgegevens**. Sluit een verouderd bestand met **Bestand sluiten**. Opnieuw delen kan recentere gedeelde waarden vervangen.
 4. Controleer na het delen zonder geladen bestand wat een tweede ingelogd apparaat ziet. Bij een afwijkende activiteit kan een eigen keuze voor de combinatie van dag en stop de geïmporteerde status overschrijven.
 
 **Privé-JSON downloaden** exporteert het geladen bestand uit dit tabblad. Latere wijzigingen in Firestore komen niet automatisch terug in Excel of die download. Gebruik deze export dus niet als volledige reservekopie van de gedeelde planning.
@@ -148,15 +162,13 @@ De tweede opdracht schrijft `reisbronnen/1` met `reis` en vijf lijsten naar stan
 
 Afstanden in km en duur in minuten zijn optioneel. Ontbrekende getallen worden `null`. De controle zoekt naar dubbele sleutels, ontbrekende dagen, onbekende locaties en enkele patronen van privégegevens. Lees ook vrije tekst, titels en de diff handmatig. Kopieer geen originele HTML, scripts, bijlagen of voorbeeldmails naar de openbare site. Geef tabelinhoud als tekst weer.
 
-### Grenzen van de huidige back-end
+### Hoe de site de tabellen gebruikt
 
-De reiscode zit nu alleen in de bronexport. De huidige site gebruikt onder meer `planning/reis`, keuzes per dag en stop, lokale sleutels per pad en een eigen formaat voor reservekopieën. Twee reizen kunnen daardoor dezelfde sleutels gebruiken. Importeer de tabellen niet rechtstreeks als gedeelde documenten.
-
-Ontwerp vóór de koppeling een migratie met terugweg voor de bestaande reis. Controleer per reis het lidmaatschap, de kaartversie, lokale opslag, wachtende wijzigingen en de bestemming van herstelbestanden. Houd bestaande ID’s herkenbaar. Test met gelijke dag- en stopcodes in twee reizen dat lezen, wijzigen en herstellen beperkt blijven tot de juiste reis. Pas regels, client en herstelcontrole samen aan. De huidige regels en verzamelingen zijn in deze overdracht ongewijzigd.
+`js/planner.js` haalt de drie bestanden van West-Canada op en `readTables` leest de rijen. Vaste taak-ID's (`advies-…`, `gids-…`) en het veld `bron` voorkomen dubbele voorstellen. Een volgende reis kan ook zonder tabellen. Wil je er wel een gids bij, breid dan het laden in `js/planner.js` uit met de map van die reiscode.
 
 ## Opslag op het apparaat
 
-Alle sleutels in `localStorage` beginnen met `roadbook:<pad>:`. Daarna volgt `statuses`, `travel`, `addresses` (hotel en kaartpunten), `filter`, `roadopts`, `tracks.1` (GPX), `geo-4-…` (berekende routes), `db` (welke verzamelingen gekoppeld zijn) en `dbwacht` (wachtende wijzigingen). **GPX-sporen, filter en route-instellingen worden niet gedeeld.**
+Alle sleutels in `localStorage` beginnen met `roadbook:<pad>:`. Bij een andere reis dan West-Canada komt daar de reiscode achter. Daarna volgt `statuses`, `travel`, `addresses` (hotel en kaartpunten), `filter`, `roadopts`, `tracks.1` (GPX), `geo-4-…` (berekende routes), `db` (welke verzamelingen gekoppeld zijn) en `dbwacht` (wachtende wijzigingen). **GPX-sporen, filter en route-instellingen worden niet gedeeld.**
 
 ## Bij een routewijziging
 
@@ -168,7 +180,7 @@ Houd de stop-ID’s stabiel. Bij een andere volgorde, overnachting of stop-ID mo
 |---|---|---|
 | `routing.openstreetmap.de` | Routes en afstanden, hooguit één aanvraag per seconde | Kaartpunten, ook van een ingevuld hotel |
 | `tiles.openfreemap.org` | Kaarttegels | Het kaartgebied in beeld |
-| `nominatim.openstreetmap.org` | Plaats zoeken, alleen na een tik op "Zoek plaats" | De ingetypte plaatsnaam |
+| `nominatim.openstreetmap.org` | Plaats zoeken, alleen na een tik op Zoek | De ingetypte plaatsnaam |
 | Google Firebase | Inloggen en gedeelde planning | Zie de tabel hierboven |
 | Google Maps en Uber | Pas na een tik op de link | De route of het hoteladres |
 
@@ -184,4 +196,4 @@ Open http://127.0.0.1:8000. Voer vóór elke commit uit:
 python tools/controleren.py
 ```
 
-Loop na een wijziging van route of planning alle 35 dagen met de drie filters door. Het eindpunt van een dag is het beginpunt van de volgende. Test wijzigingen aan de database met de Firebase-emulator en fictieve gegevens, nooit met de echte planning.
+Test een wijziging in de voorbereiding met twee ingelogde apparaten en met twee reizen. Loop na een wijziging van route of planning alle 35 dagen met de drie filters door. Het eindpunt van een dag is het beginpunt van de volgende. Test wijzigingen aan de database met de Firebase-emulator en fictieve gegevens, nooit met de echte planning.

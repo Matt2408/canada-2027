@@ -4,7 +4,7 @@ Werk dit bestand bij in elke pull request. Zo weet de volgende, mens of AI, waar
 
 ## Doel
 
-Samen met z'n tweeën de reis voorbereiden en onderweg gebruiken, vanaf de telefoon. Gebruiksvriendelijk, modern en overzichtelijk, binnen de bestaande stijl.
+Samen met z'n tweeën deze en volgende reizen voorbereiden en onderweg gebruiken, vanaf de telefoon, zonder Excel. Gebruiksvriendelijk, modern en overzichtelijk, binnen de bestaande stijl.
 
 ## Werkwijze voor elk gesprek
 
@@ -17,28 +17,34 @@ Begin iedere projectchat op de nieuwste `main`. Lees eerst [AGENTS.md](../AGENTS
 | 1 | Drie statussen, Uber op dag 1, campinginformatie, plaatsnamen in Google Maps | Live |
 | 2 | Route breekt niet op één stop, logische volgorde, lopen of camper | Live |
 | 3 | Gedeelde planning met Google-login | Live. Inloggen en delen werken volgens de eigenaar; het echte Excel-bestand is nog niet getest. |
-| 4 | Voorbereiden op de site zelf | Gebouwd. Live na samenvoegen én publiceren van `firestore.rules`. |
-| 5 | AllTrails zonder handwerk | Gepland |
+| 4 | Voorbereiden op de site zelf | Live. Vervangen door fase 5. |
+| 5 | Eigen voorbereidingssite voor elke reis, ter vervanging van Excel | Gebouwd en getest met de emulator. Werkt volledig na samenvoegen én publiceren van `firestore.rules`. |
+| 6 | AllTrails zonder handwerk | Gepland |
 
-## Wat je ingelogd al kunt
+## Wat je ingelogd kunt
 
-- De status en het vervoer van een bestaande activiteit wijzigen
-- Een boeking bijwerken: status, tijden, prijs, plaats, boekingsnummer, betaalstatus, voorwaarden en details
-- Het hotel en kaartpunten van verblijven invullen
-- Een activiteit toevoegen, wijzigen, verplaatsen naar een andere dag of verwijderen
-- Dagnotities, tijden en de startdatum bewerken
-- Taken bijhouden, zien wat nog geboekt moet worden en de kosten optellen
-- Een reservekopie downloaden en terugzetten
+Alles staat op `voorbereiden.html`. Zonder inloggen is daar niets te zien. Wijzigingen worden direct bewaard en gedeeld.
+
+- **Overzicht:** aftellen, voortgang en wat nu te doen is, op datum
+- **Dagen:** naam van de dag, activiteiten met status en tijd, notitie en overnachting
+- **Verblijven:** te boeken, aangevraagd of geboekt, alle boekingsgegevens, advies per camping en een eigen top drie van plekken
+- **Activiteiten:** zoeken in de reisgids en met één tik in de planning zetten, of zelf toevoegen
+- **Taken:** eigen lijsten en voorstellen uit het boekingsplan
+- **Kosten:** soorten, twee valuta, wisselkoers en budget
+- **Instellingen:** naam, startdatum, valuta, lijsten, reservekopie, Excel eenmalig overzetten en nieuwe reizen
+- **Nieuwe reis:** naam, bestemming en startdatum. Daarna voeg je overnachtingen toe en maakt de site zelf de dagen, de route en de kaart. Andere volgorde of meer nachten: activiteiten, tijden en notities schuiven mee.
 
 ## Wat nog ontbreekt
 
-- Overnachtingen of de volgorde van dagen wijzigen. Dit blijft een aanpassing in `data/route.json` met een nieuwe `revision`.
-- Er is geen automatische back-up van Firestore. Download af en toe zelf een reservekopie via Voorbereiden.
+- Bij West-Canada zijn de volgorde van de dagen en het aantal nachten vast. Dat blijft een aanpassing in `data/route.json` met een nieuwe `revision`. Een andere camping op dezelfde nachten kiezen kan wel.
+- Er is geen automatische back-up van Firestore. Download af en toe zelf een reservekopie bij Instellingen.
+- Iedereen in de ledenlijst ziet alle reizen. Toegang per reis bestaat niet.
+- Een nieuwe reis heeft geen reisgids met voorstellen, alleen eigen ideeën.
 - Bijhouden wie wat heeft gewijzigd
 
-De route in `data/route.json` blijft de openbare basis. Eigen activiteiten staan als aanvulling in Firestore, zodat de site zonder inloggen blijft werken.
+De route in `data/route.json` blijft de openbare basis van West-Canada, zodat de kaart zonder inloggen blijft werken. Andere reizen staan alleen in Firestore.
 
-## Fase 5: AllTrails
+## Fase 6: AllTrails
 
 De gebruiker plakt alleen de link van een wandeling. De wandellijn komt waar mogelijk uit OpenStreetMap. GPX toevoegen blijft mogelijk.
 
@@ -49,6 +55,7 @@ De gebruiker plakt alleen de link van een wandeling. De wandellijn komt waar mog
 - De Google Maps-knop volgt het gekozen filter.
 - Op dag 1 gaan we met Uber naar het hotel.
 - Naar een activiteit rijden we met de camper, daar parkeren we en wandelen we. Alleen wat dichtbij is, lopen we vanaf de camping.
+- Voorbereiden kan alleen na inloggen en werkt voor elke reis op dezelfde manier. De site vervangt het Excel-bestand.
 - De eigenaar controleert zelf en geeft akkoord voordat iets in `main` komt.
 
 ## Uitgangspunten voor route en campings
@@ -71,7 +78,9 @@ Controleer bij de beheerder of een vaste openingsdag, een voortschrijdend venste
 - Parkeerplaats van Moul Falls (dag 15): afgeleid uit de kaart, niet bevestigd.
 - Parkeren met de camper bij de Inner Harbour in Victoria (dag 4)
 - Lengte van de camper. Honeymoon Lake past het best bij hooguit ongeveer 8,2 m.
-- Safari op iPhone: inloggen en delen
+- Safari op iPhone: inloggen en delen, ook op de voorbereidingssite
+- Het echte Excel-bestand overzetten. Getest met een fictief bestand in dezelfde indeling.
+- Kaarttegels en berekende routes buiten Canada, op de echte site
 - Controleer de openingsmomenten per park opnieuw bij de beheerder. De eerdere lijst was deels gebaseerd op zoekresultaten. Neem geen algemene termijn over zonder de parkregels te controleren.
 - Lake O'Hara werkt met een loting. Toegangsregels voor Joffre Lakes in 2027 zijn nog niet bekend.
 
@@ -79,19 +88,13 @@ Controleer bij de beheerder of een vaste openingsdag, een voortschrijdend venste
 
 De openbare inhoud uit drie eerdere HTML-bestanden staat nu in herbruikbare tabellen. De latere campinganalyse vult de eerdere gids aan. De huidige route bepaalt de verblijven. Bij de gewijzigde tussenstop blijft de bestaande stopcode `hat` behouden. De oude voorwaarden zijn vervallen.
 
-| Bron | Overgedragen | Volgende stap op de site |
+| Bron | Inhoud | Op de site |
 |---|---|---|
-| [Boekingsplan](reizen/west-canada/BOEKINGSPLAN.md) | 19 verblijven met controles en alternatieven, 12 acties | Toon voorstellen bij Voorbereiden. Laat een lid zelf een taak aanmaken. |
-| [Campingkeuzes](reizen/west-canada/CAMPINGKEUZES.md) | 30 kandidaten op 10 locaties met pluspunt en controle per plek | Toon de vergelijking bij het verblijf. Houd voorkeur en toewijzing apart. |
-| [Reisgids](reizen/west-canada/REISGIDS.md) | 35 dagideeën en 209 gidsregels inclusief varianten en logistiek | Toon de toelichting bij de dag en koppel alleen gecontroleerde activiteiten aan de kaart. |
+| [Boekingsplan](reizen/west-canada/BOEKINGSPLAN.md) | 19 verblijven met controles en alternatieven, 12 acties | Advies bij het verblijf. Een actie wordt pas een taak na een tik. |
+| [Campingkeuzes](reizen/west-canada/CAMPINGKEUZES.md) | 30 kandidaten op 10 locaties met pluspunt en controle per plek | "Plekken vergelijken" bij het verblijf. De voorkeur staat los van het geboekte plaatsnummer. |
+| [Reisgids](reizen/west-canada/REISGIDS.md) | 35 dagideeën en 209 gidsregels inclusief varianten en logistiek | Dagidee bij de dag. Van de gidsregels staan er 144 als idee bij Activiteiten, omdat de rest al op de route staat. |
 
-De tabellen en de [export](OVERDRACHT.md#reisbronnen) zijn klaar voor integratie. De site leest ze nog niet. Oude bevestigingen, tijden, bedragen, correspondentie en persoonsgegevens zijn weggelaten. Beschouw routes, geschiktheid en toegangsregels als aanwijzingen die opnieuw controle vragen.
-
-### Volgorde van de integratie
-
-1. Kies een vaste reiscode per reis. Maak eerst de scheiding tussen reizen in de site en de database aantoonbaar met twee fictieve reizen. Behoud de bestaande route, gedeelde keuzes en reservekopieën.
-2. Koppel de openbare tabellen alleen-lezen. Controleer alle broncodes en toon verschillen vóór een import. Bij routeversie 2 hebben 65 van 209 gidsregels een overeenkomstige stop op dezelfde dag. Beoordeel de overige 144 afzonderlijk. Voorkom dubbele ritten, automatische herplaatsing van afvallers en ongewenste nieuwe kaartpunten.
-3. Laat leden bewust voorstellen overnemen. Controleer dat herhalen geen taken verdubbelt of privékeuzes overschrijft. Test per reis de filters, kosten, rechten, export en het herstel van een reservekopie in de emulator.
+De site leest deze tabellen rechtstreeks. Een gidsregel komt pas op de kaart nadat iemand hem in de planning zet en de plaats bevestigt. Ritten, ferry's en rust staan onder de soort Praktisch en worden hooguit een taak. Oude bevestigingen, tijden, bedragen, correspondentie en persoonsgegevens zijn weggelaten. Beschouw routes, geschiktheid en toegangsregels als aanwijzingen die opnieuw controle vragen.
 
 ## Eerdere versies
 
