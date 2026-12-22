@@ -129,7 +129,7 @@ export const story=g=>(g.info?.zien||g.waarom?'<h3>Wat je ziet</h3><p>'+esc(g.in
 
 // De keuzes. Een voorstel is nog niet beoordeeld. Nee legt het weg.
 export const PROPOSAL=3,tiers=[...levels,'Voorstellen'];
-export const picks=[['nee','close','Nee','Niet voor ons'],['2','rest','Idee','Grabbelbak'],['1','bookmark','Concept','Als het uitkomt'],['0','check','Definitief','Zeker doen']];
+export const picks=[['nee','close','Nee','Niet voor ons'],['2','rest','Grabbelbak','Kiezen we later'],['1','bookmark','Concept','Als het uitkomt'],['0','check','Definitief','Zeker doen']];
 // Alle stappen voor één keuze: [pad, velden, velden om het terug te draaien]. x: {g, a, n, state} met state 0 tot 3 of 'nee'.
 export function decide(x,v,{taken,choices={},activities={}}={}){
  const {g,a,n}=x,was=key=>({status:choices[key]?.status??null}),mark=(key,status)=>['keuzes/'+key,{status},was(key)];

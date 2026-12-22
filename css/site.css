@@ -931,3 +931,5 @@ h1.free span{width:auto;overflow-wrap:anywhere;hyphens:auto;display:-webkit-box;
 #app.pulling #sheet,#app.pulling #controls,#app.pulling #key{transition:none!important}#app.pulling #sheet{user-select:none;-webkit-user-select:none}
 #app .sheet-head{touch-action:pan-x pinch-zoom}
 .maplegs{margin:12px 0;font-size:14px}.maplegs summary{cursor:pointer;min-height:40px;display:flex;align-items:center;gap:8px;font-weight:600;color:#dcffad}.maplegs summary:after{content:'+';font-size:18px}.maplegs[open] summary:after{content:'−'}.maplegs a{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;border-top:1px solid var(--rule);overflow-wrap:anywhere}
+/* Grabbelbak is het langste woord op de keuzeknoppen. */
+@media(max-width:385px){.picks{gap:4px}.picks button{flex:1 1 auto;padding-inline:1px}.picks b{font-size:12px;letter-spacing:-.02em}.picks small,#info .picks small{font-size:10px;letter-spacing:-.02em}}

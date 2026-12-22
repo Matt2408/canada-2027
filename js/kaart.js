@@ -54,7 +54,7 @@ function symbolOf(item){
  return {icon,label,tone,k}
 }
 const statusOf=item=>item.status||locs[item.id].status||'Planning';
-const candidate=item=>['Voorstel','Idee','Concept'].includes(statusOf(item));
+const candidate=item=>['Voorstel','Idee','Grabbelbak','Concept'].includes(statusOf(item));
 function badge(icon,num){
  return ico(icon)+(num?'<small class="stopnum">'+num+'</small>':'')
 }
@@ -198,6 +198,7 @@ function fitCalc(){
   else pts.push(...over[d.day-1].flat());
   if(D)for(const obj of planned())if(alignPoint(obj.id))pts.push(pnt(alignPoint(obj.id)))
  }
+ if(tiny&&F&&alignPoint(F))pts.push(pnt(alignPoint(F)));
  if(!pts.length)pts=D?[pnt(ruleDay(D)===35?'yvr':centre)]:visibleDays().flatMap(d=>legs[d.day-1].flat());
  if(!pts.length)pts=[pnt(centre)];
  if(D&&pts.length===1){const [x,y]=pts[0];pts.push([x-.013,y-.009],[x+.013,y+.009])}
@@ -307,7 +308,10 @@ function fly(to,animate=true){
   draw();if(p<1)raf=requestAnimationFrame(step)
  };raf=requestAnimationFrame(step)
 }
-function fit(anim=true){setBox();base=fitCalc();let to={...base};if(F&&alignPoint(F)){
+function fit(anim=true){setBox();base=fitCalc();let to={...base};
+ // Het kaartje bij Snel kiezen houdt de hele route met de activiteit in beeld.
+ if(tiny){fly(to,anim);return}
+ if(F&&alignPoint(F)){
  let [x,y]=pnt(alignPoint(F));to={x,y,s:Math.min(cap,Math.max(to.s*2.35,Math.min(1900,to.s*6)))}
 }
  // Een voorstel staat samen met het dichtstbijzijnde stuk van de route in beeld. Zo zie je meteen of het op de weg ligt.
@@ -644,9 +648,11 @@ function lookRow(){
 }
 function displayDay(day){
  const n=day.day,{items,other}=fullStops(n),act=s=>activityKeys.has(kindOf(s)),open=choice===PROPOSAL&&west;
+ // Het kaartje bij Snel kiezen: alleen de definitieve route en de activiteit die daar in beeld staat.
+ const now=tiny?location.hash.split('/')[1]||'':'',top=tiny?1:2;
  // Bij Voorstellen volgt de lijn wat gekozen is. Ideeën en voorstellen staan er los naast.
- const stops=items.filter(s=>open?!act(s)||tierOf(s)<2:canShow(s)).concat(other.filter(s=>act(s)&&tierOf(s)<(open?2:PROPOSAL)&&canShow(s)&&(locs[s.id].pos||!s.id.startsWith('gids-'))).map(s=>({...s,extra:true})));
- const options=open?items.concat(other).filter(s=>act(s)&&tierOf(s)>1&&statusOf(s)!=='Afvaller').map((s,i)=>({...s,at:i,g:guideFor(s)})).filter(s=>!look||looks[look][1](s)).sort((a,b)=>tierOf(b)-tierOf(a)||rankOf(a.g)-rankOf(b.g)||marks(b.g).includes('Wow')-marks(a.g).includes('Wow')||a.at-b.at):[];
+ const stops=items.filter(s=>open?!act(s)||tierOf(s)<top:canShow(s)).concat(other.filter(s=>act(s)&&tierOf(s)<(open?top:PROPOSAL)&&canShow(s)&&(locs[s.id].pos||!s.id.startsWith('gids-'))).map(s=>({...s,extra:true})));
+ const options=open?items.concat(other).filter(s=>act(s)&&tierOf(s)>=top&&statusOf(s)!=='Afvaller'&&(!tiny||s.id===now)).map((s,i)=>({...s,at:i,g:guideFor(s)})).filter(s=>!look||looks[look][1](s)).sort((a,b)=>tierOf(b)-tierOf(a)||rankOf(a.g)-rankOf(b.g)||marks(b.g).includes('Wow')-marks(a.g).includes('Wow')||a.at-b.at):[];
  return dayData({...day,stops,other:options,segments:segmentsFor(day,stops.filter(s=>!s.own&&!s.id.startsWith('gids-')))})
 }
 function recalculate(){
@@ -1567,7 +1573,7 @@ function skipNote(p){
 // Een voorstel of idee: foto, advies en feiten. Open zie je alles wat je nodig hebt om te kiezen.
 function ideaRow(item){
  const k=item.id,v=locs[k],g=guideFor(item),open=F===k,{icon,label,tone}=symbolOf(item),facts=g?[rideText(g),factsOf(g)].filter(Boolean).join(' · '):travelText(item);
- return '<div class="entry idea5 tone-'+tone+(open?' active':'')+'" id="entry-'+k+'"><button class="row" data-action="focus" data-val="'+k+'" aria-expanded="'+open+'"><span class="shot">'+ico(icon)+thumb(g)+'</span><span class="rtext"><span class="tags">'+(tierOf(item)===2?'<i class="kept">Idee</i>':'')+tagsOf(g)+'</span><strong>'+esc(v.name)+'</strong><span class="desc">'+esc([label,facts].filter(Boolean).join(' · '))+'</span></span>'+ico('down')+'</button>'+(open?ideaMore(item,g):'')+'</div>'
+ return '<div class="entry idea5 tone-'+tone+(open?' active':'')+'" id="entry-'+k+'"><button class="row" data-action="focus" data-val="'+k+'" aria-expanded="'+open+'"><span class="shot">'+ico(icon)+thumb(g)+'</span><span class="rtext"><span class="tags">'+(tierOf(item)===2?'<i class="kept">Grabbelbak</i>':'')+tagsOf(g)+'</span><strong>'+esc(v.name)+'</strong><span class="desc">'+esc([label,facts].filter(Boolean).join(' · '))+'</span></span>'+ico('down')+'</button>'+(open?ideaMore(item,g):'')+'</div>'
 }
 function ideaMore(item,g){
  const loose=item.id.startsWith('gids-'),on=db.state==='aan';
@@ -1983,12 +1989,12 @@ function sizeSheet(mode){
 const norm=v=>v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
 // Filter bij de dagkeuze: welke dagen vragen nog een keuze?
 let dayFilter='';
-const dayFilters={'':['Alle dagen',()=>true],open:['Nog kiezen',n=>activitiesOf(n).some(s=>tierOf(s)===PROPOSAL&&rankOf(guideFor(s))<2)],must:['Must do open',n=>activitiesOf(n).some(s=>tierOf(s)===PROPOSAL&&rankOf(guideFor(s))===0)],idee:['Met ideeën',n=>activitiesOf(n).some(s=>tierOf(s)===2)],leeg:['Nog leeg',n=>!activitiesOf(n).some(s=>tierOf(s)<2)],rij:['Rijdagen',n=>!!byNight(n-1)&&!restDay(n)],plek:['Op één plek',restDay]};
+const dayFilters={'':['Alle dagen',()=>true],open:['Nog kiezen',n=>activitiesOf(n).some(s=>tierOf(s)===PROPOSAL&&rankOf(guideFor(s))<2)],must:['Must do open',n=>activitiesOf(n).some(s=>tierOf(s)===PROPOSAL&&rankOf(guideFor(s))===0)],idee:['In de grabbelbak',n=>activitiesOf(n).some(s=>tierOf(s)===2)],leeg:['Nog leeg',n=>!activitiesOf(n).some(s=>tierOf(s)<2)],rij:['Rijdagen',n=>!!byNight(n-1)&&!restDay(n)],plek:['Op één plek',restDay]};
 function dayFilterRow(){
  if(!west&&dayFilter!=='leeg')dayFilter='';
  $('#dayfilter').innerHTML=Object.entries(dayFilters).filter(([k])=>west||['','leeg','rij','plek'].includes(k)).map(([k,[t,ok]])=>[k,t,trip.days.filter(d=>ok(d.day)).length]).map(([k,t,c])=>'<button data-action="dayfilter" data-val="'+k+'" aria-pressed="'+(dayFilter===k)+'">'+t+'<small>'+c+'</small></button>').join('')
 }
-const countText=n=>{const c=[0,0,0,0];for(const s of activitiesOf(n))if(tierOf(s)<PROPOSAL||rankOf(guideFor(s))<3)c[tierOf(s)]++;return [[c[0],'definitief'],[c[1],'concept'],[c[2],c[2]===1?'idee':'ideeën'],[c[3],c[3]===1?'voorstel':'voorstellen']].filter(v=>v[0]).map(v=>v.join(' ')).join(' · ')};
+const countText=n=>{const c=[0,0,0,0];for(const s of activitiesOf(n))if(tierOf(s)<PROPOSAL||rankOf(guideFor(s))<3)c[tierOf(s)]++;return [[c[0],'definitief'],[c[1],'concept'],[c[2],'in de grabbelbak'],[c[3],c[3]===1?'voorstel':'voorstellen']].filter(v=>v[0]).map(v=>v.join(' ')).join(' · ')};
 function findDays(){
  const q=norm($('#search').value),r=[];
  $('#tryDemo').hidden=!!q||!west;
@@ -2009,11 +2015,11 @@ function findDays(){
 
 function legendContent(){
  const categories=[['arrival','Aankomst'],['departure','Terugvlucht'],['walk','Wandeling'],['activity','Activiteit'],['camp','Camping'],['bed','Hotel'],['camper','Camper'],['ferry','Ferry'],['boat','Bootexcursie'],['start','Vertrekpunt']];
- return (inDemo()?'':'<h3>Activiteiten op de kaart</h3>'+filterUI()+'<p class="tiny"><b>Definitief</b> gaat door. <b>Concept</b> is de reserve, als het uitkomt. <b>Idee</b> is de grabbelbak. Elk filter toont ook wat ervoor staat, en Google Maps opent dezelfde stops. <b>Voorstellen</b> toont wat nog een keuze vraagt, naast de route van wat gekozen is. Een witte stippellijn loopt van het voorstel naar de route. Toetsen bij een geopende activiteit: D, C, I en N, en Z om terug te gaan. V opent de voorstellen.</p><button class="projectlink" data-action="streets">'+ico('map')+(streetsOn?'Straatkaart bij inzoomen · aan':'Straatkaart bij inzoomen · uit')+'</button><p class="tiny">Online laden bij OpenFreeMap. Zonder verbinding blijft de schets beschikbaar. Voor een nieuwe poging zet je de laag uit en weer aan.</p>')+'<div class="legendintro">Een nummer op de kaart hoort bij hetzelfde nummer in de dagplanning.</div>'+
+ return (inDemo()?'':'<h3>Activiteiten op de kaart</h3>'+filterUI()+'<p class="tiny"><b>Definitief</b> gaat door. <b>Concept</b> is de reserve, als het uitkomt. <b>Grabbelbak</b> is voor wat jullie later kiezen. Elk filter toont ook wat ervoor staat, en Google Maps opent dezelfde stops. <b>Voorstellen</b> toont wat nog een keuze vraagt, naast de route van wat gekozen is. Een witte stippellijn loopt van het voorstel naar de route. Toetsen bij een geopende activiteit: D, C, G en N, en Z om terug te gaan. V opent de voorstellen.</p><button class="projectlink" data-action="streets">'+ico('map')+(streetsOn?'Straatkaart bij inzoomen · aan':'Straatkaart bij inzoomen · uit')+'</button><p class="tiny">Online laden bij OpenFreeMap. Zonder verbinding blijft de schets beschikbaar. Voor een nieuwe poging zet je de laag uit en weer aan.</p>')+'<div class="legendintro">Een nummer op de kaart hoort bij hetzelfde nummer in de dagplanning.</div>'+
  '<button class="projectlink" data-action="autoroute">'+ico('route')+'Wegen automatisch ophalen · '+(routingOn?'aan':'uit')+'</button><p class="tiny">De routedienst ontvangt coördinaten van de geopende dag. Voor de camper telt de kaart standaard 20% op bij de autorijtijd. Tik op de rijtijd om dit aan te passen.</p><h3>Stops</h3><div class="symbolgrid">'+categories.map(([k,a])=>symbolChip(k,a)).join('')+'</div>'+
  '<h3>Trajecten</h3><div class="modegrid">'+['camper','walk','ferry','transfer','shuttle','boat','uber'].map(m=>modeLine(m)).join('')+'</div>'+
  '<p class="explain">Pijlen op de lijn tonen de reisrichting. De vlag ‘Start + eind’ betekent dat je terugkeert bij dezelfde plek. Bij een grijze lijn staat het vervoer nog open of is een transfer voorzien.</p>'+
- '<div class="borderhelp"><i></i><span>Een stippelrand markeert een concept, idee of voorstel. De dagplanning toont de selectie.</span></div>'+
+ '<div class="borderhelp"><i></i><span>Een stippelrand markeert een concept, voorstel of iets uit de grabbelbak. De dagplanning toont de selectie.</span></div>'+
  (!west?'':!inDemo()?'<button class="examplelink" data-action="demo">'+ico('route')+'Verken de voorbeelddag'+ico('right')+'</button>':'<button class="examplelink" data-action="enddemo">Terug naar de eigen reis'+ico('right')+'</button>')+
  '<details><summary>De kaart gebruiken</summary><p>Kies een bestemming of zoek op dag, plaats of activiteit. Tik op een stop om in te zoomen en de details te lezen. Met het vizier zie je weer de hele route of dag.</p><p>De stippen op de volledige route zijn bestemmingen. Bij inzoomen verschijnen campings en activiteiten. De kaart opent tijdens de reis op de lokale reisdag, behalve bij een rechtstreekse link naar een dag.</p><p>De kaartpunten zijn indicatief. Bij een geopende dag worden wegen en voetpaden waar mogelijk automatisch berekend. Alleen de coördinaten van de zichtbare trajecten gaan naar OSRM. Een gestippelde schets is een raming. Tik op het dagtotaal voor de details. Voor navigatie gebruik je het adres of de officiële ingang. De gedownloade kaart werkt offline in een browser. Voor Google Maps en andere links is internet nodig.</p></details>'+
  '<details><summary>Bronnen en kaart</summary><p>Deze kaart is bedoeld voor routeplanning.</p><p>Kustlijnen en grenzen van Natural Earth via QGIS. Kaartpunten mede gebaseerd op Campendium, Good Sam, Tioga Tours en Natural Resources Canada. Het reliëf is illustratief en de sfeerfoto is gegenereerd.</p></details>'+
@@ -2067,7 +2073,7 @@ calendar.addEventListener('click',e=>{if(e.target===calendar){let r=calendar.get
 document.addEventListener('keydown',e=>{
  if(e.target?.matches?.('input,textarea,select,[contenteditable]')||bookOpen||calendar.open||e.altKey||e.ctrlKey||e.metaKey)return;
  const k=e.key;if(k==='Escape'){if(wide)actions.full();else if(F)actions.fit();else if(inDemo())exitExample();else if(D||S)actions.home();return}
- const pick={d:'0',c:'1',i:'2',n:'nee'}[k.toLowerCase()];
+ const pick={d:'0',c:'1',g:'2',i:'2',n:'nee'}[k.toLowerCase()];
  if(D&&F&&pick&&!e.repeat){document.querySelector('#entry-'+CSS.escape(F)+' [data-action=status][data-val="'+pick+'"]')?.click();return}
  if(k.toLowerCase()==='z'&&undoList.length){undoStatus();return}
  if(k.toLowerCase()==='v'&&D&&west&&!inDemo()){chooseMode(choice===PROPOSAL?1:PROPOSAL);return}
