@@ -6,6 +6,10 @@ Werk dit bestand bij in elke pull request. Zo weet de volgende, mens of AI, waar
 
 Samen met z'n tweeën de reis voorbereiden en onderweg gebruiken, vanaf de telefoon. Gebruiksvriendelijk, modern en overzichtelijk, binnen de bestaande stijl.
 
+## Werkwijze voor elk gesprek
+
+Begin iedere projectchat op de nieuwste `main`. Lees eerst [AGENTS.md](../AGENTS.md), daarna dit plan en [OVERDRACHT.md](OVERDRACHT.md). Controleer open pull requests op overlap. Leg besluiten uit alle gesprekken hier vast en beschrijf de werking in de overdracht. Maak geen losse overdrachten. Controleer ook de diff en de tekst van de pull request op persoonsgegevens, adressen, reisdatums, reserveringsdetails en betaalgegevens. Een voorstel in een chat krijgt pas de status ‘Live’ na controle op `main`.
+
 ## Stand
 
 | Fase | Inhoud | Status |
@@ -45,6 +49,19 @@ De gebruiker plakt alleen de link van een wandeling. De wandellijn komt waar mog
 - Naar een activiteit rijden we met de camper, daar parkeren we en wandelen we. Alleen wat dichtbij is, lopen we vanaf de camping.
 - De eigenaar controleert zelf en geeft akkoord voordat iets in `main` komt.
 
+## Uitgangspunten voor route en campings
+
+- De route en de verdeling van de nachten zijn vrijwel definitief. Bespreek wijzigingen eerst, inclusief het effect op de volgende dag en vaste aansluitingen. Een alternatief blijft een optie tot er een besluit is.
+- Gebruik voor de openbare kaart dagnummers. Houd het ontwerp bruikbaar op telefoon en desktop en vermijd een tweede, handmatig bijgehouden dagplanning.
+- Beoordeel activiteiten op uitzicht, natuur en haalbaarheid met een jong kind. Vermeld bij wandelingen of een buggy volstaat of een draagzak nodig is. Neem eerder afgewezen activiteiten niet stilzwijgend opnieuw op.
+- Voor campings in nationale parken is een eerste selectie gemaakt. Bewaar per camping maximaal drie voorkeuren met onderbouwing in de privéplanning. Controleer per plek de toegangsweg, maximale voertuiglengte, ruimte voor de uitschuifbare zijkant, vlakke ondergrond, stroom en afstand tot verkeer en open water. Een kaart of review geeft geen uitsluitsel over de pasvorm.
+
+### Voorstel voor de voorbereidingslijst in fase 4
+
+Houd drie vragen uit elkaar. Past de plek bij het voertuig en het gezin? Wanneer accepteert de beheerder aanvragen voor de gewenste verblijfsduur? Heeft de beheerder de keuze bevestigd? Een voorkeur, prijs of open loket is op zichzelf geen bevestiging.
+
+Controleer bij de beheerder of een vaste openingsdag, een voortschrijdend venster, een loting of alleen aankomst ter plaatse geldt. Noteer bron, controlemoment en lokale tijdzone privé. Reken het tijdstip om naar Nederlandse tijd met de zomertijd van beide locaties. Vraag bij een minimumverblijf expliciet naar een uitzondering voor één nacht en houd een alternatief aan tot er antwoord is.
+
 ## Nog te controleren
 
 - Herkent Google Maps elke plaatsnaam? Vooral dag 8, 12, 15, 23, 28 en 31.
@@ -53,9 +70,9 @@ De gebruiker plakt alleen de link van een wandeling. De wandellijn komt waar mog
 - Parkeren met de camper bij de Inner Harbour in Victoria (dag 4)
 - Lengte van de camper. Honeymoon Lake past het best bij hooguit ongeveer 8,2 m.
 - Safari op iPhone: inloggen en delen
-- Openingsdagen voor reserveringen, gevonden via zoekresultaten en niet op de officiële pagina nagekeken: Illecillewaet en Snowforest 13 januari, Green Point 15 januari, Kicking Horse 19 januari, Banff 22 januari, Whistlers 26 januari 2027. BC Parks opent ongeveer drie maanden vooraf.
+- Controleer de openingsmomenten per park opnieuw bij de beheerder. De eerdere lijst was deels gebaseerd op zoekresultaten. Neem geen algemene termijn over zonder de parkregels te controleren.
 - Lake O'Hara werkt met een loting. Toegangsregels voor Joffre Lakes in 2027 zijn nog niet bekend.
 
-## Documenten uit eerdere gesprekken
+## Eerdere versies
 
-Bij het samenvoegen stonden alleen `README.md` en `AGENTS.md` in Git. Overdrachten die alleen in ChatGPT of op een computer staan, zijn hier niet verwerkt. Voeg nieuwe informatie toe aan dit bestand of aan `OVERDRACHT.md` en maak geen losse overdrachten. Haal vooraf persoonsgegevens, reisdatums en boekingen eruit: deze repository is openbaar.
+Losse reisgidsen, kaartprototypes en oude werkboeken zijn momentopnamen. Gebruik voor de huidige werking de code op `main` en voor gedeelde keuzes de ingelogde site. Controleer verschillen privé voordat je een bestand opnieuw deelt. Zie [Excel en privé-JSON](OVERDRACHT.md#excel-en-privé-json).
