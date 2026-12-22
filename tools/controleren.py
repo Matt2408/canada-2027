@@ -25,6 +25,11 @@ for n,d in enumerate(route["days"],1):
     check(d["day"]==n,"Dagvolgorde klopt niet")
     for s in d["stops"]+d["other"]:
         check(s["id"] in route["locations"],"Onbekende stop")
+        check(s.get("from") in {None,"night","start"},"Onbekend vertrekpunt")
+        check(s.get("with") is None or s["with"] in route["locations"],"Onbekende stop bij with")
+        check("offroad" not in s,f"Dag {n}: {s['id']} ligt ver van de weg. Geef de locatie een parkeerpunt")
+for k,v in route["locations"].items():
+    check(v.get("shuttle") in {None,True} or v["shuttle"] in route["locations"],f"Onbekende overstapplaats bij {k}")
 for p in root.rglob("*"):
     if not p.is_file() or ".git" in p.parts:
         continue
