@@ -16,6 +16,12 @@ De gegevens staan op drie plekken:
 
 Niet inloggen mag. Dan toont de site de openbare gegevens en de keuzes op het apparaat.
 
+## Een dag op de kaart controleren
+
+Kies een dag en volg de route vanaf de vorige overnachting tot het eindpunt. Bij meerdere nachten op dezelfde plek kunnen begin en einde samenvallen. Controleer dan ook de tussenstops. Vergelijk per filter de stopvolgorde, de ritten en de wandelstukken met de dagweergave. Een parkeerpunt kan afwijken van de bestemming van de wandeling.
+
+De kaart berekent de route met kaartpunten. Google Maps zoekt de plaatsnamen zelf op. Controleer bij een afwijking eerst de geselecteerde dag en het filter, dan `pos`, `park` en `query`. Kijk ook of een kaartpunt van een verblijf is aangepast. Een juiste lijn op de site garandeert geen juiste bestemming in de externe app.
+
 ## Bestanden
 
 | Bestand | Rol |
@@ -45,7 +51,7 @@ Niet inloggen mag. Dan toont de site de openbare gegevens en de keuzes op het ap
 
 ## Gedrag van de planning
 
-- **Status:** elke activiteit is Definitief, Concept of Idee. De filters lopen op: Definitief, daarna ook Concept, daarna alles. In het werkboek tellen Bevestigd als Definitief en Optioneel als Concept. Afvaller blijft verborgen.
+- **Status:** elke activiteit is Definitief, Concept of Idee. De filters lopen op: Definitief, daarna ook Concept, daarna alles. In het werkboek tellen Bevestigd als Definitief en Optioneel als Concept. Afvaller blijft verborgen tenzij een eigen status voor die dag en stop voorrang krijgt.
 - **Alternatieven:** met de status Idee staan ze buiten de route. Op Concept of Definitief komen ze op de plek met de minste omweg.
 - **Lopen of camper:** op een dag met dezelfde camping lopen we binnen de ingestelde afstand (1, 2 of 3 km enkele reis, standaard 2). Daarboven gaat de camper mee. Per activiteit is dit zelf te kiezen.
 - **Onbereikbare stop:** de berekende route slaat alleen die stop over en toont een melding. De stop blijft in de Google Maps-link.
@@ -96,9 +102,22 @@ Het bestand moet bij de route passen: dezelfde `revision`, dagen en verblijven. 
 - **Routeplanning**: dagnotities in M
 - **Verblijven**: kaartversie in N1 en per verblijf de kolommen A tot en met N
 
+### Van werkboek naar gedeelde planning
+
+1. Controleer de kaartversie, de opeenvolgende dagnummers en de grenzen van elk verblijf. Controleer ook de datumnotatie bij een maandwissel. De import zet numerieke Excel-datums om en laat tekstwaarden staan.
+2. Controleer vanaf rij 4 de activiteit-ID’s in Q. Rijen zonder ID worden overgeslagen en dubbele ID’s stoppen de import. De lijst met verblijven eindigt bij de eerste lege cel in N. De tijden staan in een apart blok onder `Stop-ID` met dag, stop-ID en tijd in A, B en C.
+3. Bekijk het bestand lokaal onder **Reisgegevens**. Vergelijk de aantallen in het deelvenster met wat je verwacht. Sluit een verouderd bestand met **Bestand sluiten**. Opnieuw delen kan recentere gedeelde waarden vervangen.
+4. Controleer na het delen zonder geladen bestand wat een tweede ingelogd apparaat ziet. Bij een afwijkende activiteit kan een eigen keuze voor de combinatie van dag en stop de geïmporteerde status overschrijven.
+
+**Privé-JSON downloaden** exporteert het geladen bestand uit dit tabblad. Latere wijzigingen in Firestore komen niet automatisch terug in Excel of die download. Gebruik deze export dus niet als volledige reservekopie van de gedeelde planning.
+
 ## Opslag op het apparaat
 
 Alle sleutels in `localStorage` beginnen met `roadbook:<pad>:`. Daarna volgt `statuses`, `travel`, `addresses` (hotel en kaartpunten), `filter`, `roadopts`, `tracks.1` (GPX), `geo-4-…` (berekende routes), `db` (welke verzamelingen gekoppeld zijn) en `dbwacht` (wachtende wijzigingen). **GPX-sporen, filter en route-instellingen worden niet gedeeld.**
+
+## Bij een routewijziging
+
+Houd de stop-ID’s stabiel. Bij een andere volgorde, overnachting of stop-ID moeten `revision` en de kaartversie in het privéwerkboek samen omhoog. Controleer ook de sleutels die afhangen van de dag of de eerste nacht. Een nieuwe versie verplaatst bestaande keuzes en verblijven niet vanzelf. Maak vooraf een migratieplan als sleutels veranderen. Deel de bijgewerkte planning pas na controle van de aansluitende dagen en alle filters.
 
 ## Externe diensten
 
