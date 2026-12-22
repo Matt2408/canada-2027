@@ -1714,6 +1714,235 @@
     "camping@manningpark.com",
     "Parkbeheer"
    ]
+  },
+  "campinfo": {
+   "sal": {
+    "facts": [
+     [
+      "Seizoen",
+      "Hele jaar open"
+     ],
+     [
+      "Camper",
+      "Vrijwel elke plek past voor grote campers"
+     ]
+    ],
+    "url": "https://www.victoriarv.com/"
+   },
+   "green": {
+    "facts": [
+     [
+      "Seizoen",
+      "Begin mei tot half oktober"
+     ],
+     [
+      "Reserveren",
+      "Via Parks Canada"
+     ]
+    ],
+    "url": "https://parks.canada.ca/pn-np/bc/pacificrim/activ/camping"
+   },
+   "rat": {
+    "facts": [
+     [
+      "Seizoen",
+      "Hele jaar open"
+     ],
+     [
+      "Reserveren",
+      "In de zomer verplicht, tot drie maanden vooraf via BC Parks"
+     ]
+    ],
+    "url": "https://bcparks.ca/rathtrevor-beach-park/"
+   },
+   "well": {
+    "facts": [
+     [
+      "Richtprijs per nacht",
+      "$65 met of $50 zonder aansluitingen, jaar niet vermeld"
+     ],
+     [
+      "Seizoen",
+      "Ongeveer mei tot half oktober"
+     ]
+    ],
+    "url": "https://wellsgrayresort.ca/rates/"
+   },
+   "jas": {
+    "facts": [
+     [
+      "Reserveren",
+      "Via Parks Canada, met een wachtrij bij de start"
+     ],
+     [
+      "Camper",
+      "Geschikt voor de meeste maten"
+     ]
+    ],
+    "url": "https://parks.canada.ca/pn-np/ab/jasper/activ/passez-stay/camping"
+   },
+   "honey": {
+    "facts": [
+     [
+      "Reserveren",
+      "Volgens de campingpagina niet mogelijk. Wie eerst komt, staat eerst"
+     ],
+     [
+      "Camper",
+      "Het best tot 8,2 meter"
+     ],
+     [
+      "Let op",
+      "Parks Canada spreekt zichzelf tegen over reserveren. Vraag dit na"
+     ]
+    ],
+    "url": "https://parks.canada.ca/pn-np/ab/jasper/activ/passez-stay/camping"
+   },
+   "ramp": {
+    "facts": [
+     [
+      "Reserveren",
+      "Verplicht voor alle plaatsen"
+     ],
+     [
+      "Aansluitingen",
+      "Geen"
+     ],
+     [
+      "Seizoen",
+      "Eind mei tot half september"
+     ]
+    ],
+    "url": "https://parks.canada.ca/pn-np/ab/banff/activ/camping"
+   },
+   "prot": {
+    "facts": [
+     [
+      "Reserveren",
+      "Via Parks Canada"
+     ],
+     [
+      "Aansluitingen",
+      "Geen"
+     ],
+     [
+      "Seizoen",
+      "Eind mei tot half september"
+     ]
+    ],
+    "url": "https://parks.canada.ca/pn-np/ab/banff/activ/camping"
+   },
+   "john": {
+    "facts": [
+     [
+      "Reserveren",
+      "Via Parks Canada"
+     ],
+     [
+      "Aansluitingen",
+      "Geen"
+     ],
+     [
+      "Seizoen",
+      "Eind mei tot half september"
+     ]
+    ],
+    "url": "https://parks.canada.ca/pn-np/ab/banff/activ/camping"
+   },
+   "tun": {
+    "facts": [
+     [
+      "Reserveren",
+      "Via Parks Canada"
+     ],
+     [
+      "Seizoen",
+      "Hele jaar open"
+     ]
+    ],
+    "url": "https://parks.canada.ca/pn-np/ab/banff/activ/camping"
+   },
+   "kick": {
+    "facts": [
+     [
+      "Reserveren",
+      "Via Parks Canada"
+     ],
+     [
+      "Seizoen",
+      "Vorig jaar eind mei tot begin oktober"
+     ]
+    ],
+    "url": "https://parks.canada.ca/pn-np/bc/yoho/activ/camping/avantpays-frontcountry"
+   },
+   "ill": {
+    "facts": [
+     [
+      "Reserveren",
+      "De helft van de plaatsen, de rest op volgorde van aankomst"
+     ],
+     [
+      "Camper",
+      "Weinig plaatsen voor grote campers"
+     ],
+     [
+      "Seizoen",
+      "Vanaf half juni tot begin oktober"
+     ]
+    ],
+    "url": "https://parks.canada.ca/pn-np/bc/glacier/activ/passez-stay/camping"
+   },
+   "snow": {
+    "facts": [
+     [
+      "Reserveren",
+      "Via Parks Canada, alleen voor campers en caravans met harde wanden"
+     ],
+     [
+      "Aansluitingen",
+      "Stroom beschikbaar"
+     ],
+     [
+      "Seizoen",
+      "Eind mei tot begin oktober"
+     ]
+    ],
+    "url": "https://parks.canada.ca/pn-np/bc/revelstoke/activ/passez-stay/camping"
+   },
+   "oka": {
+    "facts": [
+     [
+      "Reserveren",
+      "Tot drie maanden vooraf via BC Parks"
+     ],
+     [
+      "Let op",
+      "Controleer het kaartpunt van de noordelijke ingang"
+     ]
+    ],
+    "url": "https://bcparks.ca/okanagan-lake-park/"
+   },
+   "light": {
+    "facts": [
+     [
+      "Reserveren",
+      "In de zomer volledig via BC Parks"
+     ],
+     [
+      "Richtprijs per nacht",
+      "$35"
+     ],
+     [
+      "Voorzieningen",
+      "Warme douches en toiletten"
+     ],
+     [
+      "Let op",
+      "Opent in het voorjaar vaak als laatste, afhankelijk van sneeuw"
+     ]
+    ],
+    "url": "https://bcparks.ca/ec-manning-park/frontcountry-camping/"
+   }
   }
  },
  "geografie": [
