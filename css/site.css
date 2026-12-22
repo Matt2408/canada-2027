@@ -837,3 +837,4 @@ body.reading{overflow:auto;background:#081610;color:#eff8f2;scrollbar-color:#476
 .row .travel{color:#e2f6d2;font-weight:600}
 .back .row{cursor:default}
 #info .stayInfo .fileHead{margin-top:28px}
+#info .stayEdit textarea{display:block;width:100%;margin-top:7px;padding:10px;border:1px solid #b4eeca30;border-radius:12px;background:#071711;color:#f6faf3;font:400 16px/1.45 DM,sans-serif;resize:vertical}

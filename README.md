@@ -28,8 +28,8 @@ Gebruik GitHub Pages vanaf de hoofdmap van de goedgekeurde branch. Lokaal werkt 
 
 ## Gedeelde planning
 
-- Na inloggen met Google via Privé delen leden statussen, vervoerskeuzes, reisdatums, tijden en per verblijf de status, check-in, check-out, prijs en plaats. De gegevens staan in Firestore, niet in Git. Zonder inloggen blijft de site werken met de openbare gegevens en de keuzes op het apparaat.
-- Boekingsnummers, betaalstatus, voorwaarden, details, notities en het hoteladres gaan nooit online. `js/database.js` en `firestore.rules` laten alleen de genoemde velden toe.
+- Na inloggen met Google via Privé delen leden statussen, vervoerskeuzes, reisdatums, tijden, dagnotities, alle boekingsgegevens van verblijven en het hotelpunt. De gegevens staan in Firestore, niet in Git. Zonder inloggen blijft de site werken met de openbare gegevens en de keuzes op het apparaat.
+- Namen, woonadressen, geboortedatums en creditcardgegevens horen niet in de database. `js/database.js` houdt teksten tegen met een kaartnummer, IBAN, kaartcode of de naam of het e-mailadres van het ingelogde account. Andere namen en adressen herkent de site niet. `firestore.rules` weigert onbekende velden en lange cijferreeksen.
 - Een gekozen Excel- of JSON-bestand blijft lokaal, tot je in het menu kiest voor "Deel deze gegevens".
 - Toegang: voeg in Firebase in de verzameling `leden` een document toe met het Google-adres in kleine letters als document-ID. Zet die adressen nooit in Git.
 - Na een wijziging van `firestore.rules` plak je de inhoud opnieuw in Firebase bij Firestore, tabblad Regels. Dit gebeurt niet automatisch.

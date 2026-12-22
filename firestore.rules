@@ -12,6 +12,11 @@ service cloud.firestore {
       return !(veld in d) || (d[veld] is string && d[veld].matches(patroon));
     }
 
+    // Vrije tekst met een maximum. Een reeks van 13 of meer cijfers lijkt op een betaalkaart en wordt geweigerd.
+    function vrij(d, veld, lengte) {
+      return !(veld in d) || (d[veld] is string && d[veld].size() <= lengte && !d[veld].matches('(?s).*([0-9][ -]?){13}.*'));
+    }
+
     match /keuzes/{id} {
       function geldig(d) {
         return d.keys().hasOnly(['status', 'vervoer'])
@@ -24,25 +29,43 @@ service cloud.firestore {
 
     match /verblijven/{dag} {
       function geldig(d) {
-        return d.keys().hasOnly(['id', 'status', 'checkIn', 'checkOut', 'fee', 'site'])
+        return d.keys().hasOnly(['id', 'status', 'checkIn', 'checkOut', 'fee', 'site', 'ref', 'paid', 'deadline', 'cancel', 'info'])
           && tekst(d, 'id', '[A-Za-z0-9_-]{1,40}')
-          && tekst(d, 'status', '[^0-9@]{2,20}')
+          && vrij(d, 'status', 40)
           && tekst(d, 'checkIn', '[0-2][0-9]:[0-5][0-9]')
           && tekst(d, 'checkOut', '[0-2][0-9]:[0-5][0-9]')
           && tekst(d, 'fee', '[0-9]{1,5}(,[0-9]{2})?')
-          && tekst(d, 'site', '[A-Za-z0-9 .#-]{1,12}');
+          && vrij(d, 'site', 40)
+          && vrij(d, 'ref', 60)
+          && vrij(d, 'paid', 60)
+          && tekst(d, 'deadline', '[0-9]{4}-[0-9]{2}-[0-9]{2}')
+          && vrij(d, 'cancel', 2000)
+          && vrij(d, 'info', 2000);
       }
       allow read: if lid();
       allow create, update: if lid() && dag.matches('[0-9]{1,2}') && geldig(request.resource.data);
     }
 
+    // Hotel en eigen kaartpunten van verblijven.
+    match /punten/{id} {
+      function geldig(d) {
+        return d.keys().hasOnly(['name', 'pos'])
+          && d.name is string && vrij(d, 'name', 110)
+          && d.pos is list && d.pos.size() == 2 && d.pos[0] is number && d.pos[1] is number;
+      }
+      allow read, delete: if lid();
+      allow create, update: if lid() && id.matches('stay-[A-Za-z0-9_-]{1,40}') && geldig(request.resource.data);
+    }
+
     match /planning/{id} {
       function geldig(d) {
-        return d.keys().hasOnly(['start', 'version', 'times', 'statuses'])
+        return d.keys().hasOnly(['start', 'version', 'times', 'statuses', 'notes'])
           && d.start is string && d.start.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')
           && d.version is int
           && d.times is map && d.times.size() <= 250
-          && d.statuses is map && d.statuses.size() <= 250;
+          && d.statuses is map && d.statuses.size() <= 250
+          && d.notes is map && d.notes.size() <= 60
+          && !d.notes.values().join(' | ').matches('(?s).*([0-9][ -]?){13}.*');
       }
       allow read: if lid();
       allow create, update: if lid() && id == 'reis' && geldig(request.resource.data);

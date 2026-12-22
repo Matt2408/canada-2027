@@ -567,7 +567,7 @@ function databasePanel(){
  let html='<div class="overline">Samen plannen</div>';
  if(st==='aan')html+='<h3>Gedeelde planning actief</h3><p>Ingelogd als '+esc(db.email)+'. Statussen, vervoer en campinggegevens zijn voor jullie beiden gelijk.'+(db.unsaved?' Er wachten nog wijzigingen op verbinding.':'')+'</p>'+
   (shared.planning&&shared.planning.version!==trip.revision?'<p class="tripnotice">De gedeelde reisdatums horen bij een andere kaartversie. Laad het actuele werkboek en deel het opnieuw.</p>':'')+
-  (count?'<div class="tripnotice"><strong>Geladen bestand delen</strong><p>Online komen: de startdatum, '+Object.keys(count.planning.times).length+' tijden, '+Object.keys(count.planning.statuses).length+' activiteitstatussen en van '+Object.keys(count.stays).length+' verblijven de status, check-in, check-out, prijs en plaats. Dit vervangt de gedeelde waarden.</p><p>Boekingsnummers, betaalstatus, voorwaarden, details en notities blijven op dit apparaat.</p><button class="trackbtn" id="dbShare">Deel deze gegevens</button></div>':'')+button('dbOut','Uitloggen op dit apparaat');
+  (count?'<div class="tripnotice"><strong>Geladen bestand delen</strong><p>Online komen: de startdatum, '+Object.keys(count.planning.times).length+' tijden, '+Object.keys(count.planning.statuses).length+' activiteitstatussen, '+Object.keys(count.planning.notes).length+' dagnotities en de boekingen van '+Object.keys(count.stays).length+' verblijven. Dit vervangt de gedeelde waarden.</p><p>'+(count.held?'<b>'+count.held+(count.held===1?' waarde blijft':' waarden blijven')+' op dit apparaat</b>, omdat er mogelijk een naam, kaartnummer of ongeldige waarde in staat.':'Er zijn geen persoonlijke gegevens herkend.')+' Controleer vrije tekst zelf op namen en adressen.</p><button class="trackbtn" id="dbShare">Deel deze gegevens</button></div>':'')+button('dbOut','Uitloggen op dit apparaat');
  else if(st==='geen')html+='<h3>Nog geen toegang</h3><p>'+esc(db.message)+' Voeg '+esc(db.email)+' in Firebase toe aan de verzameling leden.</p>'+button('dbRetry','Opnieuw proberen')+button('dbOut','Uitloggen');
  else if(st==='laden')html+='<h3>Verbinden…</h3><p>De gedeelde planning wordt geladen.</p>';
  else html+='<h3>Plan met z’n tweeën</h3><p>'+(db.message?esc(db.message):'Log in om statussen, prijzen en reisdatums op al jullie apparaten te delen.')+'</p>'+(st==='fout'?button('dbRetry','Opnieuw proberen'):'<button class="projectlink" id="dbIn"'+(db.ready?'':' disabled')+'>Inloggen met Google</button>');
@@ -640,7 +640,7 @@ const levelOf=status=>['Definitief','Gekozen','Geboekt','Bevestigd'].includes(st
 const statusStore=storageScope+'statuses',ownStatus=Object.create(null);
 try{for(const [k,v] of Object.entries(JSON.parse(localStorage.getItem(statusStore)||'{}')))if(/^\d+_[\w-]+$/.test(k)&&modeChoices[v])ownStatus[k]=v}catch{}
 function setStatus(level,button){
- const id=button.dataset.id;ownStatus[routeKey(D,id)]=+level;db.choose(routeKey(D,id),{status:+level});
+ const id=button.dataset.id;ownStatus[routeKey(D,id)]=+level;db.choose('keuzes/'+routeKey(D,id),{status:+level});
  let saved=true;try{localStorage.setItem(statusStore,JSON.stringify(ownStatus))}catch{saved=false}
  ensureVisible(D,id);recalculate();F=id;alternatives=getDay(D).other.some(o=>o.id===id);updateUI(false);
  if(!saved)alert('De status blijft alleen bewaard zolang dit venster open is.')
@@ -1010,19 +1010,20 @@ function travelOf(a,n){
 }
 function setTravel(v,button){
  const key=routeKey(D,button.dataset.id);if(v)ownTravel[key]=v;else delete ownTravel[key];
- db.choose(key,{vervoer:v||null});
+ db.choose('keuzes/'+key,{vervoer:v||null});
  try{localStorage.setItem(travelStore,JSON.stringify(ownTravel))}catch{}
  updateUI(false)
 }
 // De database meldt gedeelde gegevens en vraagt bij de eerste koppeling om de keuzes van dit apparaat.
 function databaseData(kind,rows){
  if(kind==='eigen'){
+  if(rows==='punten')return {...bookPins};
   const out={};
   for(const [k,v] of Object.entries(ownStatus))(out[k]||={}).status=v;
   for(const [k,v] of Object.entries(ownTravel))(out[k]||={}).vervoer=v;
   return out
  }
- const before=JSON.stringify([ownStatus,ownTravel,shared]);
+ const now=()=>JSON.stringify([ownStatus,ownTravel,shared,bookPins]),before=now();
  if(kind==='leeg'){shared.planning=null;shared.stays={}}
  if(kind==='planning')shared.planning=rows;
  if(kind==='verblijven')shared.stays=rows;
@@ -1034,22 +1035,27 @@ function databaseData(kind,rows){
   fill(ownStatus,'status',v=>!!modeChoices[v]);fill(ownTravel,'vervoer',v=>['walk','camper'].includes(v));
   try{localStorage.setItem(statusStore,JSON.stringify(ownStatus));localStorage.setItem(travelStore,JSON.stringify(ownTravel))}catch{}
  }
- if(JSON.stringify([ownStatus,ownTravel,shared])===before)return;
+ if(kind==='punten'){
+  for(const k of Object.keys(bookPins))delete bookPins[k];
+  for(const k of Object.keys(rows).sort()){const v=rows[k];if(typeof v.name==='string'&&v.name.length<=110&&fixedPoint(v.pos))bookPins[k]={pos:v.pos,name:v.name}}
+  try{localStorage.setItem(spaceKey,JSON.stringify(bookPins))}catch{}
+ }
+ if(now()===before)return;
  composeVault();recalculate();updateUI(false)
 }
 function stayForm(s){
  if(db.state!=='aan'||run?.demo||!s.first||s.changed)return '';
  const row=stayRow(s.first,s.id)||{},now=row.status||s.status,booked=levelOf(now)===0;
  const field=(k,label,extra)=>'<label>'+label+'<input id="edit-'+k+'" value="'+esc(row[k]||'')+'" autocomplete="off" '+extra+'></label>';
- return '<details class="stayEdit edit5"><summary>Boeking bijwerken</summary><p>Deze gegevens zijn zichtbaar voor jullie beiden. Zet hier geen boekingsnummer of betaalgegevens.</p><div class="filterrow statuspick" role="group" aria-label="Status van dit verblijf">'+[['Open',!booked],['Geboekt',booked]].map(([v,on])=>'<button type="button" data-action="staystatus" data-val="'+v+'" aria-pressed="'+on+'">'+v+'</button>').join('')+'</div><div class="editGrid5">'+
- field('checkIn','Check-in','type="time"')+field('checkOut','Check-out','type="time"')+field('fee','Prijs in CAD','inputmode="decimal" placeholder="120,00" maxlength="8"')+field('site','Plaatsnummer','maxlength="12"')+'</div><div class="line tools4"><button data-action="savestay">Bewaar en deel</button></div><p role="status" id="shareMsg"></p></details>'
+ return '<details class="stayEdit edit5"><summary>Boeking bijwerken</summary><p>Deze gegevens zijn zichtbaar voor jullie beiden. Zet hier geen namen, adressen of creditcardgegevens.</p><div class="filterrow statuspick" role="group" aria-label="Status van dit verblijf">'+[['Open',!booked],['Geboekt',booked]].map(([v,on])=>'<button type="button" data-action="staystatus" data-val="'+v+'" aria-pressed="'+on+'">'+v+'</button>').join('')+'</div><div class="editGrid5">'+
+ field('checkIn','Check-in','type="time"')+field('checkOut','Check-out','type="time"')+field('fee','Prijs in CAD','inputmode="decimal" placeholder="120,00" maxlength="8"')+field('site','Plaatsnummer','maxlength="40"')+field('ref','Boekingsnummer','maxlength="60"')+field('paid','Betaalstatus','maxlength="60"')+field('deadline','Annuleren tot en met','type="date"')+'</div>'+[['cancel','Voorwaarden'],['info','Details']].map(([k,t])=>'<label>'+t+'<textarea id="edit-'+k+'" rows="3" maxlength="2000">'+esc(row[k]||'')+'</textarea></label>').join('')+'<div class="line tools4"><button data-action="savestay">Bewaar en deel</button></div><p role="status" id="shareMsg"></p></details>'
 }
 async function shareStay(){
  const s=selectedStay,row={status:document.querySelector('[data-action=staystatus][aria-pressed=true]')?.dataset.val||'Open'};
- for(const k of ['checkIn','checkOut','fee','site'])row[k]=$('#edit-'+k).value.trim();
+ for(const k of ['checkIn','checkOut','fee','site','ref','paid','deadline','cancel','info'])row[k]=$('#edit-'+k).value.trim();
  row.fee=row.fee.replace('.',',').replace(/,(\d)$/,',$10');
  const wrong=Object.keys(row).find(k=>row[k]&&!stayRules[k](row[k]));
- if(wrong){$('#shareMsg').textContent=wrong==='fee'?'Vul de prijs in als 120 of 120,50.':'Gebruik voor de plaats alleen letters, cijfers en spaties.';return}
+ if(wrong){$('#shareMsg').textContent=wrong==='fee'?'Vul de prijs in als 120 of 120,50.':'Niet bewaard. Bij '+({site:'Plaatsnummer',ref:'Boekingsnummer',paid:'Betaalstatus',cancel:'Voorwaarden',info:'Details'}[wrong]||'een van de velden')+' staat mogelijk een naam, e-mailadres of kaartnummer.';return}
  const own=fileVault?.stays?.[s.first];if(own?.id===s.id)Object.assign(own,row);
  db.saveStay(s.first,s.id,row).catch(()=>{if($('#shareMsg'))$('#shareMsg').textContent='Bewaren is niet gelukt.'});
  setTimeout(()=>{if(calendar.open&&selectedStay===s){openStay(s.id,s.first);if($('#shareNote'))$('#shareNote').textContent=navigator.onLine?'Bewaard.':'Bewaard op dit apparaat. Delen volgt bij verbinding.'}},150)
@@ -1661,7 +1667,7 @@ function openStay(id,day=D){
  '<div class="line tools4">'+(focus?'<button data-action="stayfocus" data-val="'+id+'">'+ico('fit')+' Op kaart</button>':'')+
  (mapArg(s)?'<a href="'+esc(mapLinkFor(s))+'"'+extAttrs+'>Google Maps ↗</a>':'')+'</div>'+
  campFacts(s)+reservationPanel5(s)+'<p id="shareNote" role="status"></p>'+stayForm(s)+
- (s.key?'<details class="stayEdit" '+(!s.pos?'open':'')+'><summary>'+(s.pos?'Kaartpunt aanpassen':'Locatie invullen')+'</summary><p>Plak de coördinaten van de ingang uit Google Maps. Dit wijzigt de aansluitende dagroutes op dit apparaat. Voor de wegberekening worden deze punten online gebruikt.</p>'+
+ (s.key?'<details class="stayEdit" '+(!s.pos?'open':'')+'><summary>'+(s.pos?'Kaartpunt aanpassen':'Locatie invullen')+'</summary><p>Plak de coördinaten van de ingang uit Google Maps. Dit wijzigt de aansluitende dagroutes. Ben je ingelogd, dan delen jullie dit punt. Voor de wegberekening worden deze punten online gebruikt.</p>'+
  (hotel?'<label>Hotelnaam<input maxlength="110" id="stayName" value="'+esc(s.name)+'"></label>':'')+
  '<label>Breedtegraad, lengtegraad<input id="stayGPS" autocomplete="off" placeholder="49.281, -123.118" value="'+esc(s.pos?.slice(0,2).join(', ')||'')+'"></label><div class="line tools4"><button data-action="savepos">Bewaar locatie</button>'+(s.local?'<button data-action="resetpos">Herstel bron</button>':'')+'</div><p role="status" id="stayMsg"></p></details>':'')+'</section>')
 }
@@ -1674,6 +1680,7 @@ function saveStay(reset=false){
   if(!name||pos.length!==2||!fixedPoint(pos)){$('#stayMsg').textContent='Controleer de naam en de twee coördinaten in West-Canada. Gebruik een punt als decimaalteken.';return}
   bookPins[s.key]={pos,name}
  }
+ db.choose('punten/'+s.key,reset?null:bookPins[s.key]);
  try{localStorage.setItem(spaceKey,JSON.stringify(bookPins))}catch{alert('De wijziging is alleen geldig zolang dit venster open blijft.')}
  calendar.close();F='';updateUI();if(!D)schedule()
 }

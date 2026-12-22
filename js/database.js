@@ -4,22 +4,31 @@ const config={
  apiKey:'AIzaSyBogJYaoN7DyiTn4bQXngsmIS-yisZeIpc',authDomain:'canada-2027-8635c.firebaseapp.com',projectId:'canada-2027-8635c',
  storageBucket:'canada-2027-8635c.firebasestorage.app',messagingSenderId:'70223970045',appId:'1:70223970045:web:debc6705f00daeb0de8894'
 };
+// Persoonlijke gegevens blijven op het apparaat: lange cijferreeksen (betaalkaart), IBAN, kaartcode en de eigen naam of het eigen adres van het account.
+let ownWords=[];
+export const personal=v=>/(\d[ -]?){13}/.test(v)||/\b[A-Z]{2}\d{2} ?[A-Z]{4} ?\d/.test(v)||/\bcv[cv]\b/i.test(v)||ownWords.some(w=>v.toLowerCase().includes(w));
+const text=max=>v=>v.length<=max&&!personal(v);
 const clock=/^([01]\d|2[0-3]):[0-5]\d$/;
 // Alleen deze velden gaan online. Een waarde die niet past, blijft op het apparaat. Dezelfde grenzen staan in firestore.rules.
 export const stayRules={
- status:v=>/^[A-Za-zÀ-ÿ ]{2,20}$/.test(v),checkIn:v=>clock.test(v),checkOut:v=>clock.test(v),
- fee:v=>/^\d{1,5}(,\d{2})?$/.test(v),site:v=>/^[A-Za-z0-9 .#-]{1,12}$/.test(v)
+ status:text(40),checkIn:v=>clock.test(v),checkOut:v=>clock.test(v),
+ fee:v=>/^\d{1,5}(,\d{2})?$/.test(v),site:text(40),
+ ref:text(60),paid:text(60),deadline:v=>/^\d{4}-\d{2}-\d{2}$/.test(v),cancel:text(2000),info:text(2000)
 };
 const activityStatuses=['Bevestigd','Optioneel','Afvaller','Idee','Definitief','Concept','Gekozen','Open'];
 export function shareable(v){
  const pick=(o,ok)=>Object.fromEntries(Object.entries(o||{}).filter(([k,x])=>ok(x,k)));
- const stays={};
- for(const [day,row] of Object.entries(v.stays||{}))stays[day]={id:row.id,...pick(row,(x,k)=>Object.hasOwn(stayRules,k)&&stayRules[k](x))};
- return {planning:{start:v.start,version:v.version,times:pick(v.times,x=>clock.test(x)),statuses:pick(v.statuses,x=>activityStatuses.includes(x))},stays}
+ const stays={},notes=pick(v.notes,text(3000));
+ let held=Object.keys(v.notes||{}).length-Object.keys(notes).length;
+ for(const [day,row] of Object.entries(v.stays||{})){
+  const fields=Object.fromEntries(Object.entries(row).filter(([k,x])=>Object.hasOwn(stayRules,k)&&x!==''));
+  stays[day]={id:row.id,...pick(fields,(x,k)=>stayRules[k](x))};held+=Object.keys(fields).length+1-Object.keys(stays[day]).length
+ }
+ return {planning:{start:v.start,version:v.version,times:pick(v.times,x=>clock.test(x)),statuses:pick(v.statuses,x=>activityStatuses.includes(x)),notes},stays,held}
 }
 export function createDatabase(scope,{data,state:notify}){
  const linkKey=scope+'db',queueKey=scope+'dbwacht';
- let sdk=null,loading=null,auth=null,store=null,user=null,state='uit',message='',stops=[],unsaved=false,queue={};
+ let sdk=null,loading=null,auth=null,store=null,user=null,state='uit',message='',stops=[],waiting={},queue={};
  const read=k=>{try{return localStorage.getItem(k)}catch{return null}},write=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}};
  try{queue=JSON.parse(read(queueKey)||'{}')}catch{}
  const set=(next,text='')=>{state=next;message=text;notify()};
@@ -29,44 +38,52 @@ export function createDatabase(scope,{data,state:notify}){
    sdk=m;const app=m.initializeApp(config);
    auth=m.getAuth(app);auth.languageCode='nl';
    try{store=m.initializeFirestore(app,{localCache:m.persistentLocalCache({tabManager:m.persistentMultipleTabManager()})})}catch{store=m.getFirestore(app)}
-   m.onAuthStateChanged(auth,u=>{user=u;if(u)listen();else{halt();set('uitgelogd')}})
+   m.onAuthStateChanged(auth,u=>{user=u;ownWords=[u?.email,...(u?.displayName||'').split(/\s+/).filter(w=>w.length>3)].filter(Boolean).map(w=>w.toLowerCase());if(u)listen();else{halt();set('uitgelogd')}})
   }).catch(()=>{loading=null;set('fout','De database kon niet laden. Controleer je verbinding.')})
  }
  function halt(){for(const stop of stops)stop();stops=[]}
  const failed=e=>{if(e?.code==='permission-denied'){halt();data('leeg',null);set('geen',explain(e))}else set('fout',explain(e))};
- function send(key,fields){
+ function send(path,fields){
+  const ref=sdk.doc(store,...path.split('/'));
+  if(!fields)return sdk.deleteDoc(ref).catch(failed);
   const values=Object.fromEntries(Object.entries(fields).map(([k,v])=>[k,v===null?sdk.deleteField():v]));
-  return sdk.setDoc(sdk.doc(store,'keuzes',key),values,{merge:true}).catch(failed)
+  return sdk.setDoc(ref,values,{merge:true}).catch(failed)
  }
  function listen(){
   halt();set('laden');
   const watch=(name,next)=>stops.push(sdk.onSnapshot(sdk.collection(store,name),{includeMetadataChanges:true},snap=>{
    const rows=Object.fromEntries(snap.docs.map(d=>[d.id,d.data()]));next(rows,snap)
   },failed));
-  watch('keuzes',(rows,snap)=>{
-   unsaved=snap.metadata.hasPendingWrites;
-   const first=read(linkKey)!=='1';
-   // Bij de eerste koppeling gelden de gedeelde keuzes. Alleen wat daar nog ontbreekt, komt van dit apparaat.
+  // Bij de eerste koppeling gelden de gedeelde waarden. Alleen wat daar nog ontbreekt, komt van dit apparaat.
+  const sync=name=>watch(name,(rows,snap)=>{
+   waiting[name]=snap.metadata.hasPendingWrites;
+   const linked=(read(linkKey)||'').split(','),first=!linked.includes(name);
    if(first&&snap.metadata.fromCache)return;
-   const todo=queue;queue={};write(queueKey,null);
+   const todo={};
+   for(const path of Object.keys(queue))if(path.startsWith(name+'/')){todo[path]=queue[path];delete queue[path]}
+   write(queueKey,Object.keys(queue).length?JSON.stringify(queue):null);
    if(first){
-    for(const [key,fields] of Object.entries(data('eigen')))for(const [k,v] of Object.entries(fields))if(rows[key]?.[k]===undefined&&todo[key]?.[k]===undefined)(todo[key]||={})[k]=v;
-    write(linkKey,'1')
+    for(const [key,fields] of Object.entries(data('eigen',name))){
+     const path=name+'/'+key;if(path in todo&&!todo[path])continue;
+     for(const [k,v] of Object.entries(fields))if(rows[key]?.[k]===undefined&&todo[path]?.[k]===undefined)(todo[path]||={})[k]=v
+    }
+    write(linkKey,linked.concat(name).join(','))
    }
    if(state!=='aan')set('aan');
-   if(Object.keys(todo).length){for(const [key,fields] of Object.entries(todo))send(key,fields);return}
-   data('keuzes',rows);notify()
+   if(Object.keys(todo).length){for(const [path,fields] of Object.entries(todo))send(path,fields);return}
+   data(name,rows);notify()
   });
+  sync('keuzes');sync('punten');
   watch('verblijven',rows=>data('verblijven',rows));
   watch('planning',rows=>data('planning',rows.reis||null))
  }
  return {
-  get state(){return state},get message(){return message},get email(){return user?.email||''},get unsaved(){return unsaved},get ready(){return !!sdk},
+  get state(){return state},get message(){return message},get email(){return user?.email||''},get unsaved(){return Object.values(waiting).some(Boolean)},get ready(){return !!sdk},
   load,
   resume(){if(read(linkKey)){set('laden');load()}},
   async login(){
    const provider=new sdk.GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});
-   try{write(linkKey,read(linkKey)||'nieuw');await sdk.signInWithPopup(auth,provider)}
+   try{write(linkKey,read(linkKey)||'gekoppeld');await sdk.signInWithPopup(auth,provider)}
    catch(e){write(linkKey,null);if(!/popup-closed|cancelled-popup/.test(e?.code||''))set('uitgelogd',explain(e))}
   },
   retry(){if(user)listen();else load()},
@@ -75,10 +92,11 @@ export function createDatabase(scope,{data,state:notify}){
    try{await sdk.signOut(auth);await sdk.terminate(store);await sdk.clearIndexedDbPersistence(store)}catch{}
    location.reload()
   },
-  choose(key,fields){
-   if(state==='aan'){send(key,fields);return}
+  // Zonder velden verdwijnt de gedeelde waarde.
+  choose(path,fields){
+   if(state==='aan'){send(path,fields);return}
    if(!read(linkKey))return;
-   queue[key]={...queue[key],...fields};write(queueKey,JSON.stringify(queue))
+   queue[path]=fields?{...queue[path],...fields}:null;write(queueKey,JSON.stringify(queue))
   },
   saveStay(day,id,row){
    const values={id};
