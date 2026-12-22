@@ -68,7 +68,8 @@ De kaart berekent de route met kaartpunten. Google Maps zoekt de plaatsnamen zel
 - **Toetsen:** D, C, I en N kiezen, Z maakt ongedaan, V schakelt Voorstellen, pijltjes gaan naar een andere dag.
 - **Lopen of camper:** op een dag met dezelfde camping lopen we binnen de ingestelde afstand (1, 2 of 3 km enkele reis, standaard 2). Daarboven gaat de camper mee. Per activiteit is dit zelf te kiezen.
 - **Onbereikbare stop:** de berekende route slaat alleen die stop over en toont een melding. De stop blijft in de Google Maps-link.
-- **Google Maps:** de knop volgt het gekozen filter en gebruikt plaatsnamen, geen coördinaten. De limiet is 9 tussenstops.
+- **Google Maps:** de knop volgt het gekozen filter en gebruikt plaatsnamen, geen coördinaten. De limiet is 9 tussenstops, of 3 in de browser van een telefoon zonder Maps-app. Gebruik altijd de gewone `https://www.google.com/maps/dir/?api=1`-link; de telefoon opent daarmee zelf de app. Eigen app-adressen zoals `comgooglemapsurl://` zijn weggehaald omdat de route met stops op de telefoon niet werkte. `mapLegs` geeft elk stuk als aparte link.
+- **Dagpaneel op de telefoon:** drie standen (`small`, gewoon, `expanded`). `pullStart`, `pullMove` en `pullEnd` laten het je vinger volgen. In de lijst scrol je gewoon; alleen bovenaan de lijst beweegt het paneel mee.
 - **Uber:** de knop op dag 1 stuurt het hoteladres pas naar Uber als je erop tikt.
 
 De belangrijkste functies in `js/kaart.js`: `statusItem` (status bepalen), `displayDay` (selectie per filter), `ideaRow` en `ideaMore` (voorstel tonen), `setStatus` en `undoStatus` (kiezen), `moveActivity` (andere dag), `dayFilters` (dagkiezer), `addHere` (plek op de kaart), `dayPlan` (volgorde en vervoer), `insertStop` (minste omweg), `skipUnreachable` (stop overslaan), `mapActions` (Google Maps-link), `databaseData` (gedeelde gegevens verwerken), `composeVault` (reisdatums samenstellen) en `openStay` (verblijf tonen en bewerken).

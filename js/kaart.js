@@ -1473,14 +1473,20 @@ function uberCard(p){
   '<a class="openlink" href="'+esc(uberLink(from,to))+'"'+extAttrs+'>Open Uber '+ico('out')+'</a>':
   '<button class="trackbtn" data-action="lodging" data-val="hotel">Vul het hoteladres in</button>')+'</div></div>'
 }
+// Reserve als de telefoon de hele route niet opent: elk stuk apart. De browser op een telefoon kent hooguit drie tussenstops.
+function mapLegs(m){
+ const seq=m.rows.filter((s,i,all)=>!i||mapArg(s)!==mapArg(all[i-1]));if(seq.length<3)return '';
+ return '<details class="maplegs"><summary>Route per stuk openen</summary>'+seq.slice(1).map((s,i)=>'<a class="openlink" href="'+esc(mapsDir([seq[i],s],m.mode))+'"'+extAttrs+'><span>'+esc(seq[i].name)+' → '+esc(s.name)+'</span>'+ico('out')+'</a>').join('')+'</details>'
+}
 function mapNote(p){
  const m=mapActions(p),via=m.rows.length-2,notes=[];
  if(m.unresolved)notes.push('De route gebruikt de bekende punten. Tik op de ontbrekende slaapplek om het adres aan te vullen.');
- if(via>9)notes.push('Controleer de route in Maps. Meer dan negen tussenstops.');
+ if(via>9)notes.push('Meer dan negen tussenstops. Open de route per stuk.');
+ else if(via>3)notes.push('Op een telefoon zonder de Maps-app werken hooguit drie tussenstops. Open de route dan per stuk.');
  if(m.modes.has('shuttle')||m.modes.has('boat'))notes.push('De oversteek of shuttle volgt de dienstregeling. Rijd alleen tot de opstapplaats.');
  else if(m.modes.has('walk')&&m.mode==='driving')notes.push('Ook de wandelstops staan in de link. Stap bij het wandelen in Maps over op lopen.');
- if(!notes.length)return '';
- return '<div class="mapHint5">'+ico('dir')+'<span><b>Google Maps</b> · '+notes.map(esc).join(' ')+'</span></div>'
+ const legs=p.demo?'':mapLegs(m);
+ return (notes.length?'<div class="mapHint5">'+ico('dir')+'<span><b>Google Maps</b> · '+notes.map(esc).join(' ')+'</span></div>':'')+legs
 }
 
 
@@ -2073,7 +2079,7 @@ document.addEventListener('keydown',e=>{
  if(D&&k==='ArrowLeft')actions.prev();if(D&&k==='ArrowRight')actions.next()
 });
 document.addEventListener('change',e=>{const k=e.target?.dataset?.time;if(k&&D){savePlanning('times',routeKey(D,k),e.target.value);toast('Tijd bewaard')}});
-const active=new Map();let start=null,suppressUntil=0,handleY=0,lastTap={at:0};
+const active=new Map();let start=null,suppressUntil=0,lastTap={at:0};
 function gesture(){
  let [p,q]=[...active.values()];if(!p)return;
  let mid=q?[(p[0]+q[0])/2,(p[1]+q[1])/2]:p;
@@ -2119,12 +2125,56 @@ if(!tiny)for(let t of [canvas,pins]){
  t.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-clamp(e.deltaY,-150,150)*.0035),[e.clientX,e.clientY])},{passive:false})
 }
 window.addEventListener('pointermove',move);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);
-$('#handle').addEventListener('pointerdown',e=>{handleY=e.clientY;e.currentTarget.setPointerCapture(e.pointerId)});
-$('#handle').addEventListener('pointerup',e=>{
- let changed=e.clientY-handleY;
- if(Math.abs(changed)<16)return;
- suppressUntil=performance.now()+300;
- sizeSheet(changed>0?(app.classList.contains('expanded')?'':'small'):(app.classList.contains('small')?'':'expanded'))
+// Het paneel volgt je vinger. Bij loslaten klikt het vast in een van de drie standen.
+const sheetModes=['small','','expanded'],sheetMode=()=>app.classList.contains('expanded')?'expanded':app.classList.contains('small')?'small':'';
+let pull=null;
+function sheetStops(){
+ const was=sheetMode(),set=mode=>{app.classList.remove('expanded','small');if(mode)app.classList.add(mode)};
+ const out=sheetModes.map(mode=>{set(mode);return [mode,$sheet.offsetHeight]});set(was);return out
+}
+function pullStart(y){
+ const height=$sheet.offsetHeight;app.classList.add('pulling');
+ pull={y,height,now:height,stops:sheetStops(),inset:parseFloat(getComputedStyle($sheet).paddingBottom)||0,last:[[performance.now(),y]]}
+}
+function pullMove(y){
+ if(!pull)return;const h=pull.stops.map(a=>a[1]);
+ pull.now=clamp(pull.height+pull.y-y,Math.min(...h),Math.max(...h));
+ $sheet.style.height=pull.now+'px';app.style.setProperty('--sheet',pull.now-pull.inset+'px');
+ pull.last=[...pull.last.filter(a=>performance.now()-a[0]<120),[performance.now(),y]]
+}
+function pullEnd(){
+ if(!pull)return;const {now,height,stops,last}=pull,[t,y]=last[0],[t2,y2]=last.at(-1),speed=performance.now()-t2<80&&t2>t?(y-y2)/(t2-t):0;pull=null;
+ const near=(list=stops)=>[...list].sort((a,b)=>Math.abs(a[1]-now)-Math.abs(b[1]-now))[0],moved=now-height;
+ // Een korte, vlotte veeg is genoeg voor de volgende stand. Langzaam slepen kiest de stand die het dichtst bij je vinger ligt.
+ const up=Math.abs(speed)>.2?speed>0:moved>0,further=stops.filter(a=>up?a[1]>height+3:a[1]<height-3);
+ let next=near();if((Math.abs(speed)>.2||Math.abs(moved)>50)&&further.length&&Math.abs(next[1]-height)<4)next=near(further);
+ if(Math.abs(now-height)>3)suppressUntil=performance.now()+300;
+ app.classList.remove('pulling');void $sheet.offsetHeight;
+ $sheet.style.height='';app.style.removeProperty('--sheet');sizeSheet(next[0])
+}
+const canPull=()=>!wide&&!tiny&&!!$('#handle').offsetHeight;
+let touch=null;
+$sheet.addEventListener('touchstart',e=>{
+ if(e.touches.length>1){if(pull)pullEnd();touch=null;return}
+ touch=canPull()&&!e.target.closest('input,textarea,select')?{x:e.touches[0].clientX,y:e.touches[0].clientY,list:$list.contains(e.target),on:false}:null
+},{passive:true});
+$sheet.addEventListener('touchmove',e=>{
+ if(!touch)return;const {clientX:x,clientY:y}=e.touches[0];
+ if(!touch.on){
+  const dx=x-touch.x,dy=y-touch.y;if(Math.max(Math.abs(dx),Math.abs(dy))<5)return;
+  // Zijwaarts is bladeren door foto's. In de lijst scrol je gewoon, behalve bovenaan omlaag of zolang het paneel nog omhoog kan.
+  if(Math.abs(dx)>Math.abs(dy)||!e.cancelable||touch.list&&($list.scrollTop>0||dy<0&&sheetMode()==='expanded')){touch=null;return}
+  touch.on=true;pullStart(touch.y)
+ }
+ e.preventDefault();pullMove(y)
+},{passive:false});
+for(const type of ['touchend','touchcancel'])$sheet.addEventListener(type,()=>{if(touch?.on)pullEnd();touch=null});
+// Met de muis sleep je aan het streepje.
+$('#handle').addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||e.button>0||!canPull())return;e.currentTarget.setPointerCapture(e.pointerId);pullStart(e.clientY)});
+$('#handle').addEventListener('pointermove',e=>{if(e.pointerType!=='touch')pullMove(e.clientY)});
+for(const type of ['pointerup','pointercancel'])$('#handle').addEventListener(type,e=>{
+ if(e.pointerType==='touch'||!pull)return;
+ if(Math.abs(pull.now-pull.height)>3)pullEnd();else{pull=null;app.classList.remove('pulling');$sheet.style.height='';app.style.removeProperty('--sheet')}
 });
 window.addEventListener('resize',()=>{cancelAnimationFrame(raf);requestAnimationFrame(resize)});
 window.addEventListener('hashchange',()=>{restoreSize();F='';if(tiny){wide=true;sortGuide();recalculate()}readHash();if(bookOpen)guideMap(0);else updateUI()});
@@ -2134,17 +2184,6 @@ recalculate();readHash();updateUI(false);resize();
 document.fonts.ready.then(()=>{resize();if(F&&!bookOpen)reveal()});
 
 
-function nativeMaps6(url,device){
- if(/iPhone|iPad|iPod/.test(device.userAgent)||(device.platform==='MacIntel'&&device.maxTouchPoints>1))return url.replace('https://','comgooglemapsurl://');
- if(/Android/i.test(device.userAgent))return 'intent://'+url.slice(8)+'#Intent;scheme=https;package=com.google.android.apps.maps;S.browser_fallback_url='+encodeURIComponent(url)+';end';
- return url
-}
-document.addEventListener('click',e=>{
- const link=e.target.closest('a[href]');
- if(!link?.href?.startsWith('https://www.google.com/maps/'))return;
- const target=nativeMaps6(link.href,navigator);
- if(target!==link.href){e.preventDefault();window.location.href=target}
-},true);
 // Pas nu verbinden: de kaart staat al in beeld.
 if(west)db.resume();else{db.load();$('#navprep').href=prepUrl()}
 if(west)loadGuide(code,['REISGIDS','INFO','FOTOS'],g=>{guide=g;sortGuide();recalculate();if(wanted)findWanted();updateUI(false)});
