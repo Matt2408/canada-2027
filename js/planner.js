@@ -359,11 +359,11 @@ function render(force=false){
  showMap();
  if(!force&&html===drawn&&$('#view').dataset.screen===screen+arg)return;
  // Foto's en stroken houden hun plek als alleen de keuze verandert.
- const keep=['.strip','.film','.gal'].map(q=>[q,$(q)?.scrollLeft||0,pick.shown]),same=$('#view').dataset.pick===pick.shown;
+ const had=!!$('.strip'),keep=['.strip','.film','.gal'].map(q=>[q,$(q)?.scrollLeft||0,pick.shown]),same=$('#view').dataset.pick===pick.shown;
  $('#view').innerHTML=drawn=html;$('#view').dataset.pick=pick.shown;
  for(const [q,x] of keep)if(x&&$(q)&&(q!=='.gal'||same))$(q).scrollLeft=x;
  if($('#view').dataset.screen===screen+arg)document.querySelectorAll('#view details').forEach((d,i)=>{if(openDetails[i]!==undefined)d.open=openDetails[i]});
- const fresh=$('#view').dataset.screen!==screen+arg;$('#view').dataset.screen=screen+arg;if(fresh&&screen==='kiezen')showStrip();
+ const fresh=$('#view').dataset.screen!==screen+arg;$('#view').dataset.screen=screen+arg;if(screen==='kiezen'&&(fresh||!had))showStrip();
  if(live&&$('#'+live)){$('#'+live).focus({preventScroll:true});$('#'+live).setSelectionRange(q,q)}
 }
 const brand='<svg viewBox="0 0 48 48" fill="currentColor"><path d="M24 1 19 11 14 8l2.8 15-7-7-1 4L1 18l3 9-3 2 14 10-1 4 9-2-1 6h4l-1-6 10 2-1.6-4L47 29l-3-2 3-9-8 2-1-4-7 7L34 8l-5 3Z"/></svg><span>ROADBOOK</span>';
@@ -619,7 +619,9 @@ async function lookUp(only){
   }catch{x.state='fout'}
   if(intake===box)showRow(x)
  }
- box.busy=false;if(intake===box&&$('#intake'))for(const x of intakeRows())showRow(x)
+ box.busy=false;if(intake!==box||!$('#intake'))return;
+ // Tijdens het zoeken kan er een regel bij zijn gekomen.
+ if(intakeRows().some(x=>x.state==='wacht'))return lookUp();for(const x of intakeRows())showRow(x)
 }
 const distance=(a,b)=>111.2*Math.hypot(a[0]-b[0],(a[1]-b[1])*Math.cos(a[0]*Math.PI/180));
 // Waar op de reis ligt deze regel? Bij een activiteit telt de overnachting van die dag.
