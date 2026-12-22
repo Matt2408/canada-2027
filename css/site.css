@@ -352,7 +352,7 @@ header nav{left:44%;gap:clamp(20px,2.1vw,36px)}
 #list .shortcuts{display:flex;gap:15px;flex-wrap:wrap;margin-top:8px}
 #list .shortcuts button,.trackbtn,.leg button{padding:6px 12px;border-radius:28px;border:1px solid #cef89642}
 .trackbtn{margin-top:8px}
-.tripnotice,.unhide,.dayextra,#gpxResult:not(:empty){font-size:13px;line-height:1.55;border-bottom:1px solid var(--rule);padding:11px 0;color:#d0dfd7}
+.tripnotice,.unhide,.dayextra{font-size:13px;line-height:1.55;border-bottom:1px solid var(--rule);padding:11px 0;color:#d0dfd7}
 .unhide{width:100%;color:#e2f6d2;text-align:left;gap:9px}
 .unhide svg{color:var(--lime);flex:none}
 .dayextra summary{font-weight:700;cursor:pointer;color:#f6faf8}
@@ -369,9 +369,6 @@ header nav{left:44%;gap:clamp(20px,2.1vw,36px)}
 #info .leg .line:first-child{justify-content:space-between}
 #info .leg .line:empty{display:none}
 #info .leg button{font-size:13px}
-#info #gpxFile{width:100%;padding:10px 2px;font-size:14px}
-#gpxFile::file-selector-button{border:0;border-radius:40px;padding:14px 18px;font:700 14px DM;color:#152008;background:var(--lime);cursor:pointer}
-#gpxApply{margin:15px 0}
 #layersInfo{position:absolute;bottom:calc(var(--foot) + var(--bt) + 2px);right:var(--edge);display:flex;align-items:flex-end;flex-wrap:wrap;justify-content:flex-end;gap:2px;z-index:3;max-width:65vw;font:400 11px/1.26 DM}
 #layersInfo span{color:white;background:#071713de;padding:2px 6px;border-radius:4px}
 #layersInfo a{text-decoration:underline;text-underline-offset:2px}
@@ -860,3 +857,61 @@ body.reading{overflow:auto;background:#081610;color:#eff8f2;scrollbar-color:#476
 h1.free{font-size:clamp(28px,4.4vw,92px);line-height:.95;transform:none}
 h1.free span{width:auto;overflow-wrap:anywhere;hyphens:auto;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 @media(max-width:760px){h1.free{font-size:clamp(25px,7.6vw,46px)}}
+
+/* Voorstellen op de kaart en kiezen */
+.lookrow{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin:9px -24px 0;padding:1px 24px 2px}
+.lookrow::-webkit-scrollbar{display:none}
+.lookrow button{flex:none;min-height:34px;padding:0 13px;border-radius:20px;border:1px solid #ffffff2b;font-size:13px;color:#d4e2d9}
+.lookrow button small{margin-left:6px;opacity:.75;font-size:11px}
+.lookrow button[aria-pressed=true]{background:#bbf53f24;border-color:var(--lime);color:#fff}
+#dayfilter{margin:12px -25px 0;padding:1px 25px 4px}#dayfilter:empty{display:none}
+#days .tally{color:#b9d79a;margin-top:2px}#days .tally:empty{display:none}
+.filterrow button{letter-spacing:-.01em}
+.ideas{border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:10px}
+.ideas h3,.planhead{font-size:13px;color:#bdd1c6;font-weight:700;margin:12px 0 4px}
+.ideas .none{padding:16px 0;color:#c6d6cc;font-size:14px}
+.idea5:before{display:none}
+.idea5 .row{min-height:88px;padding:9px 0;gap:13px}
+.idea5 .shot{position:relative;flex:none;width:86px;height:70px;border-radius:12px;overflow:hidden;display:grid;place-items:center;background:#16301f;color:var(--tone);border:1px solid #ffffff1c}
+.idea5 .shot svg{width:24px;height:24px}
+.idea5 .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.idea5.active .shot{border-color:var(--lime)}
+.idea5 .more{padding-left:0;padding-right:0}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:4px}.tags:empty{display:none}
+.tags i{font:700 10.5px/1.2 DM;padding:3px 7px;border-radius:20px;background:#ffffff14;color:#dbe7df}
+.tags .adv{color:#10200c;background:#cbd8cf}.tags .a0{background:var(--lime)}.tags .a1{background:#8fdcae}.tags .a3{background:#3a4a41;color:#dce6e0}.tags .kept{background:none;box-shadow:inset 0 0 0 1px #ffffff52}
+.picks{display:flex;gap:6px;margin:2px 0 12px}
+.picks button{flex:1;min-width:0;display:grid;justify-items:center;gap:1px;padding:8px 2px 7px;border-radius:14px;border:1px solid #ffffff2e;background:#06130f88;color:#e4eee8;text-align:center}
+.picks button svg{width:18px;height:18px;color:var(--lime);margin-bottom:2px}
+.picks b{font-size:13px;line-height:1.2}
+.picks small,#info .picks small{font-size:10.5px;line-height:1.2;color:#a9beb1;border:0;margin:0;padding:0}
+.picks [data-val=nee] svg{color:#ffb59a}
+.picks button:hover{border-color:var(--lime)}
+.picks button[aria-pressed=true]{background:var(--lime);border-color:var(--lime);color:#10200c}
+.picks button[aria-pressed=true] svg,.picks button[aria-pressed=true] small{color:#10200c}
+.quick5,.links5{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 12px}
+.quick5 .trackbtn,.links5 .trackbtn{margin:0;min-height:36px;padding:6px 11px;font-size:12.5px}
+.trackbtn:disabled{opacity:.35}
+.time5{cursor:pointer}.time5 input{border:0;background:none;color:#fff;font:700 13px DM;width:88px;min-height:24px;padding:0}
+.more h3{font-size:14px;color:#fff;margin:4px 0 3px}
+.more .watch{color:#ffd9a8}
+.gal{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 0 12px;border-radius:14px}
+.gal::-webkit-scrollbar{display:none}
+.gal figure{position:relative;flex:0 0 100%;margin:0;scroll-snap-align:start;border-radius:14px;overflow:hidden;background:#16301f;aspect-ratio:3/2}
+.gal figure:not(:only-child){flex-basis:92%}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;display:flex;gap:8px;padding:20px 10px 7px;font-size:10.5px;line-height:1.3;color:#e6efe9;background:linear-gradient(transparent,#03100cd9)}
+.gal figcaption a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#toast{position:fixed;z-index:20;left:50%;bottom:calc(22px + var(--bt));transform:translate(-50%,24px);opacity:0;pointer-events:none;display:flex;align-items:center;gap:14px;max-width:calc(100vw - 28px);padding:11px 18px;border-radius:30px;background:#f3f8ef;color:#10200c;font:700 14px/1.3 DM;box-shadow:0 12px 34px #0009;transition:.2s}
+#toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#toast button{flex:none;color:#2c6a1c;text-decoration:underline;text-underline-offset:3px;min-height:26px}
+/* Kleine kaart onderaan Snel kiezen */
+#app.tiny header,#app.tiny #sheet,#app.tiny #intro,#app.tiny #controls,#app.tiny #key,#app.tiny .compass,#app.tiny .photo,#app.tiny .shade,#app.tiny #stages,#app.tiny~#toast{display:none!important}
+#app.tiny #layersInfo{bottom:3px!important;right:4px!important}
+@media(max-width:760px){.lookrow{margin:8px -18px 0;padding:1px 18px 2px}.filterrow button{font-size:12.5px;gap:4px;padding:0 2px}.idea5 .more{padding-left:0}}
+/* Vier knoppen naast elkaar: elk krijgt de breedte van zijn eigen tekst. */
+.filterrow button{white-space:nowrap}.filterrow:has(button:nth-child(4)) button{flex:1 1 auto}
+@media(max-width:760px){
+ /* Bij Voorstellen telt de lijst. De overnachting staat er zodra je het venster groter maakt. */
+ #app:not(.expanded):has(#filters button:nth-child(4)[aria-pressed=true]) :is(.nightSummary,.sleepPath,.status4){display:none}
+}

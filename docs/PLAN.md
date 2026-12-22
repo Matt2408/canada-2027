@@ -19,7 +19,8 @@ Begin iedere projectchat op de nieuwste `main`. Lees eerst [AGENTS.md](../AGENTS
 | 3 | Gedeelde planning met Google-login | Live. Inloggen en delen werken volgens de eigenaar; het echte Excel-bestand is nog niet getest. |
 | 4 | Voorbereiden op de site zelf | Live. Vervangen door fase 5. |
 | 5 | Eigen voorbereidingssite voor elke reis, ter vervanging van Excel | Live. Werkt volledig zodra de eigenaar `firestore.rules` heeft gepubliceerd. |
-| 6 | AllTrails zonder handwerk | Gepland |
+| 6 | AllTrails zonder handwerk | Vervallen. De eigenaar regelt wandelsporen buiten de site. |
+| 7 | Kiezen op de routekaart, Snel kiezen per dag met foto's, nieuwe reis uit Excel, tekst plakken | Klaar voor controle door de eigenaar |
 
 ## Wat je ingelogd kunt
 
@@ -28,32 +29,40 @@ Alles staat op `voorbereiden.html`. Zonder inloggen is daar niets te zien. Wijzi
 - **Overzicht:** aftellen, voortgang en wat nu te doen is, op datum
 - **Dagen:** naam van de dag, activiteiten met status en tijd, notitie en overnachting
 - **Verblijven:** te boeken, aangevraagd of geboekt, alle boekingsgegevens, advies per camping en een eigen top drie van plekken
-- **Snel kiezen:** één idee tegelijk, met Ja, Misschien of Nee. Eerst de must do's, dan de aanraders en daarna wat optioneel is. Ja zet het idee als concept op de kaart. Afgeraden ideeën leg je in één keer weg.
+- **Snel kiezen:** per dag alle aanraders naast elkaar, met foto's, wat je ziet, waarom wel of niet, kosten, omweg en links. Bovenaan staat een strook met alle dagen, onderaan de routekaart van die dag. Kies Nee, Idee, Concept of Definitief en je gaat door naar de volgende.
+- **Grabbelbak:** alles op Idee bij elkaar. Maak die leeg vóór vertrek, zodat er alleen Definitief en Concept overblijft.
 - **Activiteiten:** 349 ideeën uit de reisgids, met per idee een advies, waarom het bijzonder is en waar je op let. Filteren op advies, Wow, Hidden gem, Voor kinderen, Bij regen, Met de buggy en Tot 45 minuten. Met één tik in de planning zetten, wegleggen met "Niet voor ons", of zelf iets toevoegen
+- **Tekst plakken:** plak een reisverslag van een website die kopiëren toestaat. De site herkent slaapplekken en activiteiten, zoekt ze op en laat je alles nakijken voordat er iets wordt bewaard.
 - **Taken:** eigen lijsten en voorstellen uit het boekingsplan
 - **Kosten:** soorten, twee valuta, wisselkoers en budget
 - **Instellingen:** naam, startdatum, valuta, lijsten, reservekopie, Excel eenmalig overzetten en nieuwe reizen
-- **Nieuwe reis:** naam, bestemming en startdatum. Daarna voeg je overnachtingen toe en maakt de site zelf de dagen, de route en de kaart. Andere volgorde of meer nachten: activiteiten, tijden en notities schuiven mee.
+- **Nieuwe reis:** uit een Excel-bestand of leeg. Leeg vraagt alleen naam, bestemming en startdatum. Daarna voeg je overnachtingen toe en maakt de site zelf de dagen, de route en de kaart. Andere volgorde of meer nachten: activiteiten, tijden en notities schuiven mee.
+
+Op de routekaart kun je ingelogd bijna hetzelfde:
+
+- De vierde kolom **Voorstellen** toont alles waar nog geen keuze over is, met foto, uitleg en de afstand tot de route. Filteren kan op Must do, Aanrader, Wandeling, Uitzicht en meer.
+- Status met één tik, met **Ongedaan maken**. Ook een dag eerder of later zetten, een tijd invullen of een plek toevoegen door lang op de kaart te drukken.
+- De dagkiezer filtert op Nog kiezen, Must do open, Met ideeën, Nog leeg, Rijdagen en Op één plek.
 
 ## Wat nog ontbreekt
 
 - Bij West-Canada zijn de volgorde van de dagen en het aantal nachten vast. Dat blijft een aanpassing in `data/route.json` met een nieuwe `revision`. Een andere camping op dezelfde nachten kiezen kan wel.
 - Er is geen automatische back-up van Firestore. Download af en toe zelf een reservekopie bij Instellingen.
 - Iedereen in de ledenlijst ziet alle reizen. Toegang per reis bestaat niet.
-- Een nieuwe reis heeft geen reisgids met voorstellen, alleen eigen ideeën.
+- Een nieuwe reis heeft geen reisgids met voorstellen, alleen eigen ideeën en wat je uit Excel of tekst haalt.
+- Tekst plakken werkt met vaste herkenning, zonder AI-dienst. Losse namen zonder soortwoord, zoals alleen "Bryggen" midden in een zin, mist de site. Die voeg je op het nakijkscherm zelf toe.
 - Bijhouden wie wat heeft gewijzigd
 
 De route in `data/route.json` blijft de openbare basis van West-Canada, zodat de kaart zonder inloggen blijft werken. Andere reizen staan alleen in Firestore.
-
-## Fase 6: AllTrails
-
-De gebruiker plakt alleen de link van een wandeling. De wandellijn komt waar mogelijk uit OpenStreetMap. GPX toevoegen blijft mogelijk.
 
 ## Besluiten van de eigenaar
 
 - Alles van route, campings en boekingen mag in de database. Naam, adres en creditcardgegevens niet.
 - Google Maps gebruikt plaatsnamen, geen coördinaten, zodat stops onderweg herkenbaar en makkelijk te verwijderen zijn.
 - De Google Maps-knop volgt het gekozen filter.
+- De vier kolommen: Voorstellen (nog geen keuze), Idee (grabbelbak), Concept (back-up, als het uitkomt) en Definitief (moeten we doen). Vóór vertrek gaat elk idee naar een van de andere twee of weg.
+- De routekaart is de plek om te kiezen of iets op de route past. Bij een voorstel staat genoeg om direct te kiezen, zonder zelf te zoeken.
+- GPX en AllTrails zijn van de site gehaald.
 - Op dag 1 gaan we met Uber naar het hotel.
 - Naar een activiteit rijden we met de camper, daar parkeren we en wandelen we. Alleen wat dichtbij is, lopen we vanaf de camping.
 - Voorbereiden kan alleen na inloggen en werkt voor elke reis op dezelfde manier. De site vervangt het Excel-bestand.
@@ -80,6 +89,7 @@ Controleer bij de beheerder of een vaste openingsdag, een voortschrijdend venste
 - Parkeren met de camper bij de Inner Harbour in Victoria (dag 4)
 - Lengte van de camper. Honeymoon Lake past het best bij hooguit ongeveer 8,2 m.
 - Safari op iPhone: inloggen en delen, ook op de voorbereidingssite
+- Een nieuwe reis uit het eigen Excel-voorbeeld van de eigenaar. Getest met twee fictieve bestanden: het lege voorbeeld van de site en de kolommen van het bestaande werkboek. Andere kolommen meldt de site.
 - Het echte Excel-bestand overzetten. De site toont vooraf de verschillen en wat niet te lezen is, en leest daarna de database terug. Getest met fictieve bestanden.
 - Controleer de openingsmomenten per park opnieuw bij de beheerder. De eerdere lijst was deels gebaseerd op zoekresultaten. Neem geen algemene termijn over zonder de parkregels te controleren.
 - Bow Valley Parkway (dag 23): in 2026 was het deel tussen Banff en Johnston Canyon van mei tot eind juni en in september dicht voor auto's. Rijd naar de camping via Castle Junction en controleer de regels voor 2027.

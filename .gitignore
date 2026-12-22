@@ -16,6 +16,8 @@
 !/js/voorbereiden.js
 !/js/iconen.js
 !/js/reis.js
+!/js/gids.js
+!/js/inlezen.js
 !/js/planner.js
 !/css/planner.css
 !/voorbereiden.html
@@ -31,4 +33,6 @@
 !/docs/reizen/*/BOEKINGSPLAN.md
 !/docs/reizen/*/CAMPINGKEUZES.md
 !/docs/reizen/*/REISGIDS.md
+!/docs/reizen/*/INFO.md
+!/docs/reizen/*/FOTOS.md
 !/tools/reisbronnen.py

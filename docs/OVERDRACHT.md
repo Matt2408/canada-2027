@@ -12,7 +12,7 @@ De gegevens staan op drie plekken:
 |---|---|---|
 | Git (`data/`) | Route, stops, kaartpunten, algemene campinginformatie | Iedereen |
 | Firestore | Alle voorbereiding: statussen, vervoer, reisdatums, tijden, notities, boekingen, activiteiten, taken, kosten, instellingen en andere reizen | Alleen leden, na inloggen |
-| Het apparaat | Filter, instellingen, GPX-sporen, kopie van de keuzes | Alleen die browser |
+| Het apparaat | Filter, instellingen, kopie van de keuzes | Alleen die browser |
 
 Zonder inloggen toont de kaart van West-Canada de openbare gegevens en de keuzes op het apparaat. Voorbereiden en andere reizen vragen altijd een login.
 
@@ -31,6 +31,8 @@ De kaart berekent de route met kaartpunten. Google Maps zoekt de plaatsnamen zel
 | `js/database.js` | Inloggen, synchroniseren, veldregels en het tegenhouden van persoonlijke gegevens |
 | `voorbereiden.html`, `js/planner.js`, `css/planner.css` | De voorbereidingssite met alle schermen, vensters en opslag per veld |
 | `js/voorbereiden.js` | Gedeeld door kaart en voorbereiding: activiteit en dagnotitie bewerken, plaats zoeken |
+| `js/gids.js` | Gedeeld door kaart en voorbereiding: reisgids laden, advies, feiten, foto's, uitleg, links en het bewaren van een keuze (`decide`) |
+| `js/inlezen.js` | Nieuwe reis uit Excel (`readTrip`), plekken uit geplakte tekst (`parseText`) en het lege voorbeeld (`emptyBook`). Alleen lezen, geen opslag. |
 | `js/reis.js` | Gedeelde rekenregels: reiscode, reis opbouwen uit overnachtingen, dagen verschuiven, gidstabellen lezen |
 | `js/iconen.js` | Alle iconen |
 | `js/firebase.js` | Gebundelde Firebase SDK. Niet met de hand wijzigen. |
@@ -57,14 +59,17 @@ De kaart berekent de route met kaartpunten. Google Maps zoekt de plaatsnamen zel
 
 ## Gedrag van de planning
 
-- **Status:** elke activiteit is Definitief, Concept of Idee. De filters lopen op: Definitief, daarna ook Concept, daarna alles. In het werkboek tellen Bevestigd als Definitief en Optioneel als Concept. Afvaller blijft verborgen tenzij een eigen status voor die dag en stop voorrang krijgt.
+- **Status:** elke activiteit is Voorstel, Idee, Concept of Definitief. Een voorstel is een stop met de bronstatus Idee zonder eigen keuze, of een idee uit de reisgids waar nog niets mee is gedaan. `tierOf` bepaalt dit. De filters lopen op: Definitief, daarna ook Concept, daarna ook Idee. **Voorstellen** toont de route van Definitief en Concept met de voorstellen en ideeën ernaast. Andere reizen hebben geen gids en dus drie filters. In het werkboek tellen Bevestigd als Definitief en Optioneel als Concept. Afvaller blijft verborgen tenzij een eigen status voor die dag en stop voorrang krijgt.
 - **Alternatieven:** met de status Idee staan ze buiten de route. Op Concept of Definitief komen ze op de plek met de minste omweg.
+- **Voorstellen op de kaart:** staan los van de route. Tik je er een aan, dan loopt een witte stippellijn naar het dichtstbijzijnde punt van de route. Een keuze gaat door naar het volgende voorstel.
+- **Snel wijzigen (ingelogd):** status, dag eerder of later, tijd en ongedaan maken staan bij de activiteit zelf. Lang drukken of rechts klikken op de kaart voegt daar iets toe.
+- **Toetsen:** D, C, I en N kiezen, Z maakt ongedaan, V schakelt Voorstellen, pijltjes gaan naar een andere dag.
 - **Lopen of camper:** op een dag met dezelfde camping lopen we binnen de ingestelde afstand (1, 2 of 3 km enkele reis, standaard 2). Daarboven gaat de camper mee. Per activiteit is dit zelf te kiezen.
 - **Onbereikbare stop:** de berekende route slaat alleen die stop over en toont een melding. De stop blijft in de Google Maps-link.
 - **Google Maps:** de knop volgt het gekozen filter en gebruikt plaatsnamen, geen coördinaten. De limiet is 9 tussenstops.
 - **Uber:** de knop op dag 1 stuurt het hoteladres pas naar Uber als je erop tikt.
 
-De belangrijkste functies in `js/kaart.js`: `statusItem` (status bepalen), `displayDay` (selectie per filter), `dayPlan` (volgorde en vervoer), `insertStop` (minste omweg), `skipUnreachable` (stop overslaan), `mapActions` (Google Maps-link), `databaseData` (gedeelde gegevens verwerken), `composeVault` (reisdatums samenstellen) en `openStay` (verblijf tonen en bewerken).
+De belangrijkste functies in `js/kaart.js`: `statusItem` (status bepalen), `displayDay` (selectie per filter), `ideaRow` en `ideaMore` (voorstel tonen), `setStatus` en `undoStatus` (kiezen), `moveActivity` (andere dag), `dayFilters` (dagkiezer), `addHere` (plek op de kaart), `dayPlan` (volgorde en vervoer), `insertStop` (minste omweg), `skipUnreachable` (stop overslaan), `mapActions` (Google Maps-link), `databaseData` (gedeelde gegevens verwerken), `composeVault` (reisdatums samenstellen) en `openStay` (verblijf tonen en bewerken).
 
 ## Back-end: Firebase
 
@@ -75,7 +80,7 @@ Het project heet `canada-2027-8635c`. We gebruiken Firestore en inloggen met Goo
 | `leden` | Google-adres in kleine letters | Bepaalt wie toegang heeft, tot alle reizen. Alleen te beheren in Firebase. |
 | `reizen` | Reiscode | Instellingen: `naam`, `plaats`, `pos`, `valuta`, `koers` (1 euro in de reisvaluta), `budget` (euro), `soorten`, `groepen`, `vervoer` (`camper` of `auto`), `archief` |
 | `keuzes` | `<dag>_<stop-ID>` | `status` (0 Definitief, 1 Concept, 2 Idee), `vervoer` (`walk` of `camper`) |
-| `keuzes` | `<dag>_gids-<bron>` | Idee uit de reisgids op Misschien: `status` 2. Een keuze mag leeg worden, maar bij West-Canada niet verdwijnen. |
+| `keuzes` | `<dag>_gids-<bron>` | Idee uit de reisgids met de keuze Idee: `status` 2. Een keuze mag leeg worden, maar bij West-Canada niet verdwijnen. |
 | `verblijven` | West-Canada: eerste dag. Andere reis: ID van de plek | `id`, `status`, `checkIn`, `checkOut`, `fee`, `site`, `ref`, `paid`, `deadline`, `cancel`, `info`, `opent` (reserveren vanaf) |
 | `punten` | `stay-<stop-ID>` | `name`, `pos`, `zoek`: hotel, andere camping of aangepast kaartpunt |
 | `planning` | `reis` | `start`, `version`, `times`, `statuses`, `notes` |
@@ -94,7 +99,11 @@ Het project heet `canada-2027-8635c`. We gebruiken Firestore en inloggen met Goo
 
 **Voorbereiden.** `mergeActivities` legt de eigen activiteiten en aanpassingen over de dagen. De bron verandert niet. Een eigen of verplaatste activiteit komt op de plek met de minste omweg. Openingsdagen van reserveringen staan in `gids.reserveren` in `data/kaart.json` (`opent`: vaste dag, `vooraf`: maanden vóór aankomst). Het scherm toont ze als "nog nakijken" tot iemand bij het verblijf zelf een datum invult. Alleen de status Geboekt of Bevestigd telt als geboekt; Gekozen niet. Velden bewaren zodra je ze verlaat. Komen er intussen gegevens binnen, dan wacht het scherm tot je klaar bent met typen.
 
-**Snel kiezen.** Het scherm `#kiezen`, of `#kiezen/<dag>` voor één dag, toont alles waar nog een keuze nodig is (`undecided`): ideeën uit de gids en stops op de vaste route die nog Idee zijn. Bij een idee maakt Ja een activiteit met een vaste code, zodat twee telefoons samen één activiteit maken. Zonder `pos` opent het formulier. Bij een routestop zet Ja de status op Concept en verbergt Nee de stop. Ongedaan maken werkt tot je het scherm verlaat. De volgorde is het `advies` en daarna de dag.
+**Snel kiezen.** Het scherm `#kiezen` opent de eerste dag waar nog een aanrader wacht, `#kiezen/<dag>` één dag en `#kiezen/ideeen` de grabbelbak. `choicesOn` geeft alles van een dag: ideeën uit de gids en stops op de vaste route. Eerst staan er alleen Must do's en Aanraders; de rest komt erbij met één tik. De keuze loopt via `decide` in `js/gids.js`, net als op de kaart. Definitief en Concept maken een activiteit met een vaste code, zodat twee telefoons samen één activiteit maken. Zonder `pos` opent het formulier. Bij een routestop wijzigt alleen de status en verbergt Nee de stop. Ongedaan maken werkt tot je het scherm verlaat.
+
+**Het kaartje onder Snel kiezen** is `index.html?klein=1` in een frame (`#daymap`). In die stand toont `js/kaart.js` alleen de kaart (`tiny`). Een tik op een punt stuurt `{kies: <id>}` naar het venster erboven. Bij het wisselen van dag krijgt het frame een volledig adres; een los `#`-deel zou bij de voorbereiding zelf horen.
+
+**Inlezen.** Excel en geplakte tekst komen uit op hetzelfde nakijkscherm (`openIntake`, `showIntake`). Daar zoekt de site elke plaats op, hooguit één per seconde: eerst rond de overnachting van die dag, dan verder weg. Ligt de vondst meer dan 400 km van de vorige plek, dan staat dat erbij. Zelf een andere naam of een Google Maps-link invullen kan per regel. Pas `saveIntake` bewaart. Een activiteit zonder plaats wordt niet bewaard, een overnachting wel. Bij West-Canada komen slaapplekken bij Plekken vergelijken (`opties`), bij andere reizen achteraan als overnachting (`plekken`). Een tekst waarin mogelijk een naam of kaartnummer staat, blijft weg.
 
 **Plaats zoeken.** De site zoekt eerst rond de route van de gekozen dag en de dag ervoor (`dayBox`). Veel namen, zoals Beaver Lake, komen in Canada vaker voor. Zonder treffer in de buurt zoekt ze vanzelf verder. Met **Zoek verder weg** kan dat ook zelf.
 
@@ -120,7 +129,22 @@ export {initializeFirestore,getFirestore,persistentLocalCache,persistentMultiple
 npx esbuild entry.js --bundle --minify --format=esm --target=es2022,safari16 --legal-comments=none --outfile=firebase.js
 ```
 
+## Een nieuwe reis uit Excel
+
+Bij **Nieuwe reis** kies je een Excel-bestand of download je een leeg voorbeeld. `readTrip` zoekt de tabbladen en kolommen op naam en valt terug op de vaste plekken van het bestaande werkboek (zie hieronder). Verplicht is alleen een tabblad Verblijven of Activiteiten.
+
+| Tabblad | Kolommen die de site kent |
+|---|---|
+| Reis (mag ontbreken) | Naam, Bestemming, Startdatum, Valuta, in A met de waarde in B |
+| Verblijven | Dag of datum, Tot dag of Nachten, Naam, Soort, Plaats, Link, Notitie en de boekingsvelden |
+| Activiteiten | Dag of datum, Naam, Soort, Status, Tijd, Duur, Plaats, Link, Notitie |
+| Dagen (mag ontbreken) | Dag, Titel, Notitie |
+
+`Tot dag` is de vertrekdag. Sluit elke rij pas een dag later aan, dan leest de site hem als laatste nacht. Een gat in de nachten wordt een overnachting "Nog te kiezen". Een regel met de status Afvaller gaat niet mee. In de kolom Plaats mag een plaatsnaam, een Google Maps-link of `breedte,lengte` staan. Kolommen en tabbladen die de site niet kent, staan op het nakijkscherm. Een bestaande reis buiten West-Canada kan bij Instellingen ook uit Excel worden aangevuld.
+
 ## Excel en privé-JSON
+
+Dit deel gaat over het werkboek van West-Canada.
 
 Het werkboek dient om gegevens één keer over te zetten en als reservekopie. De site leest het in de browser. Er gaat pas iets online na een klik op "Deel deze gegevens". Dat vervangt de gedeelde waarden. Zolang een bestand geladen is, gaan de waarden uit dat bestand op dat scherm voor.
 
@@ -170,13 +194,22 @@ Bij een activiteit is `kenmerk` optioneel, met komma's ertussen: `Wow`, `Hidden 
 
 Afstanden in km en duur in minuten zijn optioneel. Ontbrekende getallen worden `null`. De controle zoekt naar dubbele sleutels, ontbrekende dagen, onbekende locaties en enkele patronen van privégegevens. Lees ook vrije tekst, titels en de diff handmatig. Kopieer geen originele HTML, scripts, bijlagen of voorbeeldmails naar de openbare site. Geef tabelinhoud als tekst weer.
 
+Twee tabellen zijn extra en mogen ontbreken. Beide horen via `bron` bij een regel uit de reisgids.
+
+| Bestand | Kolommen | Inhoud |
+|---|---|---|
+| `INFO.md` | `bron zien keuze kosten omweg lopen links` | Wat je ziet, waarom wel of niet, kosten, extra rijminuten of loopafstand vanaf de route, en links als `naam=adres` |
+| `FOTOS.md` | `bron bestand maker licentie` | Hooguit vier foto's per idee van Wikimedia Commons. `bestand` is het pad op Commons. |
+
+Neem alleen foto's met een open licentie en bekijk ze zelf: een bestandsnaam zegt niet altijd wat er te zien is. De maker en de licentie staan bij de foto op de site. Een foto die niet meer bestaat, verdwijnt vanzelf uit beeld.
+
 ### Hoe de site de tabellen gebruikt
 
-`js/planner.js` haalt de drie bestanden van West-Canada op en `readTables` leest de rijen. Vaste taak-ID's (`advies-…`, `gids-…`) en het veld `bron` voorkomen dubbele voorstellen. De filterknoppen (`traits`) lezen `kenmerk`, `hulpmiddel` en `minuten`. Meer knoppen tegelijk maken de lijst korter. Bij stops van de vaste route hoort de gidsregel met dezelfde `sourceId`. Een weggelegd idee telt nergens meer mee en is te vinden onder Weggelegd, ook voor de ander. Een volgende reis kan ook zonder tabellen. Wil je er wel een gids bij, breid dan het laden in `js/planner.js` uit met de map van die reiscode.
+`loadGuide` in `js/gids.js` haalt de bestanden van West-Canada op en `readTables` leest de rijen. Ook de kaart gebruikt ze. Vaste taak-ID's (`advies-…`, `gids-…`) en het veld `bron` voorkomen dubbele voorstellen. De filterknoppen (`traits`) lezen `kenmerk`, `hulpmiddel` en `minuten`. Meer knoppen tegelijk maken de lijst korter. Bij stops van de vaste route hoort de gidsregel met dezelfde `sourceId`. Een weggelegd idee telt nergens meer mee en is te vinden onder Weggelegd, ook voor de ander. Een volgende reis kan ook zonder tabellen. Wil je er wel een gids bij, breid dan `loadGuide` en de aanroepen in `js/planner.js` en `js/kaart.js` uit met de map van die reiscode.
 
 ## Opslag op het apparaat
 
-Alle sleutels in `localStorage` beginnen met `roadbook:<pad>:`. Bij een andere reis dan West-Canada komt daar de reiscode achter. Daarna volgt `statuses`, `travel`, `addresses` (hotel en kaartpunten), `filter`, `roadopts`, `tracks.1` (GPX), `geo-4-…` (berekende routes), `db` (welke verzamelingen gekoppeld zijn) en `dbwacht` (wachtende wijzigingen). **GPX-sporen, filter en route-instellingen worden niet gedeeld.**
+Alle sleutels in `localStorage` beginnen met `roadbook:<pad>:`. Bij een andere reis dan West-Canada komt daar de reiscode achter. Daarna volgt `statuses`, `travel`, `addresses` (hotel en kaartpunten), `filter`, `roadopts`, `geo-4-…` (berekende routes), `db` (welke verzamelingen gekoppeld zijn) en `dbwacht` (wachtende wijzigingen). **Het filter en de route-instellingen worden niet gedeeld.**
 
 ## Bij een routewijziging
 
@@ -189,6 +222,7 @@ Houd de stop-ID’s stabiel. Bij een andere volgorde, overnachting of stop-ID mo
 | `routing.openstreetmap.de` | Routes en afstanden, hooguit één aanvraag per seconde | Kaartpunten, ook van een ingevuld hotel |
 | `tiles.openfreemap.org` | Kaarttegels | Het kaartgebied in beeld |
 | `nominatim.openstreetmap.org` | Plaats zoeken, alleen na een tik op Zoek | De ingetypte plaatsnaam, het gebied rond de dag en het adres van de site. Zonder dat adres weigert de dienst de aanvraag (`referrerPolicy`). |
+| `thumb.wikimedia.org` | Foto's bij activiteiten | De bestandsnaam van de foto |
 | Google Firebase | Inloggen en gedeelde planning | Zie de tabel hierboven |
 | Google Maps en Uber | Pas na een tik op de link | De route of het hoteladres |
 

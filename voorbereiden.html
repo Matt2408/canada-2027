@@ -7,7 +7,7 @@
 <title>Voorbereiden · Roadbook</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://apis.google.com; frame-src https://canada-2027-8635c.firebaseapp.com; connect-src 'self' https://nominatim.openstreetmap.org https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://apis.google.com; frame-src 'self' https://canada-2027-8635c.firebaseapp.com; connect-src 'self' https://nominatim.openstreetmap.org https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; img-src 'self' data: https://thumb.wikimedia.org; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/planner.css">
 </head>
@@ -15,6 +15,7 @@
 <noscript>Zet JavaScript aan om je reis voor te bereiden.</noscript>
 <div id="top" role="banner"></div>
 <main id="view" tabindex="-1"><p class="wait">Laden…</p></main>
+<section id="daymap" hidden><div class="cardhead"><div><h2></h2><p class="fine"></p></div><a class="btn quiet">Open de kaart</a></div><iframe title="Routekaart van deze dag" loading="lazy"></iframe></section>
 <nav id="bar" aria-label="Onderdelen"></nav>
 <div id="toast" role="status"></div>
 <dialog id="dialog" aria-labelledby="modalTitle"><div id="modalhead"><div class="line space"><h2 id="modalTitle"></h2><button class="circle" id="close" data-do="close" aria-label="Sluiten"></button></div></div><div id="info"></div></dialog>

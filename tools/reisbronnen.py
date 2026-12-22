@@ -15,7 +15,15 @@ TABLES = {
         "activiteiten": "bron dag titel type km minuten hulpmiddel kenmerk advies pos zoek waarom aandachtspunt",
     },
 }
-OPTIONAL = {"km", "minuten", "hulpmiddel", "kenmerk", "advies", "pos", "zoek", "waarom", "aandachtspunt", "alternatieven"}
+# Uitleg en foto's bij de activiteiten. Een reis mag ook zonder.
+EXTRA = {
+    "INFO": {"info": "bron zien keuze kosten omweg lopen links"},
+    "FOTOS": {"fotos": "bron bestand maker licentie"},
+}
+COSTS = {"Gratis", "Parkpas", "Entree"}
+LINK = re.compile(r"https://[a-z0-9.-]+[.][a-z]{2,}(?:/[^\s|<>\"']*)?")
+PHOTO = re.compile(r"[0-9a-f]/[0-9a-f]{2}/[^/\s|<>\"']+[.](?:jpe?g|png)", re.I)
+OPTIONAL = {"omweg", "lopen", "links", "km", "minuten", "hulpmiddel", "kenmerk", "advies", "pos", "zoek", "waarom", "aandachtspunt", "alternatieven"}
 # De filters en Snel kiezen in js/planner.js gebruiken precies deze woorden.
 MARKS = {"Wow", "Hidden gem", "Voor kinderen", "Regen"}
 ADVICE = {"Must do", "Aanrader", "Optioneel", "Overslaan"}
@@ -33,7 +41,10 @@ def check(ok, message):
 
 def parse(path, tables):
     text = path.read_text(encoding="utf-8")
-    check(not SENSITIVE.search(text), f"{path.name} bevat mogelijk privégegevens")
+    # Links en bestandsnamen mogen cijfers bevatten. Ze worden hieronder apart gecontroleerd.
+    plain = re.sub(r"\bhttps://[^\s|]+", "", text) if path.stem == "INFO" else text
+    plain = re.sub(r"(?m)^(\| [^|]+ \| )[^|]+", r"\1", plain) if path.stem == "FOTOS" else plain
+    check(not SENSITIVE.search(plain), f"{path.name} bevat mogelijk privégegevens")
     result = {}
     section = None
     for num, line in enumerate(text.splitlines(), 1):
@@ -64,10 +75,16 @@ def parse(path, tables):
                     check(value in ADVICE, f"Onbekend advies in {where}")
                 if key == "pos" and value:
                     check(re.fullmatch(r"-?\d{1,2}[.]\d+,-?\d{1,3}[.]\d+", value) and row["zoek"], f"Kaartpunt klopt niet in {where}")
-                if key in {"dag", "minuten", "km"}:
-                    pattern = r"[0-9]+(?:[.][0-9]+)?" if key == "km" else r"[0-9]+"
+                if key == "kosten":
+                    check(value in COSTS, f"Onbekende kosten in {where}")
+                if key == "links" and value:
+                    check(all(LINK.fullmatch(v) for v in value.split()), f"Link klopt niet in {where}")
+                if key == "bestand":
+                    check(PHOTO.fullmatch(value), f"Bestand klopt niet in {where}")
+                if key in {"dag", "minuten", "km", "omweg", "lopen"}:
+                    pattern = r"[0-9]+(?:[.][0-9]+)?" if key in {"km", "lopen"} else r"[0-9]+"
                     check(not value or re.fullmatch(pattern, value), where)
-                    row[key] = (float(value) if key == "km" else int(value)) if value else None
+                    row[key] = (float(value) if key in {"km", "lopen"} else int(value)) if value else None
             result[section].append(row)
     for section in tables:
         check(result.get(section) is not None, f"Tabel ontbreekt in {path.name} ({section})")
@@ -96,11 +113,16 @@ def read_trip(folder):
     data = {"schema": "reisbronnen/1", "reis": folder.name}
     for name, tables in TABLES.items():
         data.update(parse(folder / (name + ".md"), tables))
+    for name, tables in EXTRA.items():
+        file = folder / (name + ".md")
+        data.update(parse(file, tables) if file.exists() else {k: [] for k in tables})
     days = [row["dag"] for row in data["dagen"]]
     check(days and days == list(range(1, len(days) + 1)), "Dagen moeten bij 1 beginnen en aansluiten")
     stops = {row["stop"] for row in data["verblijven"]}
+    known = {row["bron"] for row in data["activiteiten"]}
     for table, keys in {"verblijven": ("stop", "dag"), "acties": ("id",),
-                        "kandidaten": ("stop", "plek"), "activiteiten": ("bron",)}.items():
+                        "kandidaten": ("stop", "plek"), "activiteiten": ("bron",),
+                        "info": ("bron",), "fotos": ("bron", "bestand")}.items():
         seen = set()
         for row in data[table]:
             item = tuple(row[k] for k in keys)
@@ -108,6 +130,8 @@ def read_trip(folder):
             seen.add(item)
             if "dag" in row:
                 check(row["dag"] in days, f"Onbekende dag in {table}")
+            if table in {"info", "fotos"}:
+                check(row["bron"] in known, f"Onbekende bron {row['bron']} in {table}")
             if table == "kandidaten":
                 check(row["stop"] in stops, "Kandidaat zonder locatie")
     return data
@@ -117,7 +141,7 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("map", type=Path)
     cli.add_argument("--nieuw", action="store_true", help="Maak een nieuwe map met drie sjablonen")
-    cli.add_argument("--json", action="store_true", help="Toon de vijf tabellen als JSON")
+    cli.add_argument("--json", action="store_true", help="Toon alle tabellen als JSON")
     args = cli.parse_args()
     try:
         if args.nieuw:

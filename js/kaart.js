@@ -2,6 +2,7 @@ import {ico,esc} from './iconen.js';
 import {readWorkbook} from './excel.js';
 import {createDatabase,readTrip,shareable,stayRules} from './database.js';
 import {createPrep,mergeActivities} from './voorbereiden.js';
+import {PROPOSAL,tiers,picks,decide,loadGuide,practical,guideKind,rankOf,marks,tagsOf,factsOf,rideText,shortName,quickId,asideKey,pointOf,fromGuide,thumb,gallery,factChips,linkRow,story} from './gids.js';
 import {WEST,tripCode,storageScope as scopeOf,buildTrip,levels,levelOf,isBooked,sourceStatus,inWest,validPoint} from './reis.js';
 // Brondata staat los van de weergave. Een halte verwijst naar één locatie in reis.locations.
 const $=q=>document.querySelector(q),app=$('#app'),canvas=$('#atlas'),ctx=canvas.getContext('2d',{alpha:false}),pins=$('#pins');
@@ -25,7 +26,9 @@ const [trip,config]=await (west?Promise.all([dataFile('route'),dataFile('kaart')
 });
 const {stages,places}=trip,{voorbeeld:example,geografie:land,gids:guideData,kaartpunten:routeOverrides}=config,locs={...trip.locations,...example.locations};
 document.querySelectorAll('[data-icon]').forEach(x=>x.outerHTML=ico(x.dataset.icon));
-let D=0,S=0,F='',alternatives=false,wide=false,prevDay=1,screenW,screenH,small,cam=null,box,raf=0,frame=0,base,markers=[],cap=195000;
+// klein: alleen de kaart van één dag, onderaan Snel kiezen.
+const tiny=new URLSearchParams(location.search).has('klein')&&parent!==window;
+let D=0,S=0,F='',wide=tiny,prevDay=1,screenW,screenH,small,cam=null,box,raf=0,frame=0,base,markers=[],cap=195000;
 // Eén woordenboek voor de kaart, legenda, zoekfunctie en tijdlijn.
 const symbols={
  arrival:['arrival','Aankomst','flight'],departure:['departure','Terugvlucht','flight'],
@@ -109,7 +112,7 @@ let demoReturn={day:0,stage:0};
 function openExample(){
  if(!inDemo())demoReturn={day:D,stage:S,focus:F};
  restoreSize();if(calendar.open)calendar.close();
- D=demoIndex;F='';S=0;alternatives=false;updateUI()
+ D=demoIndex;F='';S=0;updateUI()
 }
 function exitExample(){
  if(calendar.open)calendar.close();
@@ -159,7 +162,7 @@ const waters=!west?[]:[
 [2.3,'51.443,116.54 51.451,116.529'],[2.3,'51.661,116.46 51.676,116.461'],[1.5,'51.721,116.518 51.74,116.503']
 ].map(([w,s])=>[w,s.split(' ').map(aa=>{const [la,lo]=aa.split(',').map(Number);return project([la,-lo])})]);
 const visibleDays=()=>D?[dayAt(D)]:days.slice(stages[S][1]-1,stages[S][2]);
-const planned=()=>D&&run&&run.n===D?run.pins.concat(alternatives?dayAt(D).other:[]):D?(alternatives?dayAt(D).stops.concat(dayAt(D).other):dayAt(D).stops):[];
+const planned=()=>D?(run&&run.n===D?run.pins:dayAt(D).stops).concat(dayAt(D).other):[];
 const inStage=d=>d>=stages[S][1]&&d<=stages[S][2];
 function resize(){if(bookOpen)return;
  screenW=app.clientWidth;screenH=app.clientHeight;small=matchMedia('(max-width:760px),(max-aspect-ratio:9/11)').matches&&!(screenH<=490&&screenW>screenH);
@@ -180,6 +183,7 @@ function setBox(){
   l=D?$sheet.getBoundingClientRect().right+18:w*(wide?.04:.374);r=w-Math.max(58,w*.057);
   t=nav+5;b=D?h-62:foot-42
  }
+ if(tiny){box={l:24,r:w-24,t:26,b:h-40};box={...box,x:w/2,y:(box.t+box.b)/2,w:w-48,h:h-66};angle=0;cos=1;sin=0;return}
  if(small&&D&&!app.classList.contains('expanded'))b-=23;
  if(wide){l=small?15:w*.04;t=nav+3;b=h-(small?82:75);r=small?w-15:w*.94}
  box={l,r,t,b,x:(l+r)/2,y:(t+b)/2,w:r-l,h:b-t};
@@ -190,9 +194,9 @@ function fitCalc(){
  let pts=[];
  for(const d of visibleDays()){
   if(!D&&d.local)continue;
-  if(D){for(const seg of run.segments){for(const a of lineFor(seg))pts.push(a)}for(const {t} of tracksVisible())pts.push(...trackBounds(t))}
+  if(D){for(const seg of run.segments){for(const a of lineFor(seg))pts.push(a)}}
   else pts.push(...over[d.day-1].flat());
-  if(D)for(const obj of planned())if(alignPoint(obj.id)&&!trackFor(obj.id))pts.push(pnt(alignPoint(obj.id)))
+  if(D)for(const obj of planned())if(alignPoint(obj.id))pts.push(pnt(alignPoint(obj.id)))
  }
  if(!pts.length)pts=D?[pnt(ruleDay(D)===35?'yvr':centre)]:visibleDays().flatMap(d=>legs[d.day-1].flat());
  if(!pts.length)pts=[pnt(centre)];
@@ -306,7 +310,9 @@ function fly(to,animate=true){
 function fit(anim=true){setBox();base=fitCalc();let to={...base};if(F&&alignPoint(F)){
  let [x,y]=pnt(alignPoint(F));to={x,y,s:Math.min(cap,Math.max(to.s*2.35,Math.min(1900,to.s*6)))}
 }
- if(D&&F&&trackFor(F)){const [[a,c],[b,e]]=trackBounds(trackFor(F));to={x:(a+b)/2,y:(c+e)/2,s:Math.min(cap,Math.max(80,box.w-100)/Math.max(.0005,b-a),Math.max(70,box.h-124)/Math.max(.0005,e-c))}}
+ // Een voorstel staat samen met het dichtstbijzijnde stuk van de route in beeld. Zo zie je meteen of het op de weg ligt.
+ const near=D&&F&&offRoute(F);
+ if(near){const [[a,c],[b,e]]=near;to={x:(a+b)/2,y:(c+e)/2,s:clamp(Math.min(Math.max(80,box.w-130)/Math.max(.0005,Math.abs(b-a)),Math.max(70,box.h-120)/Math.max(.0005,Math.abs(e-c))),base.s,Math.min(cap,Math.max(base.s*5,1300)))}}
  fly(to,anim)}
 function zoom(f,pt=[box.x,box.y],anim=false){
  const center=asWorld(pt),s=clamp(cam.s*f,Math.max(12,base.s*.52>75?75:base.s*.52),cap);
@@ -366,7 +372,6 @@ function route(){
  for(let pass=0;pass<2;pass++)for(const [line,mode,on,dd,actual] of flat){
   const paint=modeStyles[mode];
   if(!on&&pass===0)continue;
-  if(D&&!actual&&mode==='walk'&&tracksVisible().some(({id})=>dayAt(D).segments.some(s=>s.mode==='walk'&&s.path.includes(id)&&legs[D-1][dayAt(D).segments.indexOf(s)]===line)))continue;
   runPath(line,!actual&&!D&&cam.s<380);
   if(!pass){ctx.lineWidth=sw+3;ctx.strokeStyle='#071308b0';ctx.stroke();continue}
   ctx.lineWidth=on?(mode==='walk'?sw+.55:mode==='transfer'?sw-.35:sw):1.55;
@@ -383,135 +388,19 @@ function route(){
   }
  }
 }
-function draw(){if(bookOpen)return;drawLand();drawVictoria();drawStreets();route();drawWalks();roadCredit();labelMap()}
+function draw(){if(bookOpen)return;drawLand();drawVictoria();drawStreets();route();drawNear();roadCredit();labelMap()}
 
-
-// Privésporen. Alleen opeenvolgende punten van eenzelfde segment vormen een lijn.
 
 const actById=new Map(guideData.acts.map(a=>[String(a[0]),a]));
-const storageScope=scopeOf(code),db=createDatabase(storageScope,{data:(kind,rows)=>databaseData(kind,rows),state:()=>{composeVault();databasePanel()}},{reis:code,extra:west?['activiteiten']:['activiteiten','plekken','dagen']}),trackStore=storageScope+'tracks.1',trackRecords=Object.create(null);
+const storageScope=scopeOf(code),db=createDatabase(storageScope,{data:(kind,rows)=>databaseData(kind,rows),state:()=>{composeVault();databasePanel()}},{reis:code,extra:west?['activiteiten']:['activiteiten','plekken','dagen']});
 const activityKeys=new Set(['walk','boat','activity']);
 const geoDistance=([a,b],[c,d])=>12742*Math.asin(Math.min(1,Math.hypot(Math.sin((c-a)*Math.PI/360),Math.sqrt(Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180))*Math.sin((d-b)*Math.PI/360))));
 const fixedPoint=west?inWest:validPoint;
 const routeKey=(d,id)=>d+'_'+id;
-function trackId(id){return Object.keys(trip.locations).find(k=>String(trip.locations[k].sourceId||k)===String(id))||String(id)}
-function trackFor(id,n=D){return trackRecords[routeKey(n,id)]}
-function makeTrack(segments){
- if(!Array.isArray(segments)||segments.length>4000)throw Error('Ongeldig aantal GPX-segmenten.');
- let count=0,total=0,gain=0,allElev=true,profile=[];
- const parts=[];
- for(const a of segments){
-  if(!Array.isArray(a))throw Error('Ongeldig spoor.');
-  if(a.length<2)continue;
-  let prev=null,baseHeight=null,part=[];
-  for(const p of a){
-   if(++count>65000)throw Error('Dit spoor bevat meer dan 65.000 punten. Exporteer alleen de wandeling.');
-   if(!fixedPoint(p))throw Error('Dit spoor mist geldige coördinaten of ligt buiten het reisgebied.');
-   const h=Number.isFinite(p[2])&&p[2]>-500&&p[2]<6500?Math.round(p[2]):null;
-   if(h==null)allElev=false;
-   const point=[+p[0].toFixed(6),+p[1].toFixed(6),h];
-   if(prev){const delta=geoDistance(prev,point);if(delta>15)throw Error('Twee punten liggen meer dan 15 km uiteen. Controleer het spoor.');total+=delta}
-   if(h!=null){if(baseHeight==null)baseHeight=h;if(Math.abs(h-baseHeight)>=3){gain+=Math.max(0,h-baseHeight);baseHeight=h}profile.push([total,h])}
-   part.push(point);prev=point
-  }
-  parts.push(part)
- }
- if(total<.001||total>500)throw Error('Geen bruikbaar wandelspoor gevonden. Kies bij AllTrails voor GPX-track.');
- return {parts,km:total,up:allElev?gain:null,profile:allElev?profile:[],first:parts[0][0],last:parts[parts.length-1].slice(-1)[0]}
-}
-function readTrackXml(source){
- if(/<!DOCTYPE|<!ENTITY/i.test(source))throw Error('Kies een gewoon GPX-bestand zonder externe declaraties.');
- const doc=new DOMParser().parseFromString(source,'application/xml');
- if(doc.querySelector('parsererror')||doc.documentElement.localName!=='gpx')throw Error('Dit bestand is geen geldige GPX.');
- const all=(el,key)=>Array.from(el.getElementsByTagNameNS('*',key));
- let segs=all(doc,'trkseg'),tag='trkpt';if(!segs.length){segs=all(doc,'rte');tag='rtept'}
- return makeTrack(segs.map(el=>all(el,tag).map(p=>{
-  const z=all(p,'ele')[0]?.textContent.trim();
-  return [Number(p.getAttribute('lat')),Number(p.getAttribute('lon')),z?Number(z):null]
- })))
-}
-function cleanTrailLink(input){
- if(!input)return '';
- let link;try{link=new URL(input)}catch{return ''}
- if(link.protocol!=='https:'||!['alltrails.com','www.alltrails.com'].includes(link.hostname)||link.port||link.username||link.password||link.pathname.length>750||link.pathname==='/')return '';
- return link.origin+link.pathname
-}
-function dumpTracks(){return Object.fromEntries(Object.entries(trackRecords).map(([id,t])=>[id,t.url?{parts:t.parts,url:t.url}:t.parts]))}
-function keepTracks(){try{localStorage.setItem(trackStore,JSON.stringify(dumpTracks()));return true}catch{return false}}
-function restoreTracks(o={}){
- const safe={};
- for(const [key,parts] of Object.entries(o)){
-  const m=key.match(/^([1-9]|[12]\d|3[0-5])_([A-Za-z0-9_-]+)$/);if(!m)continue;
-  const n=+m[1],id=m[2];
-  if(!trip.days[n-1].stops.concat(trip.days[n-1].other).some(v=>v.id===id)&&actById.get(id)?.[1]!==n)continue;
-  safe[key]=makeTrack(Array.isArray(parts)?parts:parts.parts);safe[key].url=cleanTrailLink(parts.url)
- }
- Object.assign(trackRecords,safe)
-}
-try{restoreTracks(JSON.parse(localStorage.getItem(trackStore)||'{}'))}catch{}
-const distText=v=>v.toLocaleString('nl-NL',{maximumFractionDigits:2})+' km';
-function trackPanel(id,n=D){
- const t=trackFor(id,n);
- if(!t)return '';
- let svg='';
- if(t.profile.length){
-  let low=Infinity,high=-Infinity;for(const [,z] of t.profile){low=Math.min(low,z);high=Math.max(high,z)}
-  const points=t.profile.filter((p,i)=>i%Math.max(1,Math.ceil(t.profile.length/290))===0||i===t.profile.length-1).map(([x,h])=>(x/t.km*300).toFixed(1)+','+(52-(h-low)*46/Math.max(10,high-low)).toFixed(1)).join(' ');
-  svg='<svg class="profile" viewBox="0 0 300 57" preserveAspectRatio="none" role="img" aria-label="Hoogteprofiel van '+low+' tot '+high+' meter"><polygon points="0,57 '+points+' 300,57" fill="#ffc16b26"/><polyline points="'+points+'" fill="none" stroke="#ffc16b" stroke-width="1.8"/></svg>'
- }
- return '<div class="trace"><b>GPX · '+distText(t.km)+'</b>'+(t.up!==null?' &nbsp; ↗ ca. '+t.up+' m':'')+svg+'<small>Eigen spoor · '+(geoDistance(t.first,t.last)<.15?'start en eind bij elkaar':'ander eindpunt')+'</small>'+(t.url?'<a class="openlink" href="'+esc(t.url)+'" target="_blank" rel="noopener noreferrer">Open in AllTrails '+ico('out')+'</a>':'')+'</div>'
-}
-function gpxButton(n,id,fromGuide=false){
- const has=trackFor(id,n);
- return '<button class="trackbtn" data-action="track" data-val="'+n+'" data-id="'+esc(id)+'">'+ico('walk')+(has?'GPX beheren':'GPX uit AllTrails')+'</button>'+(fromGuide&&has?'<button onclick="show(0,'+n+',\''+id+'\')">Spoor op kaart</button>':'')
-}
-let pendingTrail=null;
 function modalPage(title,html){
  $('#modalTitle').textContent=title;$('#searchbar').hidden=$('#days').hidden=true;$('#info').hidden=false;$('#info').innerHTML=html;
  if(!calendar.open)calendar.showModal();calendar.scrollTop=0
 }
-function trackDialog(n,id){
- if(inDemo()&&!bookOpen)return;
- const existing=trackFor(id,n);
- const name=locs[id]?.name||actById.get(id)?.[2]||'Wandeling';
- pendingTrail={n,id};
- modalPage('Wandelroute','<div class="overline">Dag '+n+' · '+dateText(n)+'</div><h3>'+esc(name)+'</h3>'+trackPanel(id,n)+
- '<p>Kies op de routepagina van AllTrails voor exporteren en selecteer GPX-track. Kies hier het bestand van de gewenste variant.</p>'+
- '<div class="line"><a class="openlink" href="https://www.alltrails.com/" target="_blank" rel="noopener noreferrer">AllTrails '+ico('out')+'</a><a class="openlink" target="_blank" rel="noopener noreferrer" href="https://support.alltrails.com/hc/nl/articles/37230403315476-Bestanden-downloaden-van-AllTrails">Exporthulp '+ico('out')+'</a></div>'+
- '<input id="gpxFile" type="file" accept=".gpx,application/gpx+xml,application/xml,text/xml" aria-label="Kies een GPX-bestand"><label class="trailUrl">AllTrails-link bij dit spoor · optioneel<input type="url" id="trailUrl" maxlength="850" placeholder="https://www.alltrails.com/…" value="'+esc(existing?.url||'')+'"></label><div id="gpxResult" role="status"></div><button id="gpxApply" class="pill" data-action="applytrack" '+(existing?'':'hidden')+'>Bewaar en toon spoor</button>'+
- (existing?'<button class="projectlink" data-action="deletetrack">Spoor verwijderen</button>':'')+
- '<p class="tiny">Het GPX-bestand blijft op dit apparaat. Voor de online dagroute wordt het startpunt als stop gebruikt. Neem het mee naar een ander apparaat via Excelcontrole → Bewaar voortgang. De oorspronkelijke dagplanning blijft behouden.</p>');
- const el=$('#gpxFile'),req=pendingTrail;req.track=existing;
- el.addEventListener('change',async()=>{
-  const output=$('#gpxResult'),action=$('#gpxApply');action.hidden=true;req.track=null;
-  try{
-   const f=el.files[0];if(!f)return;
-   if(f.size>12582912)throw Error('Kies een GPX-bestand tot 12 MB.');
-   const t=readTrackXml(await f.text());if(req!==pendingTrail||el.files[0]!==f)return;
-   const point=locs[id]?.pos;
-   let closest=Infinity;if(point)for(const part of t.parts)for(const p of part)closest=Math.min(closest,geoDistance(point,p));
-   if(point&&closest>30)throw Error('Dit spoor ligt meer dan 30 km van de gekozen wandeling. Controleer de dag en de route.');
-   output.textContent=distText(t.km)+(t.up===null?'':' · circa '+t.up+' m stijgen')+(point&&closest>1?' · Let op, de dichtstbijzijnde passage is '+distText(closest)+' van het kaartpunt. Controleer de variant.':'')+(existing?' Je vervangt hiermee het opgeslagen spoor.':'');
-   action.hidden=false;req.track=t
-  }catch(e){output.textContent=e.message}
- })
-}
-function changeTrack(remove){
- if(!pendingTrail)return;
- const {n,id,track}=pendingTrail,key=routeKey(n,id);
- if(remove){if(!confirm('Dit GPX-spoor van dag '+n+' verwijderen?'))return;delete trackRecords[key]}
- else if(track){
-  const raw=$('#trailUrl').value.trim(),url=cleanTrailLink(raw);
-  if(raw&&!url){$('#gpxResult').textContent='Gebruik de volledige https-link van de routepagina op www.alltrails.com, of laat de link leeg.';return}
-  trackRecords[key]={...track,url}
- }else return;
- const ok=keepTracks();calendar.close();
- 
- guideMap(n,remove?'':id);
- if(!ok)alert('Het spoor is alleen in dit venster beschikbaar. Bewaar je voortgang via Excelcontrole voordat je de pagina sluit.')
-}
-
-
 let bookOpen=false;
 let vault=null,loadedFrom='',fileVault=null;
 // Gedeelde gegevens uit de database. Een geladen bestand gaat voor zolang dit tabblad open blijft.
@@ -600,7 +489,7 @@ function reservationPanel5(s){
 }
 
 // De bron is onveranderd. Deze afgeleide weergave bevat alleen wat op de kaart zichtbaar mag zijn.
-const sourceDays=trip.days.map(d=>({...d})),modeChoices=levels;
+const sourceDays=trip.days.map(d=>({...d})),modeChoices=west?tiers:levels;
 let choice=0;
 try{const k=+localStorage.getItem(storageScope+'filter');if(modeChoices[k])choice=k}catch{}
 
@@ -613,18 +502,71 @@ const directions=(points,type='driving')=>{
  return 'https://www.google.com/maps/dir/?api=1&origin='+addr(points[0])+'&destination='+addr(points.at(-1))+'&travelmode='+type+(points.length>2?'&waypoints='+points.slice(1,-1).map(addr).join('%7C'):'')
 };
 const statusStore=storageScope+'statuses',ownStatus=Object.create(null);
-try{for(const [k,v] of Object.entries(JSON.parse(localStorage.getItem(statusStore)||'{}')))if(/^\d+_[\w-]+$/.test(k)&&modeChoices[v])ownStatus[k]=v}catch{}
+try{for(const [k,v] of Object.entries(JSON.parse(localStorage.getItem(statusStore)||'{}')))if(/^\d+_[\w-]+$/.test(k)&&levels[v])ownStatus[k]=v}catch{}
+// Een voorstel is nog niet beoordeeld. De andere drie statussen zijn een bewuste keuze.
+const tierOf=s=>statusOf(s)==='Voorstel'?PROPOSAL:levelOf(statusOf(s));
+const undoList=[];
 function setStatus(level,button){
- const id=button.dataset.id;ownStatus[routeKey(D,id)]=+level;db.choose('keuzes/'+routeKey(D,id),{status:+level});
- let saved=true;try{localStorage.setItem(statusStore,JSON.stringify(ownStatus))}catch{saved=false}
- ensureVisible(D,id);recalculate();F=id;alternatives=getDay(D).other.some(o=>o.id===id);updateUI(false);
- if(!saved)alert('De status blijft alleen bewaard zolang dit venster open is.')
+ const id=button.dataset.id,n=D,item=findItem(n,id);if(!item)return;
+ const g=guideFor(item),loose=id.startsWith('gids-'),online=db.state==='aan',was=tierOf(item);
+ if((loose||level==='nee')&&!online){openMenu();return}
+ if(loose&&['0','1'].includes(level)&&!pointOf(g)){addIdea(g);return}
+ // Een volgende tik gaat door met het volgende voorstel van deze dag.
+ const list=dayAt(n).other.map(o=>o.id),next=was===PROPOSAL&&choice===PROPOSAL?list.slice(list.indexOf(id)+1).concat(list.slice(0,list.indexOf(id))).find(k=>k!==id&&tierOf(findItem(n,k))===PROPOSAL)||'':level==='nee'?'':id;
+ if(online){
+  const step=decide({g,a:loose?null:{id,moved:item.moved},n},level,{choices:shared.choices,activities:shared.activities,taken:name=>dayAt(n).stops.some(s=>locs[s.id].name===name)});
+  undoList.push({step,n,id});F=next;applyStep(step);
+  toast((picks.find(p=>p[0]===level)[2])+': '+(locs[id].short||locs[id].name),true)
+ }else{
+  ownStatus[routeKey(n,id)]=+level;db.choose('keuzes/'+routeKey(n,id),{status:+level});F=next;
+  try{localStorage.setItem(statusStore,JSON.stringify(ownStatus))}catch{alert('De status blijft alleen bewaard zolang dit venster open is.')}
+ }
+ if(next===id){ensureVisible(n,id);recalculate()}else recalculate();if(F&&!inDay(F))F='';updateUI(!!next&&next!==id)
 }
+function undoStatus(){
+ const u=undoList.pop();if(!u)return;
+ applyStep(u.step.map(([path,,was])=>[path,was]));if(u.time){savePlanning('times',u.time[0],u.time[2]);savePlanning('times',u.time[1],'')}
+ if(D&&D!==u.n){goDay(u.n)}toast('Teruggezet');if(D===u.n){F='';wanted=u.id;findWanted()}
+ updateUI(false)
+}
+// Toont een keuze direct. De database bevestigt haar daarna.
+function applyStep(step){
+ for(const [path,fields] of step){
+  const [kind,key]=path.split('/');db.choose(path,fields);
+  if(kind==='keuzes'){if(fields.status===null)delete ownStatus[key];else if(fields.status!==undefined)ownStatus[key]=fields.status}
+  else if(!fields)delete shared.activities[key];
+  else shared.activities[key]=Object.fromEntries(Object.entries({...shared.activities[key],...fields}).filter(([,v])=>v!==null))
+ }
+ mergeActivities(trip.days,sourceDays,locs,shared.activities);sortGuide();recalculate()
+}
+let toastTimer=0;
+function toast(text,undo=false){
+ const t=$('#toast');t.innerHTML='<span>'+esc(text)+'</span>'+(undo?'<button data-action="undo">Ongedaan maken</button>':'');t.className='on';clearTimeout(toastTimer);toastTimer=setTimeout(()=>{t.className=''},undo?6500:2200)
+}
+const findItem=(n,id)=>{const {items,other}=fullStops(n);return items.concat(other).find(s=>s.id===id)};
 function statusPicker(item){
  if(inDemo()||!activityKeys.has(kindOf(item)))return '';
- const now=levelOf(statusOf(item));
- return '<div class="filterrow statuspick" role="group" aria-label="Status van deze activiteit">'+modeChoices.map((s,i)=>'<button data-action="status" data-val="'+i+'" data-id="'+esc(item.id)+'" aria-pressed="'+(now===i)+'">'+s+'</button>').join('')+'</div>'
+ const now=tierOf(item),mayDrop=db.state==='aan'||item.id.startsWith('gids-');
+ return '<div class="picks" role="group" aria-label="Status van deze activiteit">'+picks.filter(p=>p[0]!=='nee'||mayDrop).map(([v,i,t,sub])=>'<button data-action="status" data-val="'+v+'" data-id="'+esc(item.id)+'" aria-pressed="'+(String(now)===v)+'">'+ico(i)+'<b>'+t+'</b><small>'+sub+'</small></button>').join('')+'</div>'
 }
+// Ideeën uit de gids. Ze staan naast de route tot iemand kiest.
+let guide={activiteiten:[]};
+const guideOn=n=>guideDays.get(n)||[];
+const guideDays=new Map();
+function sortGuide(){
+ guideDays.clear();if(!west)return;
+ // Het kaartje bij Snel kiezen toont ook een weggelegd idee als dat in beeld staat.
+ const asked=tiny?location.hash.split('/')[1]||'':'';
+ const used=new Set(Object.values(shared.activities).map(a=>a.bron).filter(Boolean));
+ for(const g of guide.activiteiten){
+  const n=+g.dag,d=trip.days[n-1];if(!d||practical(g)||used.has(g.bron)||shared.activities[asideKey(g)]?.weg&&'gids-'+g.bron!==asked)continue;
+  if(rankOf(g)>2&&ownStatus[asideKey(g)]===undefined&&'gids-'+g.bron!==asked)continue;
+  if(d.stops.concat(d.other).some(s=>String(locs[s.id]?.sourceId||s.id)===g.bron))continue;
+  const id='gids-'+g.bron;locs[id]={name:shortName(g),type:guideKind(g),pos:pointOf(g),query:g.zoek||'',bron:g.bron};
+  if(!guideDays.has(n))guideDays.set(n,[]);guideDays.get(n).push({id,status:'Idee',label:''})
+ }
+}
+const guideFor=item=>{const l=locs[item.id],bron=l?.bron||shared.activities[item.id]?.bron||String(l?.sourceId||item.id);return guide.activiteiten.find(g=>g.bron===bron)};
 function statusItem(s,n){
  const time=vault?.times?.[n+'_'+s.id];if(time)s={...s,time};
  const l=locs[s.id],k=kindOf(s),a=actById.get(String(l.sourceId||s.id));
@@ -633,7 +575,7 @@ function statusItem(s,n){
  }
  if(activityKeys.has(k)){
   const own=ownStatus[routeKey(n,s.id)],source=statusOf(s);
-  return {...s,status:own!==undefined?modeChoices[own]:source==='Afvaller'?source:modeChoices[levelOf(source)]}
+  return {...s,status:own!==undefined?levels[own]:source==='Afvaller'?source:west&&!s.own&&levelOf(source)===2?'Voorstel':levels[levelOf(source)]}
  }
  if(!west&&(k==='camp'||k==='bed'))return {...s,status:shared.stays[origin.built.first[s.id]]?.status||'Open'};
  if(k==='camp'){
@@ -644,24 +586,16 @@ function statusItem(s,n){
 function canShow(s,ch=choice){
  if(!activityKeys.has(kindOf(s)))return true;
  if(statusOf(s)==='Afvaller')return false;
- return levelOf(statusOf(s))<=ch
+ return tierOf(s)<=ch
 }
 function fullStops(n){
- const d=sourceDays[n-1],items=d.stops.map(a=>statusItem(a,n)),other=d.other.map(a=>statusItem(a,n));
- for(const k of Object.keys(trackRecords)){
-  if(!k.startsWith(n+'_'))continue;
-  const id=k.slice(k.indexOf('_')+1);
-  if(items.concat(other).some(i=>i.id===id))continue;
-  const a=actById.get(id);if(!a||a[1]!==n)continue;
-  locs[id]={name:a[2],type:'walk',sourceId:a[0],pos:trackFor(id,n).first.slice(0,2),short:a[2].split(' - ')[0]};
-  items.push(statusItem({id,status:'Idee',label:'Eigen GPX',extra:true},n))
- }
- return {items,other}
+ const d=sourceDays[n-1];
+ return {items:d.stops.map(a=>statusItem(a,n)),other:d.other.concat(guideOn(n)).map(a=>statusItem(a,n))}
 }
 function ensureVisible(n,id){
- if(!id||!sourceDays[n-1])return;
- const {items,other}=fullStops(n),found=items.concat(other).find(s=>s.id===id);
- if(found&&!canShow(found))choice=levelOf(statusOf(found))
+ const found=id&&sourceDays[n-1]&&findItem(n,id);if(!found)return;
+ if(!canShow(found))choice=tierOf(found);
+ if(choice===PROPOSAL&&look&&tierOf(found)>1&&!looks[look][1](found))look=''
 }
 function segmentsFor(day,items){
  const n=ruleDay(day.day),active=id=>items.some(t=>t.id===id);
@@ -700,11 +634,20 @@ function segmentsFor(day,items){
  }
  return out
 }
+// Filter binnen de voorstellen van een dag.
+let look='';
+const looks={must:['Must do',s=>rankOf(guideFor(s))===0],top:['Aanrader',s=>rankOf(guideFor(s))===1],walk:['Wandeling',s=>kindOf(s)==='walk'],near:['Op de route',s=>{const i=guideFor(s)?.info;return !!i&&(!!i.lopen||i.omweg!==''&&+i.omweg<=10)}],kids:['Voor kinderen',s=>marks(guideFor(s)).includes('Voor kinderen')],buggy:['Met de buggy',s=>['Buggy ok','Beide'].includes(guideFor(s)?.hulpmiddel)]};
+function lookRow(){
+ const all=fullStops(D),list=all.items.concat(all.other).filter(s=>activityKeys.has(kindOf(s))&&tierOf(s)>1&&statusOf(s)!=='Afvaller');
+ if(list.length<4)return '';
+ return '<div class="lookrow" role="group" aria-label="Filter de voorstellen"><button data-action="look" data-val="" aria-pressed="'+!look+'">Alles<small>'+list.length+'</small></button>'+Object.entries(looks).map(([k,[t,ok]])=>[k,t,list.filter(ok).length]).filter(v=>v[2]||v[0]===look).map(([k,t,c])=>'<button data-action="look" data-val="'+k+'" aria-pressed="'+(look===k)+'">'+t+'<small>'+c+'</small></button>').join('')+'</div>'
+}
 function displayDay(day){
- const n=day.day,{items,other}=fullStops(n),planned=other.filter(s=>levelOf(statusOf(s))<2),selected=items.filter(s=>canShow(s)),bonus=planned.filter(s=>canShow(s)).map(s=>({...s,extra:true}));
- const options=other.filter(s=>levelOf(statusOf(s))===2&&canShow(s));
- const segments=segmentsFor(day,selected.filter(s=>!s.own));
- return dayData({...day,stops:selected.concat(bonus),other:options,segments})
+ const n=day.day,{items,other}=fullStops(n),act=s=>activityKeys.has(kindOf(s)),open=choice===PROPOSAL&&west;
+ // Bij Voorstellen volgt de lijn wat gekozen is. Ideeën en voorstellen staan er los naast.
+ const stops=items.filter(s=>open?!act(s)||tierOf(s)<2:canShow(s)).concat(other.filter(s=>act(s)&&tierOf(s)<(open?2:PROPOSAL)&&canShow(s)&&(locs[s.id].pos||!s.id.startsWith('gids-'))).map(s=>({...s,extra:true})));
+ const options=open?items.concat(other).filter(s=>act(s)&&tierOf(s)>1&&statusOf(s)!=='Afvaller').map((s,i)=>({...s,at:i,g:guideFor(s)})).filter(s=>!look||looks[look][1](s)).sort((a,b)=>tierOf(b)-tierOf(a)||rankOf(a.g)-rankOf(b.g)||marks(b.g).includes('Wow')-marks(a.g).includes('Wow')||a.at-b.at):[];
+ return dayData({...day,stops,other:options,segments:segmentsFor(day,stops.filter(s=>!s.own&&!s.id.startsWith('gids-')))})
 }
 function recalculate(){
  days=sourceDays.map(displayDay);
@@ -713,43 +656,36 @@ function recalculate(){
 }
 function chooseMode(k){
  choice=+k;try{localStorage.setItem(storageScope+'filter',String(choice))}catch{}
- F='';alternatives=false;recalculate();updateUI();
+ F='';look='';recalculate();updateUI();
+ if(D&&!wide&&choice===PROPOSAL)$list.scrollTop=0;
  if(calendar.open)openDialog(true)
 }
 function filterUI(n=0){
  if(n&&inDemo())return '';
  const list=(n?[sourceDays[n-1]]:sourceDays).flatMap(d=>{const {items,other}=fullStops(d.day);return items.concat(other)}).filter(s=>activityKeys.has(kindOf(s))&&statusOf(s)!=='Afvaller');
- const totals=modeChoices.map((_,i)=>list.filter(s=>canShow(s,i)).length);
- return '<div class="filterrow" role="group" aria-label="Activiteiten op de kaart">'+modeChoices.map((s,i)=>'<button data-action="filter" data-val="'+i+'" aria-pressed="'+(choice===i)+'">'+s+'<small>'+totals[i]+'</small></button>').join('')+'</div>'
+ const totals=modeChoices.map((_,i)=>list.filter(s=>tierOf(s)===i).length);
+ return '<div class="filterrow" role="group" aria-label="Activiteiten op de kaart">'+modeChoices.map((s,i)=>'<button data-action="filter" data-val="'+i+'" aria-pressed="'+(choice===i)+'">'+s+'<small>'+totals[i]+'</small></button>').join('')+'</div>'+(n&&choice===PROPOSAL?lookRow():'')
 }
 function proposalHint(day){
- const {items,other}=fullStops(D),all=items.concat(other),hidden=all.filter(s=>activityKeys.has(kindOf(s))&&!canShow(s)&&statusOf(s)!=='Afvaller').length;
+ if(choice===PROPOSAL)return '';
+ const {items,other}=fullStops(D),all=items.concat(other).filter(s=>activityKeys.has(kindOf(s))),open=all.filter(s=>tierOf(s)===PROPOSAL&&rankOf(guideFor(s))<2).length,hidden=all.filter(s=>!canShow(s)&&statusOf(s)!=='Afvaller').length;
+ if(open&&west)return '<button class="unhide" data-action="filter" data-val="3">'+ico('star')+open+(open===1?' aanrader wacht':' aanraders wachten')+' op jullie keuze · Bekijk</button>';
  if(!hidden||day.stops.some(s=>activityKeys.has(kindOf(s))))return '';
- return '<button class="unhide" data-action="filter" data-val="2">'+ico('mount')+hidden+(hidden===1?' activiteit verborgen':' activiteiten verborgen')+' · Toon alles</button>'
+ return '<button class="unhide" data-action="filter" data-val="'+(modeChoices.length-1)+'">'+ico('mount')+hidden+(hidden===1?' activiteit verborgen':' activiteiten verborgen')+' · Toon alles</button>'
 }
-function tracksVisible(){
- if(!D||inDemo())return [];
- return planned().map(s=>({id:s.id,t:trackFor(s.id)})).filter(a=>a.t)
+// Het stuk tussen een voorstel en het dichtstbijzijnde punt van de dagroute.
+function offRoute(id){
+ const item=dayAt(D)?.other.find(o=>o.id===id),pos=item&&locs[id].pos;if(!pos||!run)return null;
+ const p=pnt(pos);let best=Infinity,q=null;
+ for(const seg of run.segments)for(const a of lineFor(seg)){const d=Math.hypot(a[0]-p[0],a[1]-p[1]);if(d<best){best=d;q=a}}
+ for(const a of run.pins){const b=project(a.pos),d=Math.hypot(b[0]-p[0],b[1]-p[1]);if(d<best){best=d;q=b}}
+ return q&&[p,q]
 }
-function trackBounds(t){
- let xmin=Infinity,ymin=Infinity,xmax=-Infinity,ymax=-Infinity;
- for(const part of t.parts)for(const p of part){const [x,y]=pnt(p);xmin=Math.min(xmin,x);xmax=Math.max(xmax,x);ymin=Math.min(ymin,y);ymax=Math.max(ymax,y)}
- return [[xmin,ymin],[xmax,ymax]]
-}
-function drawWalks(){
- if(!D||inDemo())return;
- for(const {id,t} of tracksVisible()){
-  const w=id===F?4.8:3.6;
-  ctx.save();ctx.lineCap=ctx.lineJoin='round';
-  for(const a of t.parts){
-   let points=[],prev;
-   for(const p of a){let pt=pnt(p);if(!prev||Math.hypot(pt[0]-prev[0],pt[1]-prev[1])*cam.s>1){points.push(pt);prev=pt}}
-   points.push(pnt(a.at(-1)));runPath(points,false);
-   ctx.strokeStyle='#142014';ctx.lineWidth=w+3;ctx.stroke();ctx.strokeStyle='#ffc56d';ctx.lineWidth=w;ctx.stroke()
-  }
-  for(const p of [t.last,t.first]){ctx.beginPath();ctx.arc(...onmap(p),5,0,Math.PI*2);ctx.fillStyle=p===t.first?'#bbf53f':'#fcfff8';ctx.fill();ctx.strokeStyle='#091e17';ctx.lineWidth=2;ctx.stroke()}
-  ctx.restore()
- }
+function drawNear(){
+ const near=D&&F&&offRoute(F);if(!near)return;
+ const [a,b]=near.map(xy);if(Math.hypot(a[0]-b[0],a[1]-b[1])<26)return;
+ ctx.save();ctx.lineCap='round';ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.strokeStyle='#03100deb';ctx.lineWidth=5;ctx.stroke();
+ ctx.setLineDash([1,7]);ctx.strokeStyle='#fff';ctx.lineWidth=2.6;ctx.stroke();ctx.restore()
 }
 function onMapDay(){
  const d=dayAt(D),routeNotes=!run.steps.some(a=>a.stay&&!a.pos)?'':!west?'':D===1&&!locs.hotel.pos?'Het hoteladres ontbreekt nog. De Uber-rit loopt voorlopig tot het centrum.':D===35&&!locs.back.pos?'De vertrekplek voor de transfer naar YVR is nog open.':D===34&&!locs.back.pos?'Na het inleveren is de hoteltransfer nog open.':D===3&&!locs.hotel.pos?'De rit naar het depot begint voorlopig in het centrum.':'';
@@ -960,8 +896,8 @@ function periodOf(s){
  return dateText(a,dayDate(a).getUTCMonth()===dayDate(b).getUTCMonth()?{day:'numeric'}:{day:'numeric',month:'short'})+' – '+dateText(b,{day:'numeric',month:'short'})
 }
 function stayText(s){return s&&s.nights?s.nights+(s.nights===1?' nacht':' nachten')+' · '+periodOf(s):''}
-function pointFor(id,n=D){
- const a=locs[id];return (trackFor(id,n)?.first||a?.pos)?.slice(0,2)
+function pointFor(id){
+ const a=locs[id];return a?.pos?.slice(0,2)
 }
 // Vervoer per activiteit. Op een dag met dezelfde camping lopen we binnen de ingestelde afstand, anders rijdt de camper mee.
 const travelStore=storageScope+'travel',ownTravel=Object.create(null),offRoad=new Set();
@@ -1012,7 +948,7 @@ function databaseData(kind,rows){
    for(const k of Object.keys(target))delete target[k];
    for(const k of Object.keys(rows).sort())if(ok(rows[k][field]))target[k]=rows[k][field]
   };
-  fill(ownStatus,'status',v=>!!modeChoices[v]);fill(ownTravel,'vervoer',v=>['walk','camper'].includes(v));
+  fill(ownStatus,'status',v=>!!levels[v]);fill(ownTravel,'vervoer',v=>['walk','camper'].includes(v));
   try{localStorage.setItem(statusStore,JSON.stringify(ownStatus));localStorage.setItem(travelStore,JSON.stringify(ownTravel))}catch{}
  }
  if(kind==='punten'){
@@ -1021,9 +957,15 @@ function databaseData(kind,rows){
   try{localStorage.setItem(spaceKey,JSON.stringify(bookPins))}catch{}
  }
  if(now()===before)return;
-  composeVault();recalculate();
+  composeVault();sortGuide();recalculate();
  // Open formulieren blijven staan terwijl de kaart erachter wordt bijgewerkt.
- if(F&&D&&!inDay(F))F='';updateUI(false)
+ if(F&&D&&!inDay(F))F='';findWanted();updateUI(false)
+}
+// Een stop uit de link of een nieuwe activiteit kan later binnenkomen dan de kaart.
+let wanted='';
+function findWanted(){
+ if(!wanted||!D||!findItem(D,wanted))return;
+ ensureVisible(D,wanted);recalculate();if(inDay(wanted)){F=wanted;wanted=''}
 }
 // Een geladen bestand gaat voor in dit tabblad. Een wijziging komt daarom op beide plekken.
 function savePlanning(field,key,value){
@@ -1033,7 +975,7 @@ function savePlanning(field,key,value){
 const prep=createPrep({$,esc,ico,db,trip,locs,shared,page:modalPage,west,near:()=>locs[centre].pos,goDay,getDay:()=>D,vault:()=>vault,validPoint:fixedPoint,
  saveTime:(key,v)=>savePlanning('times',key,v),saveNote:(n,v)=>savePlanning('notes',n,v),
  refresh:{
-  find:(n,id)=>{const {items,other}=fullStops(n);return items.concat(other).find(s=>s.id===id)},
+  find:findItem,
   level:item=>levelOf(statusOf(item)),
   show:level=>{if(choice<level){choice=level;try{localStorage.setItem(storageScope+'filter',String(choice))}catch{}recalculate()}},
   close:()=>calendar.close()
@@ -1616,13 +1558,46 @@ function journeyLine(s){
 function skipNote(p){
  return p.skipped.length?'<div class="tripnotice"><strong>Niet in de berekende route</strong><p>'+esc(p.skipped.map(a=>a.step.name).join(', '))+'. De routedienst vindt hier geen weg. De stop blijft wel in Google Maps staan.</p><button class="trackbtn" data-action="retry">Opnieuw proberen</button></div>':''
 }
+// Een voorstel of idee: foto, advies en feiten. Open zie je alles wat je nodig hebt om te kiezen.
+function ideaRow(item){
+ const k=item.id,v=locs[k],g=guideFor(item),open=F===k,{icon,label,tone}=symbolOf(item),facts=g?[rideText(g),factsOf(g)].filter(Boolean).join(' · '):travelText(item);
+ return '<div class="entry idea5 tone-'+tone+(open?' active':'')+'" id="entry-'+k+'"><button class="row" data-action="focus" data-val="'+k+'" aria-expanded="'+open+'"><span class="shot">'+ico(icon)+thumb(g)+'</span><span class="rtext"><span class="tags">'+(tierOf(item)===2?'<i class="kept">Idee</i>':'')+tagsOf(g)+'</span><strong>'+esc(v.name)+'</strong><span class="desc">'+esc([label,facts].filter(Boolean).join(' · '))+'</span></span>'+ico('down')+'</button>'+(open?ideaMore(item,g):'')+'</div>'
+}
+function ideaMore(item,g){
+ const loose=item.id.startsWith('gids-'),on=db.state==='aan';
+ return '<div class="more appear">'+(on||!loose?statusPicker(item):'<p class="tripnotice">Log in om samen te kiezen.</p><button class="trackbtn" data-action="menu">Naar inloggen</button>')+(v=>v?'':'<p class="tripnotice">Dit idee heeft nog geen kaartpunt. Bij Definitief of Concept vraagt de site om de plaats.</p>')(locs[item.id].pos)+(g?about(g,item):'')+(on?'<div class="line tools4 quick5">'+(loose?'<button class="trackbtn" data-action="addidea" data-id="'+esc(item.id)+'">'+ico('edit')+'Aanpassen en toevoegen</button>':quickEdit(item))+'</div>':'')+'</div>'
+}
+// Foto's, uitleg en links uit de gids. Op de kaart en bij Snel kiezen staat dezelfde tekst.
+const about=(g,item)=>gallery(g)+'<div class="meta">'+factChips(g).map(t=>'<span>'+esc(t)+'</span>').join('')+'</div>'+story(g)+'<div class="links5">'+linkRow(g,'trackbtn',locs[item.id].query?locs[item.id].query+country:'')+'</div>';
+// Snel aanpassen zonder venster: een dag eerder of later, tijd, weghalen of alles.
+function quickEdit(item){
+ const id=esc(item.id),b=(act,val,i,t,off)=>'<button class="trackbtn" data-action="'+act+'" data-val="'+val+'" data-id="'+id+'"'+(off?' disabled':'')+'>'+ico(i)+t+'</button>';
+ return b('moveact',-1,'left','Dag '+(D>1?D-1:''),D<2)+b('moveact',1,'right','Dag '+(D<days.length?D+1:''),D>=days.length)+(shared.planning?'<label class="trackbtn time5">Tijd<input type="time" data-time="'+id+'" value="'+esc(vault?.times?.[routeKey(D,item.id)]||'')+'"></label>':'')+b('editact',id,'edit','Alles wijzigen')
+}
+function addIdea(g){prep.activityForm('',+g.dag,{...fromGuide(g),...(g.pos?{}:{vraag:shortName(g)})})}
+// Verplaatst een activiteit. De status, het vervoer en de tijd gaan mee.
+function moveActivity(id,to){
+ const item=findItem(D,id),from=D;if(!item||!days[to-1])return;
+ if(findItem(to,id)){toast('Deze activiteit staat al op dag '+to+'.');return}
+ const own=id.startsWith('eigen-'),home=item.moved||from,key=own?id:home+'_'+id,a=routeKey(from,id),b=routeKey(to,id),time=vault?.times?.[a],old={status:shared.choices[b]?.status??null,vervoer:shared.choices[b]?.vervoer??null};
+ const step=[['activiteiten/'+key,{dag:own||to!==home?to:null},{dag:own||from!==home?from:null}],['keuzes/'+b,{status:levelOf(statusOf(item)),vervoer:ownTravel[a]||null},old]];
+ if(tierOf(item)===PROPOSAL)step[1][1].status=null;
+ undoList.push({step,n:from,id,...(time?{time:[a,b,time]}:{})});applyStep(step);if(time){savePlanning('times',b,time);savePlanning('times',a,'')}
+ toast((locs[id].short||locs[id].name)+' staat nu op dag '+to,true);goDay(to,id)
+}
+function nextOpen(){
+ const n=[...days.keys()].map(i=>(D+i)%days.length+1).find(n=>openCount(n));
+ if(n)goDay(n);else toast('Er zijn geen voorstellen meer.')
+}
+const activitiesOf=n=>{const {items,other}=fullStops(n);return items.concat(other).filter(s=>activityKeys.has(kindOf(s))&&statusOf(s)!=='Afvaller')};
+const openCount=n=>activitiesOf(n).filter(s=>tierOf(s)===PROPOSAL&&rankOf(guideFor(s))<3).length;
 function listDay(){
  const d=dayAt(D),p=run;if(!p)return;
  let html=p.steps.map((a,i)=>(i?journeyLine(p.segments[i-1]):'')+journeyRow(a)).join('');
- let more=d.other.length?'<button class="alt" data-action="alternatives" aria-expanded="'+alternatives+'">'+(alternatives?'Alternatieven verbergen':d.other.length+(d.other.length===1?' alternatief':' alternatieven'))+ico('down')+'</button>'+(alternatives?'<div id="options"><p class="tiny">Alternatieven tellen niet mee in de rit.</p>'+d.other.map(row).join('')+'</div>':''):'';
- $list.innerHTML='<div class="ribbon4">'+html+'</div>'+p.notes.map(row).join('')+
- (inDemo()?'':skipNote(p)+onMapDay()+uberCard(p))+more+(inDemo()?'':privateNotes(D)+dayTools())+mapNote(p)
-
+ const open=choice===PROPOSAL&&west&&!inDemo(),left=d.other.filter(o=>tierOf(o)===PROPOSAL).length;
+ $list.innerHTML=(open?'<section class="ideas">'+(d.other.length?'<h3>'+(left?left+(left===1?' voorstel':' voorstellen')+' om te kiezen':'Alles op deze dag is gekozen')+'</h3>'+d.other.map(ideaRow).join(''):'<p class="none">'+(look?'Geen voorstellen met dit filter.':guide.activiteiten.length?'Alles op deze dag is gekozen.':'De voorstellen worden geladen…')+'</p>')+(left||look?'':'<button class="trackbtn" data-action="nextopen">'+ico('right')+'Naar de volgende dag met voorstellen</button>')+'</section><h3 class="planhead">De dag tot nu toe</h3>':'')+
+ '<div class="ribbon4">'+html+'</div>'+p.notes.map(row).join('')+
+ (inDemo()?'':skipNote(p)+onMapDay()+uberCard(p))+(inDemo()?'':privateNotes(D)+dayTools())+mapNote(p)
 }
 function routeDetail(refresh=false){
  const p=run;if(!p)return;
@@ -1692,7 +1667,7 @@ function locationAction(k){
 function dayPins(addMark){
  const p=run;
  for(const a of p.pins)addMark(a,D,a.number-1,a.mapStart?'l':a.number%2?'r':'l',{step:a});
- if(alternatives)for(const a of p.day.other)addMark(a,D,-1,'r',{option:true})
+ for(const a of p.day.other)addMark(a,D,-1,'r',{option:true})
 }
 function alignPoint(id){
  const pos=run?.pins.find(a=>a.id===id)?.pos;
@@ -1899,7 +1874,7 @@ function updateHash(){
 function readHash(){
  if(location.hash==='#voorbeeld'){D=demoIndex;S=0;F='';return}
  let h=location.hash.match(/^#dag-(\d+)(?:\/([\w-]+))?$/),s=location.hash.match(/^#etappe-([1-5])$/);
- if(h&&days[+h[1]-1]){D=prevDay=Number(h[1]);S=0;F='';if(h[2]){ensureVisible(D,h[2]);recalculate()}if(h[2]&&getDay(D).other.some(v=>v.id===h[2]))alternatives=true;if(h[2]&&inDay(h[2]))F=h[2]}
+ if(h&&days[+h[1]-1]){D=prevDay=Number(h[1]);S=0;F='';wanted='';if(h[2]){ensureVisible(D,h[2]);recalculate();if(inDay(h[2]))F=h[2];else wanted=h[2]}}
  else if(s){D=0;S=+s[1]}else if(location.hash==='#route'){D=S=0}
  else if(today)D=prevDay=today
 }
@@ -1932,12 +1907,12 @@ function restoreSize(){app.classList.remove('expanded','small');wide=false}
 function goDay(n,focus=''){
  if(!days[n-1])return;
  if(focus){ensureVisible(n,focus);recalculate()}
- D=prevDay=n;F=focus;alternatives=!!focus&&getDay(D).other.some(o=>o.id===focus);
+ D=prevDay=n;F=focus&&inDay(focus)?focus:'';wanted=F?'':focus;
  if(S&&!inStage(n))S=0;
  restoreSize();if(calendar.open)calendar.close();
  updateUI()
 }
-function goStage(n){restoreSize();S=+n;D=0;F='';alternatives=false;updateUI()}
+function goStage(n){restoreSize();S=+n;D=0;F='';updateUI()}
 
 function mapsLink(v){return v.pos&&!inDemo()?'<a class="openlink" href="https://www.google.com/maps/search/?api=1&amp;query='+encodeURIComponent((v.query||v.name)+country)+'" target="_blank" rel="noopener noreferrer">Google Maps '+ico('out')+'</a>':''}
 function row(item){
@@ -1954,12 +1929,13 @@ function row(item){
  if(v.access)meta.push(({Beide:'Buggy of draagzak','Buggy ok':'Buggy mogelijk','Buggy deels':'Deels met buggy'})[v.access]||v.access);
  const num=item.number||run.pins.find(a=>a.id===k)?.number||0;
  const url=v.url&&/^https?:/.test(v.url)&&!inDemo()?'<a class="openlink" href="'+esc(v.url)+'" target="_blank" rel="noopener noreferrer">Bron '+ico('out')+'</a>':'';
- let more='<div class="more appear">'+statusPicker(item)+travelPicker(item)+(meta.length?'<div class="meta">'+meta.map(s=>'<span>'+esc(s)+'</span>').join('')+'</div>':'')+(note?'<p>'+esc(note)+'</p>':v.type==='camp'&&status!=='Geboekt'?'<p>Deze camping staat in de reisplanning. Er is nog geen boeking bevestigd.</p>':'')+'<div class="line">'+mapsLink(v)+url+(db.state==='aan'&&!inDemo()&&activityKeys.has(kind)&&!item.id.startsWith('gpx')?'<button class="trackbtn" data-action="editact" data-val="'+k+'">Wijzigen</button>':'')+'</div></div>';
+ const g=!inDemo()&&activityKeys.has(kind)?guideFor(item):null,edit=db.state==='aan'&&!inDemo()&&activityKeys.has(kind);
+ // De notitie uit de gids staat al in de uitleg.
+ const text=note&&!(g?.waarom&&note.startsWith(g.waarom))?'<p>'+esc(note)+'</p>':'';
+ let more='<div class="more appear">'+statusPicker(item)+(edit?'<div class="line tools4 quick5">'+quickEdit(item)+'</div>':'')+travelPicker(item)+text+(g?about(g,item):(meta.length?'<div class="meta">'+meta.map(s=>'<span>'+esc(s)+'</span>').join('')+'</div>':'')+(!note&&v.type==='camp'&&status!=='Geboekt'?'<p>Deze camping staat in de reisplanning. Er is nog geen boeking bevestigd.</p>':'')+'<div class="line">'+mapsLink(v)+url+'</div>')+'</div>';
  if(!inDemo()){
   if(changed)more=more.replace(mapsLink(v),'<a class="openlink" rel="noopener" target="_blank" href="https://www.google.com/maps/search/?api=1&amp;query='+encodeURIComponent(title+country)+'">Zoek in Maps ↗</a>');
   if(k==='176'&&D===24)more=more.slice(0,-6)+'<p class="tripnotice">Johnston Canyon staat op dag 23 in de activiteitenlijst. Het dagadvies en de routekaart houden dag 24 aan.</p></div>';
-  if(kind==='walk')more=more.slice(0,-6)+trackPanel(k)+gpxButton(D,k)+'</div>';
-
  }
  const semantic='<span class="stopkind">'+label+'</span>';
  const state=(status==='Start'||inDemo())?'':'<span class="chip '+(yes?'chosen':'')+'">'+esc(status)+'</span>';
@@ -1973,16 +1949,11 @@ function reveal(){
  if(br.bottom>ar.bottom-15||br.top<ar.top)$list.scrollTo({top:Math.max(0,$list.scrollTop+br.top-ar.top-6),behavior:'instant'})
 }
 function focusStop(k){
+ if(tiny){parent.postMessage({kies:k},location.origin);return}
  F=F===k?'':k;
  if(wide||app.classList.contains('small')||app.classList.contains('expanded')){restoreSize();$sheet.hidden=false;app.classList.remove('wide');$('#full').innerHTML=ico('expand');$('#full').title='Kaart vergroten';$('#full').setAttribute('aria-label','Kaart vergroten')}
  if(F&&!alignPoint(F)&&small)app.classList.add('expanded');if(small)setTimeout(()=>{if(D&&F)reveal()},350);
  const y=$list.scrollTop;listDay();$list.scrollTop=y;reveal();fit();updateHash()
-}
-function toggleAlt(){
- alternatives=!alternatives;if(!alternatives&&getDay(D).other.some(v=>v.id===F))F='';
- let t=$list.scrollTop;listDay();$list.scrollTop=t;
- if(alternatives)$list.scrollTo({top:$list.scrollHeight,behavior:motion()?'smooth':'instant'});
- fit();updateHash()
 }
 function sizeSheet(mode){
  app.classList.remove('expanded','small');if(mode)app.classList.add(mode);
@@ -1990,32 +1961,41 @@ function sizeSheet(mode){
  if(mode!=='expanded')fit();if(F)setTimeout(reveal,320)
 }
 const norm=v=>v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+// Filter bij de dagkeuze: welke dagen vragen nog een keuze?
+let dayFilter='';
+const dayFilters={'':['Alle dagen',()=>true],open:['Nog kiezen',n=>activitiesOf(n).some(s=>tierOf(s)===PROPOSAL&&rankOf(guideFor(s))<2)],must:['Must do open',n=>activitiesOf(n).some(s=>tierOf(s)===PROPOSAL&&rankOf(guideFor(s))===0)],idee:['Met ideeën',n=>activitiesOf(n).some(s=>tierOf(s)===2)],leeg:['Nog leeg',n=>!activitiesOf(n).some(s=>tierOf(s)<2)],rij:['Rijdagen',n=>!!byNight(n-1)&&!restDay(n)],plek:['Op één plek',restDay]};
+function dayFilterRow(){
+ if(!west&&dayFilter!=='leeg')dayFilter='';
+ $('#dayfilter').innerHTML=Object.entries(dayFilters).filter(([k])=>west||['','leeg','rij','plek'].includes(k)).map(([k,[t,ok]])=>[k,t,trip.days.filter(d=>ok(d.day)).length]).map(([k,t,c])=>'<button data-action="dayfilter" data-val="'+k+'" aria-pressed="'+(dayFilter===k)+'">'+t+'<small>'+c+'</small></button>').join('')
+}
+const countText=n=>{const c=[0,0,0,0];for(const s of activitiesOf(n))if(tierOf(s)<PROPOSAL||rankOf(guideFor(s))<3)c[tierOf(s)]++;return [[c[0],'definitief'],[c[1],'concept'],[c[2],c[2]===1?'idee':'ideeën'],[c[3],c[3]===1?'voorstel':'voorstellen']].filter(v=>v[0]).map(v=>v.join(' ')).join(' · ')};
 function findDays(){
  const q=norm($('#search').value),r=[];
  $('#tryDemo').hidden=!!q||!west;
  for(let day of sourceDays){
-  let n=day.day,a='dag '+n,dt=dayName(n),items=day.stops.concat(day.other).filter(v=>statusItem(v,n).status!=='Afvaller');
+  let n=day.day,a='dag '+n,dt=dayName(n),items=day.stops.concat(day.other,guideOn(n)).filter(v=>statusItem(v,n).status!=='Afvaller');
+  if(!dayFilters[dayFilter][1](n))continue;
   const alias=dt.replace(/^\w+ /,'').replace(/^(\d+) juni/,'$1-6').replace(/^(\d+) juli/,'$1-7');
   const titleMatch=norm(day.title+' '+dt+' '+day.subtitle+' '+dateText(n,{weekday:'long',day:'numeric',month:'long'})).includes(q)||q.replace(/^0/,'').replace(/[-/.]0?/,'-')===alias;
   const match=items.find(v=>norm(locs[v.id].name+' '+(v.label||'')+' '+(locs[v.id].query||'')+' '+symbolOf(v).label).includes(q));
   if(/^\d{1,2}$/.test(q)&&Number(q)!==n)continue;
   if(q&&!titleMatch&&!match&&a!==q&&n!==Number(q)&&!(/^dag\s*$/i.test(q)))continue;
   const target=q&&!titleMatch&&match?match.id:'';
-  r.push('<button data-action="go" data-val="'+n+'" data-stop="'+target+'" class="choice '+(n===((!inDemo()&&D)||today||prevDay)?'on':'')+'"><span>Dag '+n+'</span><span><strong>'+esc(day.title)+'</strong><small>'+dt+(target?' · '+esc(locs[target].name):'')+'</small></span>'+ico('right')+'</button>')
+  r.push('<button data-action="go" data-val="'+n+'" data-stop="'+target+'" class="choice '+(n===((!inDemo()&&D)||today||prevDay)?'on':'')+'"><span>Dag '+n+'</span><span><strong>'+esc(day.title)+'</strong><small>'+dt+(target?' · '+esc(locs[target].name):'')+'</small><small class="tally">'+countText(n)+'</small></span>'+ico('right')+'</button>')
  }
- $('#days').innerHTML=r.join('')||'<p style="padding:20px 0">Geen reisdagen gevonden.</p>'
+ $('#days').innerHTML=r.join('')||'<p style="padding:20px 0">'+(dayFilter==='open'||dayFilter==='must'?'Alles is gekozen. Mooi.':'Geen reisdagen gevonden.')+'</p>'
 }
 // Overdracht blijft in hetzelfde HTML-bestand. De voorbeeldgegevens gaan nooit mee.
 
 function legendContent(){
  const categories=[['arrival','Aankomst'],['departure','Terugvlucht'],['walk','Wandeling'],['activity','Activiteit'],['camp','Camping'],['bed','Hotel'],['camper','Camper'],['ferry','Ferry'],['boat','Bootexcursie'],['start','Vertrekpunt']];
- return (inDemo()?'':'<h3>Activiteiten op de kaart</h3>'+filterUI()+'<p class="tiny">Definitief toont wat vaststaat. Concept voegt de activiteiten toe die jullie overwegen. Idee toont alles. Tik op een activiteit om de status te wijzigen. Google Maps opent de activiteiten van het gekozen filter. Verblijven, vervoer en praktische stops blijven in beeld. Alternatieven klap je per dag uit.</p><button class="projectlink" data-action="streets">'+ico('map')+(streetsOn?'Straatkaart bij inzoomen · aan':'Straatkaart bij inzoomen · uit')+'</button><p class="tiny">Online laden bij OpenFreeMap. Zonder verbinding blijft de schets beschikbaar. Voor een nieuwe poging zet je de laag uit en weer aan.</p>')+'<div class="legendintro">Een nummer op de kaart hoort bij hetzelfde nummer in de dagplanning.</div>'+
+ return (inDemo()?'':'<h3>Activiteiten op de kaart</h3>'+filterUI()+'<p class="tiny"><b>Definitief</b> gaat door. <b>Concept</b> is de reserve, als het uitkomt. <b>Idee</b> is de grabbelbak. Elk filter toont ook wat ervoor staat, en Google Maps opent dezelfde stops. <b>Voorstellen</b> toont wat nog een keuze vraagt, naast de route van wat gekozen is. Een witte stippellijn loopt van het voorstel naar de route. Toetsen bij een geopende activiteit: D, C, I en N, en Z om terug te gaan. V opent de voorstellen.</p><button class="projectlink" data-action="streets">'+ico('map')+(streetsOn?'Straatkaart bij inzoomen · aan':'Straatkaart bij inzoomen · uit')+'</button><p class="tiny">Online laden bij OpenFreeMap. Zonder verbinding blijft de schets beschikbaar. Voor een nieuwe poging zet je de laag uit en weer aan.</p>')+'<div class="legendintro">Een nummer op de kaart hoort bij hetzelfde nummer in de dagplanning.</div>'+
  '<button class="projectlink" data-action="autoroute">'+ico('route')+'Wegen automatisch ophalen · '+(routingOn?'aan':'uit')+'</button><p class="tiny">De routedienst ontvangt coördinaten van de geopende dag. Voor de camper telt de kaart standaard 20% op bij de autorijtijd. Tik op de rijtijd om dit aan te passen.</p><h3>Stops</h3><div class="symbolgrid">'+categories.map(([k,a])=>symbolChip(k,a)).join('')+'</div>'+
  '<h3>Trajecten</h3><div class="modegrid">'+['camper','walk','ferry','transfer','shuttle','boat','uber'].map(m=>modeLine(m)).join('')+'</div>'+
  '<p class="explain">Pijlen op de lijn tonen de reisrichting. De vlag ‘Start + eind’ betekent dat je terugkeert bij dezelfde plek. Bij een grijze lijn staat het vervoer nog open of is een transfer voorzien.</p>'+
  '<div class="borderhelp"><i></i><span>Een stippelrand markeert een concept, idee of voorstel. De dagplanning toont de selectie.</span></div>'+
  (!west?'':!inDemo()?'<button class="examplelink" data-action="demo">'+ico('route')+'Verken de voorbeelddag'+ico('right')+'</button>':'<button class="examplelink" data-action="enddemo">Terug naar de eigen reis'+ico('right')+'</button>')+
- '<details><summary>De kaart gebruiken</summary><p>Kies een bestemming of zoek op dag, plaats of activiteit. Tik op een stop om in te zoomen en de details te lezen. Met het vizier zie je weer de hele route of dag.</p><p>De stippen op de volledige route zijn bestemmingen. Bij inzoomen verschijnen campings en activiteiten. De kaart opent tijdens de reis op de lokale reisdag, behalve bij een rechtstreekse link naar een dag.</p><p>De kaartpunten zijn indicatief. Bij een geopende dag worden wegen en voetpaden waar mogelijk automatisch berekend. Alleen de coördinaten van de zichtbare trajecten gaan naar OSRM. Een gestippelde schets is een raming. Tik op het dagtotaal voor de details. Een doorlopende oranje lijn is je eigen GPX-spoor. Het groene punt is de start, het witte het einde. Voor navigatie gebruik je het adres of de officiële ingang. De gedownloade kaart werkt offline in een browser. Voor Google Maps en andere links is internet nodig.</p></details>'+
+ '<details><summary>De kaart gebruiken</summary><p>Kies een bestemming of zoek op dag, plaats of activiteit. Tik op een stop om in te zoomen en de details te lezen. Met het vizier zie je weer de hele route of dag.</p><p>De stippen op de volledige route zijn bestemmingen. Bij inzoomen verschijnen campings en activiteiten. De kaart opent tijdens de reis op de lokale reisdag, behalve bij een rechtstreekse link naar een dag.</p><p>De kaartpunten zijn indicatief. Bij een geopende dag worden wegen en voetpaden waar mogelijk automatisch berekend. Alleen de coördinaten van de zichtbare trajecten gaan naar OSRM. Een gestippelde schets is een raming. Tik op het dagtotaal voor de details. Voor navigatie gebruik je het adres of de officiële ingang. De gedownloade kaart werkt offline in een browser. Voor Google Maps en andere links is internet nodig.</p></details>'+
  '<details><summary>Bronnen en kaart</summary><p>Deze kaart is bedoeld voor routeplanning.</p><p>Kustlijnen en grenzen van Natural Earth via QGIS. Kaartpunten mede gebaseerd op Campendium, Good Sam, Tioga Tours en Natural Resources Canada. Het reliëf is illustratief en de sfeerfoto is gegenereerd.</p></details>'+
  '<button class="projectlink" data-action="menu">Privégegevens</button>'
 }
@@ -2024,7 +2004,7 @@ function openDialog(isInfo){
  $('#info').hidden=!isInfo;$('#days').hidden=$('#searchbar').hidden=isInfo;
  if(!isInfo){
   $('#today').hidden=!today;$('#today').textContent='Vandaag · dag '+today;$('#today').dataset.action='go';$('#today').dataset.val=today;
-  $('#search').value='';findDays()
+  $('#search').value='';dayFilterRow();findDays()
  }else $('#info').innerHTML=legendContent();
  if(!calendar.open)calendar.showModal();calendar.scrollTop=0;
  if(!isInfo){
@@ -2034,8 +2014,7 @@ function openDialog(isInfo){
 }
 
 const actions={
- menu:openMenu,filter:chooseMode,status:setStatus,travel:setTravel,savestay:()=>shareStay(),prep:v=>{location.href=prepUrl(v||(D&&!inDemo()?'dag-'+D:''))},newact:()=>prep.activityForm(),editact:k=>prep.activityForm(k),daynote:()=>prep.noteForm(),staystatus:(v,b)=>{for(const x of b.parentNode.children)x.setAttribute('aria-pressed',String(x===b))},streets:toggleStreets,
- track:(n,button)=>trackDialog(+n,button.dataset.id),applytrack:()=>changeTrack(false),deletetrack:()=>changeTrack(true),
+ menu:openMenu,filter:chooseMode,status:setStatus,travel:setTravel,savestay:()=>shareStay(),prep:v=>{location.href=prepUrl(v||(D&&!inDemo()?'dag-'+D:''))},newact:()=>prep.activityForm(),editact:k=>prep.activityForm(k),moveact:(v,b)=>moveActivity(b.dataset.id,D+ +v),addidea:(v,b)=>addIdea(guideFor({id:b.dataset.id})),undo:undoStatus,nextopen:nextOpen,look:v=>{look=v;F='';recalculate();updateUI()},dayfilter:v=>{dayFilter=v;for(const b of $('#dayfilter').children)b.setAttribute('aria-pressed',String(b.dataset.val===v));findDays()},daynote:()=>prep.noteForm(),staystatus:(v,b)=>{for(const x of b.parentNode.children)x.setAttribute('aria-pressed',String(x===b))},streets:toggleStreets,
  segments:()=>routeDetail(),tonight:()=>{const s=run?.night||run?.last?.stay&&run.last||run?.prev;if(s)openStay(s.id)},retry:retryRoad,schematic:()=>{run.fallback=!run.fallback;if(calendar.open)calendar.close();$('#ride4').innerHTML=totalLine(run);fit()},
  lodging:k=>openStay(k),campmap:(d,b)=>openStay(b.dataset.stop,+d),savepos:()=>saveStay(),resetpos:()=>saveStay(true),
  stayfocus:k=>{calendar.close();if(F===k)F='';focusStop(k)},
@@ -2045,7 +2024,7 @@ const actions={
  demo:openExample,enddemo:exitExample,
  home:()=>goStage(D?S:0),stage:v=>goStage(v),go:(v,b)=>goDay(+v,b.dataset.stop||''),day:()=>inDemo()?exitExample():goDay(D||(S?stages[S][1]:today||prevDay)),
  prev:()=>!inDemo()&&goDay(D-1),next:()=>!inDemo()&&goDay(D+1),calendar:()=>openDialog(false),close:()=>calendar.close(),info:()=>openDialog(true),
- focus:locationAction,alternatives:toggleAlt,plus:()=>zoom(1.65,undefined,true),minus:()=>zoom(1/1.65,undefined,true),
+ focus:locationAction,plus:()=>zoom(1.65,undefined,true),minus:()=>zoom(1/1.65,undefined,true),
  full:()=>{wide=!wide;app.classList.remove('expanded','small');updateUI()},
  fit:()=>{if(F){F='';listDay();updateHash()}fit()},
  size:()=>sizeSheet(app.classList.contains('expanded')?'':app.classList.contains('small')?'':'expanded')
@@ -2068,6 +2047,10 @@ calendar.addEventListener('click',e=>{if(e.target===calendar){let r=calendar.get
 document.addEventListener('keydown',e=>{
  if(e.target?.matches?.('input,textarea,select,[contenteditable]')||bookOpen||calendar.open||e.altKey||e.ctrlKey||e.metaKey)return;
  const k=e.key;if(k==='Escape'){if(wide)actions.full();else if(F)actions.fit();else if(inDemo())exitExample();else if(D||S)actions.home();return}
+ const pick={d:'0',c:'1',i:'2',n:'nee'}[k.toLowerCase()];
+ if(D&&F&&pick&&!e.repeat){document.querySelector('#entry-'+CSS.escape(F)+' [data-action=status][data-val="'+pick+'"]')?.click();return}
+ if(k.toLowerCase()==='z'&&undoList.length){undoStatus();return}
+ if(k.toLowerCase()==='v'&&D&&west&&!inDemo()){chooseMode(choice===PROPOSAL?1:PROPOSAL);return}
  if(k==='+'||k==='=')actions.plus();if(k==='-')actions.minus();
  if(!k.startsWith('Arrow'))return;
  if(e.target===canvas){
@@ -2075,28 +2058,40 @@ document.addEventListener('keydown',e=>{
  }
  if(D&&k==='ArrowLeft')actions.prev();if(D&&k==='ArrowRight')actions.next()
 });
+document.addEventListener('change',e=>{const k=e.target?.dataset?.time;if(k&&D){savePlanning('times',routeKey(D,k),e.target.value);toast('Tijd bewaard')}});
 const active=new Map();let start=null,suppressUntil=0,handleY=0,lastTap={at:0};
 function gesture(){
  let [p,q]=[...active.values()];if(!p)return;
  let mid=q?[(p[0]+q[0])/2,(p[1]+q[1])/2]:p;
  return {mid,dist:q?Math.hypot(p[0]-q[0],p[1]-q[1]):0,anchor:asWorld(mid),s:cam.s}
 }
+// Lang drukken of rechts klikken op de kaart voegt daar een activiteit toe.
+let pressTimer=0;
+function addHere(x,y){
+ clearTimeout(pressTimer);if(!D||db.state!=='aan'||inDemo()||bookOpen||calendar.open||tiny)return;
+ const [a,b]=asWorld([x,y]),pos=[+(Math.atan(Math.sinh((60-b)*rad))/rad).toFixed(6),+(a-120).toFixed(6)];
+ if(!fixedPoint(pos))return;
+ active.clear();start=null;canvas.classList.remove('drag');suppressUntil=performance.now()+400;
+ prep.activityForm('',D,{pos,type:'activity'})
+}
+canvas.addEventListener('contextmenu',e=>{e.preventDefault();if(e.pointerType!=='touch')addHere(e.clientX,e.clientY)});
 function down(e){
  if(e.button>0)return;cancelAnimationFrame(raf);
+ clearTimeout(pressTimer);if(e.target===canvas&&!active.size)pressTimer=setTimeout(()=>addHere(e.clientX,e.clientY),650);
  active.set(e.pointerId,[e.clientX,e.clientY]);start=gesture();
  if(e.target===canvas)canvas.setPointerCapture(e.pointerId);
- if(active.size>1)suppressUntil=performance.now()+450
+ if(active.size>1){clearTimeout(pressTimer);suppressUntil=performance.now()+450}
 }
 function move(e){
  if(!active.has(e.pointerId)||!start)return;
  active.set(e.pointerId,[e.clientX,e.clientY]);let {mid,dist}=gesture();
  if(!dist&&Math.hypot(mid[0]-start.mid[0],mid[1]-start.mid[1])<4&&suppressUntil<performance.now())return;
- canvas.classList.add('drag');suppressUntil=performance.now()+350;
+ clearTimeout(pressTimer);canvas.classList.add('drag');suppressUntil=performance.now()+350;
  let s=clamp(start.s*(dist&&start.dist?dist/start.dist:1),Math.min(75,base.s*.52),cap);
  const [dx,dy]=unrot([(mid[0]-box.x)/s,(mid[1]-box.y)/s]);cam=boundMap({x:clamp(start.anchor[0]-dx,-7.3,6.1),y:clamp(start.anchor[1]-dy,-4.5,6.8),s});schedule()
 }
 function up(e){
- if(!active.has(e.pointerId))return;active.delete(e.pointerId);start=gesture();
+ clearTimeout(pressTimer);if(!active.has(e.pointerId))return;active.delete(e.pointerId);start=gesture();
  if(!active.size)canvas.classList.remove('drag');
  if(suppressUntil>performance.now()){suppressUntil=performance.now()+200;return}
  if(e.target===canvas&&e.type==='pointerup'){
@@ -2105,7 +2100,7 @@ function up(e){
   else lastTap={x,y,at}
  }
 }
-for(let t of [canvas,pins]){
+if(!tiny)for(let t of [canvas,pins]){
  t.addEventListener('pointerdown',down);
  t.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-clamp(e.deltaY,-150,150)*.0035),[e.clientX,e.clientY])},{passive:false})
 }
@@ -2118,7 +2113,8 @@ $('#handle').addEventListener('pointerup',e=>{
  sizeSheet(changed>0?(app.classList.contains('expanded')?'':'small'):(app.classList.contains('small')?'':'expanded'))
 });
 window.addEventListener('resize',()=>{cancelAnimationFrame(raf);requestAnimationFrame(resize)});
-window.addEventListener('hashchange',()=>{restoreSize();F='';alternatives=false;readHash();if(bookOpen)guideMap(0);else updateUI()});
+window.addEventListener('hashchange',()=>{restoreSize();F='';if(tiny){wide=true;sortGuide();recalculate()}readHash();if(bookOpen)guideMap(0);else updateUI()});
+if(tiny){app.classList.add('tiny');choice=PROPOSAL}
 recalculate();readHash();updateUI(false);resize();
 
 document.fonts.ready.then(()=>{resize();if(F&&!bookOpen)reveal()});
@@ -2137,3 +2133,4 @@ document.addEventListener('click',e=>{
 },true);
 // Pas nu verbinden: de kaart staat al in beeld.
 if(west)db.resume();else{db.load();$('#navprep').href=prepUrl()}
+if(west)loadGuide(code,['REISGIDS','INFO','FOTOS'],g=>{guide=g;sortGuide();recalculate();if(wanted)findWanted();updateUI(false)});
