@@ -21,3 +21,8 @@
 !/assets/*.webp
 !/tools/controleren.py
 !tools/meten.py
+
+!/docs/reizen/*/BOEKINGSPLAN.md
+!/docs/reizen/*/CAMPINGKEUZES.md
+!/docs/reizen/*/REISGIDS.md
+!/tools/reisbronnen.py

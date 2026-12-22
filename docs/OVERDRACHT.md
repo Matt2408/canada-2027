@@ -119,6 +119,41 @@ Het bestand moet bij de route passen: dezelfde `revision`, dagen en verblijven. 
 
 **Privé-JSON downloaden** exporteert het geladen bestand uit dit tabblad. Latere wijzigingen in Firestore komen niet automatisch terug in Excel of die download. Gebruik deze export dus niet als volledige reservekopie van de gedeelde planning.
 
+## Reisbronnen
+
+Elke map onder `docs/reizen/` bevat één openbare reis. De mapnaam is de stabiele reiscode. Gebruik kleine letters, cijfers en verbindingsstreepjes. Kies een unieke code, ook bij een volgend bezoek aan dezelfde bestemming. De titels en controles horen bij de reis. Het formaat bevat geen vaste bestemming, aantal dagen, vervoermiddel of type verblijf.
+
+Maak voor een nieuwe reis drie lege tabellenbestanden met één voorbeelddag. Het commando weigert een bestaande map te overschrijven.
+
+```bash
+python tools/reisbronnen.py docs/reizen/voorbeeld --nieuw
+```
+
+Vervang de voorbeelddag en vul de tabellen in. Laat bij een reis zonder campings de kop en scheidingsregel van Kandidaten staan. Gebruik één rij per regel en geen verticale streep in een cel. Houd de kolomnamen gelijk. Controleer en bekijk de export vanuit de hoofdmap van het project.
+
+```bash
+python tools/reisbronnen.py docs/reizen/west-canada
+python tools/reisbronnen.py docs/reizen/west-canada --json
+```
+
+De tweede opdracht schrijft `reisbronnen/1` met `reis` en vijf lijsten naar standaarduitvoer. Alleen tabelrijen gaan mee. Inleidingen zijn leeswijzers. Bewaar geen tweede export in Git. Deze uitvoer is geen Firestore-reservekopie.
+
+| Lijst | Sleutel binnen de reis | Koppeling |
+|---|---|---|
+| `dagen` | `dag` vanaf 1 | Koppel aan de dagweergave en laat eigen notities intact. |
+| `activiteiten` | `bron` als tekst | Vergelijk met `gids.acts[][0]` als tekst. Zoek binnen de dag in `stops` en `other` via `locations[id].sourceId` of anders het stop-ID. Neem bij geen of meerdere treffers niets automatisch over. |
+| `verblijven` | `stop` en `dag` | Controleer de stop op de eerste dag van het verblijf. Haal de einddag uit de actuele route. |
+| `kandidaten` | `stop` en `plek` | Locatiegebonden opties. Bewaar letters en voorloopnullen. Vul het privéveld `site` nooit vanuit de kandidatenlijst. |
+| `acties` | `id` | Suggestie voor een taak. De dag geeft het verband met de route aan en is geen vervaldag. |
+
+Afstanden in km en duur in minuten zijn optioneel. Ontbrekende getallen worden `null`. De controle zoekt naar dubbele sleutels, ontbrekende dagen, onbekende locaties en enkele patronen van privégegevens. Lees ook vrije tekst, titels en de diff handmatig. Kopieer geen originele HTML, scripts, bijlagen of voorbeeldmails naar de openbare site. Geef tabelinhoud als tekst weer.
+
+### Grenzen van de huidige back-end
+
+De reiscode zit nu alleen in de bronexport. De huidige site gebruikt onder meer `planning/reis`, keuzes per dag en stop, lokale sleutels per pad en een eigen formaat voor reservekopieën. Twee reizen kunnen daardoor dezelfde sleutels gebruiken. Importeer de tabellen niet rechtstreeks als gedeelde documenten.
+
+Ontwerp vóór de koppeling een migratie met terugweg voor de bestaande reis. Controleer per reis het lidmaatschap, de kaartversie, lokale opslag, wachtende wijzigingen en de bestemming van herstelbestanden. Houd bestaande ID’s herkenbaar. Test met gelijke dag- en stopcodes in twee reizen dat lezen, wijzigen en herstellen beperkt blijven tot de juiste reis. Pas regels, client en herstelcontrole samen aan. De huidige regels en verzamelingen zijn in deze overdracht ongewijzigd.
+
 ## Opslag op het apparaat
 
 Alle sleutels in `localStorage` beginnen met `roadbook:<pad>:`. Daarna volgt `statuses`, `travel`, `addresses` (hotel en kaartpunten), `filter`, `roadopts`, `tracks.1` (GPX), `geo-4-…` (berekende routes), `db` (welke verzamelingen gekoppeld zijn) en `dbwacht` (wachtende wijzigingen). **GPX-sporen, filter en route-instellingen worden niet gedeeld.**

@@ -58,7 +58,7 @@ De gebruiker plakt alleen de link van een wandeling. De wandellijn komt waar mog
 - Beoordeel activiteiten op uitzicht, natuur en haalbaarheid met een jong kind. Vermeld bij wandelingen of een buggy volstaat of een draagzak nodig is. Neem eerder afgewezen activiteiten niet stilzwijgend opnieuw op.
 - Voor campings in nationale parken is een eerste selectie gemaakt. Bewaar per camping maximaal drie voorkeuren met onderbouwing in de privéplanning. Controleer per plek de toegangsweg, maximale voertuiglengte, ruimte voor de uitschuifbare zijkant, vlakke ondergrond, stroom en afstand tot verkeer en open water. Een kaart of review geeft geen uitsluitsel over de pasvorm.
 
-### Voorstel voor de voorbereidingslijst in fase 4
+### Controles voor de voorbereidingslijst
 
 Houd drie vragen uit elkaar. Past de plek bij het voertuig en het gezin? Wanneer accepteert de beheerder aanvragen voor de gewenste verblijfsduur? Heeft de beheerder de keuze bevestigd? Een voorkeur, prijs of open loket is op zichzelf geen bevestiging.
 
@@ -74,6 +74,24 @@ Controleer bij de beheerder of een vaste openingsdag, een voortschrijdend venste
 - Safari op iPhone: inloggen en delen
 - Controleer de openingsmomenten per park opnieuw bij de beheerder. De eerdere lijst was deels gebaseerd op zoekresultaten. Neem geen algemene termijn over zonder de parkregels te controleren.
 - Lake O'Hara werkt met een loting. Toegangsregels voor Joffre Lakes in 2027 zijn nog niet bekend.
+
+## Reisvoorbereiding voor deze en volgende reizen
+
+De openbare inhoud uit drie eerdere HTML-bestanden staat nu in herbruikbare tabellen. De latere campinganalyse vult de eerdere gids aan. De huidige route bepaalt de verblijven. Bij de gewijzigde tussenstop blijft de bestaande stopcode `hat` behouden. De oude voorwaarden zijn vervallen.
+
+| Bron | Overgedragen | Volgende stap op de site |
+|---|---|---|
+| [Boekingsplan](reizen/west-canada/BOEKINGSPLAN.md) | 19 verblijven met controles en alternatieven, 12 acties | Toon voorstellen bij Voorbereiden. Laat een lid zelf een taak aanmaken. |
+| [Campingkeuzes](reizen/west-canada/CAMPINGKEUZES.md) | 30 kandidaten op 10 locaties met pluspunt en controle per plek | Toon de vergelijking bij het verblijf. Houd voorkeur en toewijzing apart. |
+| [Reisgids](reizen/west-canada/REISGIDS.md) | 35 dagideeën en 209 gidsregels inclusief varianten en logistiek | Toon de toelichting bij de dag en koppel alleen gecontroleerde activiteiten aan de kaart. |
+
+De tabellen en de [export](OVERDRACHT.md#reisbronnen) zijn klaar voor integratie. De site leest ze nog niet. Oude bevestigingen, tijden, bedragen, correspondentie en persoonsgegevens zijn weggelaten. Beschouw routes, geschiktheid en toegangsregels als aanwijzingen die opnieuw controle vragen.
+
+### Volgorde van de integratie
+
+1. Kies een vaste reiscode per reis. Maak eerst de scheiding tussen reizen in de site en de database aantoonbaar met twee fictieve reizen. Behoud de bestaande route, gedeelde keuzes en reservekopieën.
+2. Koppel de openbare tabellen alleen-lezen. Controleer alle broncodes en toon verschillen vóór een import. Bij routeversie 2 hebben 65 van 209 gidsregels een overeenkomstige stop op dezelfde dag. Beoordeel de overige 144 afzonderlijk. Voorkom dubbele ritten, automatische herplaatsing van afvallers en ongewenste nieuwe kaartpunten.
+3. Laat leden bewust voorstellen overnemen. Controleer dat herhalen geen taken verdubbelt of privékeuzes overschrijft. Test per reis de filters, kosten, rechten, export en het herstel van een reservekopie in de emulator.
 
 ## Eerdere versies
 
