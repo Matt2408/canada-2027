@@ -92,6 +92,21 @@ details[open]>summary:before{transform:rotate(45deg)}
 .seg{display:flex;gap:3px;padding:4px;border-radius:26px;background:#06130f;border:1px solid #ffffff1c}
 .seg button{flex:1;min-height:40px;padding:0 8px;border-radius:22px;font-size:14px;font-weight:700;color:#bdd1c6;text-align:center}
 .seg button[aria-pressed=true]{background:var(--lime);color:#0f200c}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 15px;border-radius:22px;border:1px solid #ffffff38;font-size:14px;font-weight:700;color:#dce8e0}
+.chips button[aria-pressed=true]{background:var(--lime);border-color:var(--lime);color:#0f200c}
+.found{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#b3c5ba;font-size:14px}
+.acthead .tags{display:flex;flex-wrap:wrap;gap:6px;margin:5px 0 3px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags i{padding:2px 9px;border-radius:12px;background:#bbf53f1f;color:#d9f5a0;font:700 12px/1.5 DM,sans-serif}
+.tags .a0{background:var(--lime);color:#0f200c}.tags .a1{background:#2f6b45;color:#f1fbe6}.tags .a2,.tags .a3{background:#ffffff1c;color:#dce8e0}
+/* Snel kiezen: de knoppen blijven op dezelfde plek onder de duim. */
+.pick{padding:20px}.pick h1{font-size:clamp(24px,6.4vw,34px);line-height:1.15;overflow-wrap:anywhere}.pick .over{color:var(--lime);font-size:14px;font-weight:700}
+.pick .what{color:#b3c5ba;font-size:14px}.daynav{gap:14px}.planner #pickDay{flex:1;min-width:0;max-width:320px;min-height:44px;padding:9px 13px;font:400 15px/1.4 DM,sans-serif;color:#f6faf3;background:#06150e;border:1px solid #c4d6c740;border-radius:13px;text-overflow:ellipsis}
+.pickbar{position:sticky;z-index:4;bottom:calc(72px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:9px;padding:9px;border-radius:34px;background:#0a1b13f2;border:1px solid #ffffff24}
+.planner .pickbar .btn{width:100%;min-height:54px;padding:0 6px;font-size:16px}
+.seg small{display:block;font-size:12px;font-weight:400;opacity:.8}.keys{display:none}
+.acthead .why{color:#e6efe8}
 /* Verblijven */
 .stays{display:grid;gap:12px}
 .staycard{display:grid;gap:7px;padding:17px;border-radius:20px;background:linear-gradient(145deg,#142c22f2,#0c1e16f2);border:1px solid #ffffff1c;align-content:start}
@@ -119,7 +134,7 @@ details[open]>summary:before{transform:rotate(45deg)}
 .checkline{display:flex;align-items:center;gap:11px;min-height:44px}.checkline input{width:22px;height:22px;accent-color:var(--lime)}
 .filebtn{position:relative;overflow:hidden;cursor:pointer}.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .tools{display:grid;gap:10px;grid-template-columns:1fr 1fr}
-.searchbox{grid-column:1/-1;position:relative}.searchbox svg{position:absolute;left:14px;top:15px;width:18px;height:18px;color:#a9bbb0}.planner .searchbox input{padding-left:42px}
+.searchbox,.tools:has([data-filter=advies]) [data-filter=dag]{grid-column:1/-1}.searchbox{position:relative}.searchbox svg{position:absolute;left:14px;top:15px;width:18px;height:18px;color:#a9bbb0}.planner .searchbox input{padding-left:42px}
 /* Taken en kosten */
 .quick{display:grid;grid-template-columns:1fr auto;gap:10px}.quick input{grid-column:1/-1}
 .masonry{display:grid;gap:16px}
@@ -152,10 +167,11 @@ details[open]>summary:before{transform:rotate(45deg)}
  .planner dialog{margin:auto 0 0;border-radius:26px 26px 0 0;max-height:92dvh}
 }
 @media(max-width:350px){.grid{grid-template-columns:1fr}}
-@media(min-width:620px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.stays{grid-template-columns:repeat(2,minmax(0,1fr))}.tools{grid-template-columns:2fr 1.3fr 1fr}.searchbox{grid-column:auto}.quick{grid-template-columns:1fr 180px auto}.quick input{grid-column:auto}}
+@media(min-width:620px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.stays{grid-template-columns:repeat(2,minmax(0,1fr))}.tools{grid-template-columns:2fr 1.3fr 1fr}.searchbox,.tools:has([data-filter=advies]) [data-filter=dag]{grid-column:auto}.tools:has([data-filter=advies]){grid-template-columns:2fr 1.3fr 1fr 1fr}.quick{grid-template-columns:1fr 180px auto}.quick input{grid-column:auto}}
 @media(min-width:900px){
  body.planner{padding-bottom:30px}
  #bar{display:none!important}
+ .pickbar{bottom:18px}.keys{display:block}
  #top{padding:10px max(24px,calc(50vw - 560px));gap:22px}
  .toplinks{display:flex;gap:24px;margin-left:12px}
  .toplinks a{position:relative;padding:12px 0;color:#c5d0ca;font-size:15px}.toplinks svg{display:none}

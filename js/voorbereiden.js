@@ -10,11 +10,11 @@ export function readPlace(text){
  try{title=name?decodeURIComponent(name.replaceAll('+',' ')):''}catch{}
  return {pos:[+found[1],+found[2]],name:title}
 }
-// Zoekt een plaats bij OpenStreetMap, hooguit één keer per seconde. region beperkt de uitkomst tot een gebied.
+// Zoekt een plaats bij OpenStreetMap, hooguit één keer per seconde. Met box alleen binnen dat gebied: west, noord, oost, zuid.
 let lastSearch=0;
-export async function searchPlaces(text,west,near){
+export async function searchPlaces(text,west,near,box){
  const wait=lastSearch+1100-Date.now();if(wait>0)await new Promise(ok=>setTimeout(ok,wait));lastSearch=Date.now();
- const area=west?'&countrycodes=ca&bounded=1&viewbox=-129,54,-113,48':near?'&viewbox='+[near[1]-8,near[0]+6,near[1]+8,near[0]-6].map(v=>v.toFixed(2)).join(','):'';
+ const area=box?'&bounded=1&viewbox='+box.map(v=>v.toFixed(2)).join(',')+(west?'&countrycodes=ca':''):west?'&countrycodes=ca&bounded=1&viewbox=-129,54,-113,48':near?'&viewbox='+[near[1]-8,near[0]+6,near[1]+8,near[0]-6].map(v=>v.toFixed(2)).join(','):'';
  // De zoekdienst weigert aanvragen zonder afzender. Alleen het adres van de site gaat mee, niet de pagina.
  const reply=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&accept-language='+(west?'en':'nl')+area+'&q='+encodeURIComponent(text),{credentials:'omit',referrerPolicy:'origin'});
  if(!reply.ok)throw Error();
@@ -70,7 +70,7 @@ export function createPrep({$,esc,ico,db,trip,locs,shared,page,west,near,goDay,g
   const row=shared.activities[key]||start,time=vault()?.times?.[n+'_'+id]||'';
   editing={id,key,own,n,item,bron:start.bron};place=row.pos?{pos:row.pos,query:row.zoek||''}:null;
   page(id?'Activiteit wijzigen':'Activiteit toevoegen',wrap((own?
-   '<div class="overline">1 · Waar is het?</div><label>Zoek op naam, of plak een Google Maps-link of coördinaten<input id="actPlace" autocomplete="off" maxlength="600" value="'+esc(start.vraag||'')+'" placeholder="Bijvoorbeeld: Maligne Canyon"></label><button class="trackbtn" data-prep="search">Zoek plaats</button><div id="placeList" class="preplist"></div><p id="placeNow" role="status">'+(place?'De huidige plaats blijft bewaard.':'')+'</p><div class="overline fileHead">2 · Wat ga je doen?</div>'+
+   '<div class="overline">1 · Waar is het?</div><label>Zoek op naam, of plak een Google Maps-link of coördinaten<input id="actPlace" autocomplete="off" maxlength="600" value="'+esc(start.vraag||'')+'" placeholder="Bijvoorbeeld: Maligne Canyon"></label><button class="trackbtn" data-prep="search">Zoek plaats</button><div id="placeList" class="preplist"></div><p id="placeNow" role="status">'+(!place?'':id?'De huidige plaats blijft bewaard.':'De plaats komt uit de reisgids: '+esc(place.query)+'. Zoeken hoeft alleen als die niet klopt.')+'</p><div class="overline fileHead">2 · Wat ga je doen?</div>'+
    field('actName','Naam',row.naam||'','maxlength="80"')+'<div class="filterrow statuspick" role="group" aria-label="Soort activiteit">'+types.map(([t,label])=>'<button data-prep="type" data-id="'+t+'" aria-pressed="'+((row.type||'walk')===t)+'">'+label+'</button>').join('')+'</div>':'<h3>'+esc(locs[id].name)+'</h3><p>Deze activiteit hoort bij de vaste route. De naam en plaats blijven gelijk.</p>')+
    '<label>Dag<select id="actDay">'+trip.days.map(d=>'<option value="'+d.day+'"'+(d.day===n?' selected':'')+'>Dag '+d.day+' · '+esc(d.title)+'</option>').join('')+'</select></label><div class="editGrid5">'+
    (shared.planning?field('actTime','Tijd (mag leeg)',time,'type="time"'):'')+(own?field('actMin','Duur in minuten (mag leeg)',row.minuten||'','inputmode="numeric" maxlength="4"'):'')+'</div>'+(own?field('actLink','Link, bijvoorbeeld AllTrails (mag leeg)',row.link||'','type="url" maxlength="500"'):'')+
@@ -84,17 +84,24 @@ export function createPrep({$,esc,ico,db,trip,locs,shared,page,west,near,goDay,g
   if(p.name&&!$('#actName').value)$('#actName').value=p.name.slice(0,80)
  }
  let found=[];
- async function search(button){
+ // Het gebied rond de route van de gekozen dag. Zo komt een veelvoorkomende naam uit de buurt.
+ function dayBox(n){
+  const points=[n-1,n].flatMap(k=>{const d=trip.days[k-1];return d?d.stops.concat(d.other):[]}).map(s=>locs[s.id]?.pos).filter(Boolean);
+  if(!points.length)return null;const lat=points.map(p=>p[0]),lon=points.map(p=>p[1]);
+  return [Math.min(...lon)-.8,Math.max(...lat)+.5,Math.max(...lon)+.8,Math.min(...lat)-.5]
+ }
+ async function search(button,wide=false){
   const text=$('#actPlace').value.trim(),direct=readPlace(text),info=$('#placeNow');
   if(direct){choosePlace({pos:direct.pos,name:direct.name,query:direct.name});return}
   if(/^https?:/.test(text)){info.textContent='Deze korte link bevat geen plaats. Open hem en kopieer het volledige adres, of zoek op naam.';return}
   if(text.length<3){info.textContent='Typ minstens drie letters.';return}
   button.disabled=true;info.textContent='Zoeken…';
   try{
-   found=(await searchPlaces(text,west,near())).filter(r=>validPoint(r.pos));
+   const box=wide?null:dayBox(+$('#actDay').value),look=async b=>(await searchPlaces(text,west,near(),b)).filter(r=>validPoint(r.pos));
+   let close=!!box;found=await look(box);if(close&&!found.length){close=false;found=await look(null)}
    if(!info.isConnected)return;
    info.textContent=found.length?'Kies de juiste plaats.':'Niets gevonden. Probeer een andere naam of plak een Google Maps-link.';
-   $('#placeList').innerHTML=found.map((r,i)=>'<button data-prep="place" data-id="'+i+'"><span><strong>'+esc(r.name)+'</strong><small>'+esc(r.detail)+'</small></span>'+ico('right')+'</button>').join('')
+   $('#placeList').innerHTML=found.map((r,i)=>'<button data-prep="place" data-id="'+i+'"><span><strong>'+esc(r.name)+'</strong><small>'+esc(r.detail)+'</small></span>'+ico('right')+'</button>').join('')+(close?'<button data-prep="wide"><span><strong>Zoek verder weg</strong><small>Dit zijn de plaatsen in de buurt van deze dag.</small></span>'+ico('search')+'</button>':'')
   }catch{info.textContent='Zoeken lukt nu niet. Plak een Google Maps-link of coördinaten.'}
   finally{button.disabled=false}
  }
@@ -138,7 +145,7 @@ export function createPrep({$,esc,ico,db,trip,locs,shared,page,west,near,goDay,g
   page('Notitie · Dag '+n,wrap(area('dayNote','Zichtbaar voor jullie beiden. Zet hier geen namen, adressen of creditcardgegevens.',vault()?.notes?.[n],3000)+'<p id="prepMsg" role="status"></p><div class="line tools4"><button data-prep="savenote">Bewaar notitie</button></div>'))
  }
  const steps={
-  search,place:b=>choosePlace(found[+b.dataset.id]),
+  search,wide:b=>search(b,true),place:b=>choosePlace(found[+b.dataset.id]),
   type:b=>{for(const x of b.parentNode.children)x.setAttribute('aria-pressed',String(x===b))},
   saveact:saveActivity,removeact:removeActivity,
   savenote(){const text=$('#dayNote').value.trim();if(personal(text)){say(refused);return}saveNote(getDay(),text);refresh.close()}
