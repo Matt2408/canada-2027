@@ -1,6 +1,6 @@
 # West-Canada · Routekaart
 
-Dagplanning en kaart voor een camperreis. De openbare gegevens bevatten dagnummers en locaties. De kalender en reserveringen zijn alleen te zien na het kiezen van een eigen bestand.
+Dagplanning en kaart voor een camperreis. De openbare gegevens bevatten dagnummers en locaties. De kalender en reserveringen zijn alleen te zien na inloggen of na het kiezen van een eigen bestand.
 
 ## Openen
 
@@ -25,6 +25,15 @@ Gebruik GitHub Pages vanaf de hoofdmap van de goedgekeurde branch. Lokaal werkt 
 - `python tools/meten.py` werkt `foot`, `detour` en `offroad` bij na een wijziging van kaartpunten of campings, bijvoorbeeld `python tools/meten.py 11` voor dag 11.
 - Openbare campinginformatie staat in `gids.campinfo` in `data/kaart.json`, met de officiële pagina als bron. Zet er geen eigen boeking of reisdatum bij.
 - De Uber-knop op dag 1 stuurt het ingevulde hoteladres pas naar Uber als je erop tikt.
+
+## Gedeelde planning
+
+- Na inloggen met Google via Privé delen leden statussen, vervoerskeuzes, reisdatums, tijden en per verblijf de status, check-in, check-out, prijs en plaats. De gegevens staan in Firestore, niet in Git. Zonder inloggen blijft de site werken met de openbare gegevens en de keuzes op het apparaat.
+- Boekingsnummers, betaalstatus, voorwaarden, details, notities en het hoteladres gaan nooit online. `js/database.js` en `firestore.rules` laten alleen de genoemde velden toe.
+- Een gekozen Excel- of JSON-bestand blijft lokaal, tot je in het menu kiest voor "Deel deze gegevens".
+- Toegang: voeg in Firebase in de verzameling `leden` een document toe met het Google-adres in kleine letters als document-ID. Zet die adressen nooit in Git.
+- Na een wijziging van `firestore.rules` plak je de inhoud opnieuw in Firebase bij Firestore, tabblad Regels. Dit gebeurt niet automatisch.
+- `js/firebase.js` is de gebundelde Firebase SDK (Apache-2.0). Wijzig dit bestand niet met de hand.
 
 ## Onderhoud
 

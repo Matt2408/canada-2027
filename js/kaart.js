@@ -1,4 +1,5 @@
 import {readWorkbook} from './excel.js';
+import {createDatabase,shareable,stayRules} from './database.js';
 // Brondata staat los van de weergave. Een halte verwijst naar één locatie in reis.locations.
 const $=q=>document.querySelector(q),app=$('#app'),canvas=$('#atlas'),ctx=canvas.getContext('2d',{alpha:false}),pins=$('#pins');
 async function dataFile(name){
@@ -411,7 +412,7 @@ function draw(){if(bookOpen)return;drawLand();drawVictoria();drawStreets();route
 // Privésporen. Alleen opeenvolgende punten van eenzelfde segment vormen een lijn.
 
 const actById=new Map(guideData.acts.map(a=>[String(a[0]),a]));
-const storageScope='roadbook:'+location.pathname+':',trackStore=storageScope+'tracks.1',trackRecords=Object.create(null);
+const storageScope='roadbook:'+location.pathname+':',db=createDatabase(storageScope,{data:(kind,rows)=>databaseData(kind,rows),state:()=>{composeVault();databasePanel()}}),trackStore=storageScope+'tracks.1',trackRecords=Object.create(null);
 const activityKeys=new Set(['walk','boat','activity']);
 const geoDistance=([a,b],[c,d])=>12742*Math.asin(Math.min(1,Math.hypot(Math.sin((c-a)*Math.PI/360),Math.sqrt(Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180))*Math.sin((d-b)*Math.PI/360))));
 const fixedPoint=p=>Array.isArray(p)&&p.length>=2&&Number.isFinite(p[0])&&Number.isFinite(p[1])&&p[0]>=47&&p[0]<=55&&p[1]>=-128&&p[1]<=-113;
@@ -535,21 +536,56 @@ function changeTrack(remove){
 
 
 let bookOpen=false;
-let vault=null,loadedFrom='';
+let vault=null,loadedFrom='',fileVault=null;
+// Gedeelde gegevens uit de database. Een geladen bestand gaat voor zolang dit tabblad open blijft.
+const shared={planning:null,stays:{}};
+function stayRow(n,id){
+ const own=fileVault?.stays?.[n],online=shared.stays[n];
+ const row={...(online?.id===id?online:null),...(own?.id===id?Object.fromEntries(Object.entries(own).filter(([,v])=>v!=='')):null)};
+ return row.id?row:null
+}
+function composeVault(){
+ const p=shared.planning;
+ vault=fileVault||(p&&p.version===trip.revision?{schema:'west-canada/1',stays:{},notes:{},...p}:null);
+ dateStart=vault?Date.parse(vault.start+'T12:00:00Z'):NaN;today=vault?todayNumber():0;
+ $('#openGuide').classList.toggle('loaded',!!vault||db.state==='aan');$('#openGuide span').textContent=fileVault?'Privé aan':db.state==='aan'?'Gedeeld':'Privé'
+}
 
 const bookModel={
  camp:n=>guideData.camps.find(c=>c[0]<=n&&c[1]>n),
- place:c=>c[3],status:c=>'Open',nval:a=>vault?.statuses?.[a[0]]||a[3]
+ place:c=>c[3],status:c=>shared.stays[c[0]]?.status||'Open',nval:a=>vault?.statuses?.[a[0]]||a[3]
 };
 function guideMap(n,id){calendar.close();goDay(n,id)}
 function privateNotes(n){
  const note=vault?.notes?.[n];
  return note?'<div class="tripnotice privateNote"><strong>Privé · Dag '+n+'</strong><p>'+esc(note)+'</p></div>':''
 }
+function databasePanel(){
+ const box=$('#dbPanel');if(!box)return;
+ const button=(id,text)=>'<button class="projectlink" id="'+id+'">'+text+'</button>',st=db.state;
+ const count=fileVault?shareable(fileVault):null;
+ let html='<div class="overline">Samen plannen</div>';
+ if(st==='aan')html+='<h3>Gedeelde planning actief</h3><p>Ingelogd als '+esc(db.email)+'. Statussen, vervoer en campinggegevens zijn voor jullie beiden gelijk.'+(db.unsaved?' Er wachten nog wijzigingen op verbinding.':'')+'</p>'+
+  (shared.planning&&shared.planning.version!==trip.revision?'<p class="tripnotice">De gedeelde reisdatums horen bij een andere kaartversie. Laad het actuele werkboek en deel het opnieuw.</p>':'')+
+  (count?'<div class="tripnotice"><strong>Geladen bestand delen</strong><p>Online komen: de startdatum, '+Object.keys(count.planning.times).length+' tijden, '+Object.keys(count.planning.statuses).length+' activiteitstatussen en van '+Object.keys(count.stays).length+' verblijven de status, check-in, check-out, prijs en plaats. Dit vervangt de gedeelde waarden.</p><p>Boekingsnummers, betaalstatus, voorwaarden, details en notities blijven op dit apparaat.</p><button class="trackbtn" id="dbShare">Deel deze gegevens</button></div>':'')+button('dbOut','Uitloggen op dit apparaat');
+ else if(st==='geen')html+='<h3>Nog geen toegang</h3><p>'+esc(db.message)+' Voeg '+esc(db.email)+' in Firebase toe aan de verzameling leden.</p>'+button('dbRetry','Opnieuw proberen')+button('dbOut','Uitloggen');
+ else if(st==='laden')html+='<h3>Verbinden…</h3><p>De gedeelde planning wordt geladen.</p>';
+ else html+='<h3>Plan met z’n tweeën</h3><p>'+(db.message?esc(db.message):'Log in om statussen, prijzen en reisdatums op al jullie apparaten te delen.')+'</p>'+(st==='fout'?button('dbRetry','Opnieuw proberen'):'<button class="projectlink" id="dbIn"'+(db.ready?'':' disabled')+'>Inloggen met Google</button>');
+ box.innerHTML=html+'<p id="dbMsg" role="status"></p>';
+ $('#dbIn')?.addEventListener('click',()=>db.login());$('#dbRetry')?.addEventListener('click',()=>db.retry());
+ $('#dbOut')?.addEventListener('click',()=>{if(!db.unsaved||confirm('Er zijn wijzigingen die nog niet online staan. Die gaan verloren als je nu uitlogt.'))db.logout()});
+ $('#dbShare')?.addEventListener('click',async e=>{
+  e.target.disabled=true;$('#dbMsg').textContent=navigator.onLine?'Bezig met delen…':'Geen verbinding. Delen gaat verder zodra je online bent.';
+  let text='De gegevens zijn gedeeld.';
+  try{await db.share(fileVault)}catch{text='Delen is niet gelukt. Er is niets gewijzigd.';e.target.disabled=false}
+  if($('#dbMsg'))$('#dbMsg').textContent=text
+ })
+}
 function openMenu(){
- modalPage('Privégegevens','<section class="stayInfo"><div class="overline">Alleen in dit tabblad</div><h3>'+(vault?'Privéweergave actief':'Jouw planning')+'</h3>'+(vault?'<p class="tripnotice">'+esc(loadedFrom)+' · Kies na wijzigingen opnieuw het actuele werkboek.</p>':'')+'<p>Kies het actuele Excel-bestand of een privé-JSON voor reisdatums, tijden, boekingen en dagnotities. Het bestand blijft in het geheugen van dit tabblad. Vernieuw om te wissen.</p><input type="file" id="localFile" accept=".xlsx,.json" aria-label="Kies privébestand"><p id="fileStatus" role="status"></p>'+(vault?'<button class="projectlink" id="snapshot">Privé-JSON downloaden</button><button class="projectlink" id="forget">Terug naar openbare versie</button>':'')+'<button class="projectlink" data-action="info">Kaart en legenda</button></section>');
+ modalPage('Reisgegevens','<section class="stayInfo"><div id="dbPanel"></div><div class="overline fileHead">Alleen in dit tabblad</div><h3>'+(fileVault?'Privéweergave actief':'Eigen bestand')+'</h3>'+(fileVault?'<p class="tripnotice">'+esc(loadedFrom)+' · Kies na wijzigingen opnieuw het actuele werkboek.</p>':'')+'<p>Kies het actuele Excel-bestand of een privé-JSON voor reisdatums, tijden, boekingen en dagnotities. Het bestand blijft in het geheugen van dit tabblad, tenzij je het hierboven deelt. Vernieuw om te wissen.</p><input type="file" id="localFile" accept=".xlsx,.json" aria-label="Kies privébestand"><p id="fileStatus" role="status"></p>'+(fileVault?'<button class="projectlink" id="snapshot">Privé-JSON downloaden</button><button class="projectlink" id="forget">Bestand sluiten</button>':'')+'<button class="projectlink" data-action="info">Kaart en legenda</button></section>');
+ databasePanel();if(!db.ready)db.load();
  $('#snapshot')?.addEventListener('click',()=>{
-  const link=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(vault,null,2)],{type:'application/json'}));
+  const link=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(fileVault,null,2)],{type:'application/json'}));
   link.href=url;link.download='reis-prive.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
  });
  $('#forget')?.addEventListener('click',()=>location.reload());
@@ -568,9 +604,8 @@ function openMenu(){
    for(const fields of [v.times,v.statuses,v.notes])if(Object.values(fields||{}).some(x=>typeof x!=='string'))throw Error();
    if(!e.target.isConnected||!calendar.open)return;
    if(v.version!==trip.revision)throw Error();
-   loadedFrom=(/[.]xlsx$/i.test(file.name)?'Excel':'JSON-momentopname')+' geladen om '+new Date().toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'});vault=v;dateStart=Date.parse(v.start+'T12:00:00Z');today=todayNumber();
-   $('#openGuide').classList.add('loaded');$('#openGuide span').textContent='Privé aan';
-   calendar.close();$('#info').replaceChildren();recalculate();updateUI(false)
+   loadedFrom=(/[.]xlsx$/i.test(file.name)?'Excel':'JSON-momentopname')+' geladen om '+new Date().toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'});fileVault=v;composeVault();
+   recalculate();updateUI(false);if(db.state==='aan')openMenu();else{calendar.close();$('#info').replaceChildren()}
   }catch{if($('#fileStatus'))$('#fileStatus').textContent='Dit bestand past niet bij de route. Controleer de versie en de verblijfsdagen.'}
  }
 }
@@ -579,10 +614,10 @@ function campFacts(s){
  return '<div class="stayGrid5 campfacts">'+info.facts.map(([k,v])=>'<div class="fact5"><small>'+esc(k)+'</small><b>'+esc(v)+'</b></div>').join('')+'</div><a class="openlink" href="'+esc(info.url)+'"'+extAttrs+'>Officiële pagina '+ico('out')+'</a>'
 }
 function reservationPanel5(s){
- const row=vault?.stays?.[s.first],contact=guideData.contacts[s.first];
+ const row=stayRow(s.first,s.id),contact=guideData.contacts[s.first];
  const item=(k,v)=>v?'<div class="fact5 privateNote"><small>'+esc(k)+'</small><b>'+esc(v)+'</b></div>':'';
  let out=contact?'<div class="contact5"><div class="lead5">'+esc(contact[2])+'</div>'+(contact[0]?'<a href="tel:'+contact[0].replaceAll(' ','')+'">'+esc(contact[0])+'</a> ':'')+(contact[1]?'<a href="mailto:'+esc(contact[1])+'">'+esc(contact[1])+'</a>':'')+'</div>':'';
- if(!row||row.id!==s.id||s.changed||s.local)return out;
+ if(!row||s.changed||s.local)return out;
  const deadline=row.deadline?new Date(row.deadline+'T12:00:00Z').toLocaleDateString('nl-NL',{timeZone:'UTC'}):'';
  return '<div class="stayGrid5">'+item('Status',row.status)+item('Betaalstatus',row.paid)+item('Check-in',row.checkIn)+item('Check-out',row.checkOut)+item('Boekingsnummer',row.ref)+item('Plaats',row.site)+item('Bedrag',row.fee?'CAD '+row.fee:'')+item('Annuleren t/m',deadline)+'</div>'+item('Voorwaarden',row.cancel)+item('Details',row.info)+out
 }
@@ -605,7 +640,7 @@ const levelOf=status=>['Definitief','Gekozen','Geboekt','Bevestigd'].includes(st
 const statusStore=storageScope+'statuses',ownStatus=Object.create(null);
 try{for(const [k,v] of Object.entries(JSON.parse(localStorage.getItem(statusStore)||'{}')))if(/^\d+_[\w-]+$/.test(k)&&modeChoices[v])ownStatus[k]=v}catch{}
 function setStatus(level,button){
- const id=button.dataset.id;ownStatus[routeKey(D,id)]=+level;
+ const id=button.dataset.id;ownStatus[routeKey(D,id)]=+level;db.choose(routeKey(D,id),{status:+level});
  let saved=true;try{localStorage.setItem(statusStore,JSON.stringify(ownStatus))}catch{saved=false}
  ensureVisible(D,id);recalculate();F=id;alternatives=getDay(D).other.some(o=>o.id===id);updateUI(false);
  if(!saved)alert('De status blijft alleen bewaard zolang dit venster open is.')
@@ -975,8 +1010,49 @@ function travelOf(a,n){
 }
 function setTravel(v,button){
  const key=routeKey(D,button.dataset.id);if(v)ownTravel[key]=v;else delete ownTravel[key];
+ db.choose(key,{vervoer:v||null});
  try{localStorage.setItem(travelStore,JSON.stringify(ownTravel))}catch{}
  updateUI(false)
+}
+// De database meldt gedeelde gegevens en vraagt bij de eerste koppeling om de keuzes van dit apparaat.
+function databaseData(kind,rows){
+ if(kind==='eigen'){
+  const out={};
+  for(const [k,v] of Object.entries(ownStatus))(out[k]||={}).status=v;
+  for(const [k,v] of Object.entries(ownTravel))(out[k]||={}).vervoer=v;
+  return out
+ }
+ const before=JSON.stringify([ownStatus,ownTravel,shared]);
+ if(kind==='leeg'){shared.planning=null;shared.stays={}}
+ if(kind==='planning')shared.planning=rows;
+ if(kind==='verblijven')shared.stays=rows;
+ if(kind==='keuzes'){
+  const fill=(target,field,ok)=>{
+   for(const k of Object.keys(target))delete target[k];
+   for(const k of Object.keys(rows).sort())if(ok(rows[k][field]))target[k]=rows[k][field]
+  };
+  fill(ownStatus,'status',v=>!!modeChoices[v]);fill(ownTravel,'vervoer',v=>['walk','camper'].includes(v));
+  try{localStorage.setItem(statusStore,JSON.stringify(ownStatus));localStorage.setItem(travelStore,JSON.stringify(ownTravel))}catch{}
+ }
+ if(JSON.stringify([ownStatus,ownTravel,shared])===before)return;
+ composeVault();recalculate();updateUI(false)
+}
+function stayForm(s){
+ if(db.state!=='aan'||run?.demo||!s.first||s.changed)return '';
+ const row=stayRow(s.first,s.id)||{},now=row.status||s.status,booked=levelOf(now)===0;
+ const field=(k,label,extra)=>'<label>'+label+'<input id="edit-'+k+'" value="'+esc(row[k]||'')+'" autocomplete="off" '+extra+'></label>';
+ return '<details class="stayEdit edit5"><summary>Boeking bijwerken</summary><p>Deze gegevens zijn zichtbaar voor jullie beiden. Zet hier geen boekingsnummer of betaalgegevens.</p><div class="filterrow statuspick" role="group" aria-label="Status van dit verblijf">'+[['Open',!booked],['Geboekt',booked]].map(([v,on])=>'<button type="button" data-action="staystatus" data-val="'+v+'" aria-pressed="'+on+'">'+v+'</button>').join('')+'</div><div class="editGrid5">'+
+ field('checkIn','Check-in','type="time"')+field('checkOut','Check-out','type="time"')+field('fee','Prijs in CAD','inputmode="decimal" placeholder="120,00" maxlength="8"')+field('site','Plaatsnummer','maxlength="12"')+'</div><div class="line tools4"><button data-action="savestay">Bewaar en deel</button></div><p role="status" id="shareMsg"></p></details>'
+}
+async function shareStay(){
+ const s=selectedStay,row={status:document.querySelector('[data-action=staystatus][aria-pressed=true]')?.dataset.val||'Open'};
+ for(const k of ['checkIn','checkOut','fee','site'])row[k]=$('#edit-'+k).value.trim();
+ row.fee=row.fee.replace('.',',').replace(/,(\d)$/,',$10');
+ const wrong=Object.keys(row).find(k=>row[k]&&!stayRules[k](row[k]));
+ if(wrong){$('#shareMsg').textContent=wrong==='fee'?'Vul de prijs in als 120 of 120,50.':'Gebruik voor de plaats alleen letters, cijfers en spaties.';return}
+ const own=fileVault?.stays?.[s.first];if(own?.id===s.id)Object.assign(own,row);
+ db.saveStay(s.first,s.id,row).catch(()=>{if($('#shareMsg'))$('#shareMsg').textContent='Bewaren is niet gelukt.'});
+ setTimeout(()=>{if(calendar.open&&selectedStay===s){openStay(s.id,s.first);if($('#shareNote'))$('#shareNote').textContent=navigator.onLine?'Bewaard.':'Bewaard op dit apparaat. Delen volgt bij verbinding.'}},150)
 }
 function travelPicker(a){
  if(inDemo()||!activityKeys.has(kindOf(a))||locs[a.id].shuttle||!restDay(D)&&!a.from)return '';
@@ -1584,7 +1660,7 @@ function openStay(id,day=D){
 
  '<div class="line tools4">'+(focus?'<button data-action="stayfocus" data-val="'+id+'">'+ico('fit')+' Op kaart</button>':'')+
  (mapArg(s)?'<a href="'+esc(mapLinkFor(s))+'"'+extAttrs+'>Google Maps ↗</a>':'')+'</div>'+
- campFacts(s)+reservationPanel5(s)+
+ campFacts(s)+reservationPanel5(s)+'<p id="shareNote" role="status"></p>'+stayForm(s)+
  (s.key?'<details class="stayEdit" '+(!s.pos?'open':'')+'><summary>'+(s.pos?'Kaartpunt aanpassen':'Locatie invullen')+'</summary><p>Plak de coördinaten van de ingang uit Google Maps. Dit wijzigt de aansluitende dagroutes op dit apparaat. Voor de wegberekening worden deze punten online gebruikt.</p>'+
  (hotel?'<label>Hotelnaam<input maxlength="110" id="stayName" value="'+esc(s.name)+'"></label>':'')+
  '<label>Breedtegraad, lengtegraad<input id="stayGPS" autocomplete="off" placeholder="49.281, -123.118" value="'+esc(s.pos?.slice(0,2).join(', ')||'')+'"></label><div class="line tools4"><button data-action="savepos">Bewaar locatie</button>'+(s.local?'<button data-action="resetpos">Herstel bron</button>':'')+'</div><p role="status" id="stayMsg"></p></details>':'')+'</section>')
@@ -1950,7 +2026,7 @@ function openDialog(isInfo){
 }
 
 const actions={
- menu:openMenu,filter:chooseMode,status:setStatus,travel:setTravel,streets:toggleStreets,
+ menu:openMenu,filter:chooseMode,status:setStatus,travel:setTravel,savestay:()=>shareStay(),staystatus:(v,b)=>{for(const x of b.parentNode.children)x.setAttribute('aria-pressed',String(x===b))},streets:toggleStreets,
  track:(n,button)=>trackDialog(+n,button.dataset.id),applytrack:()=>changeTrack(false),deletetrack:()=>changeTrack(true),
  segments:()=>routeDetail(),tonight:()=>{const s=run?.night||run?.last?.stay&&run.last||run?.prev;if(s)openStay(s.id)},retry:retryRoad,schematic:()=>{run.fallback=!run.fallback;if(calendar.open)calendar.close();$('#ride4').innerHTML=totalLine(run);fit()},
  lodging:k=>openStay(k),campmap:(d,b)=>openStay(b.dataset.stop,+d),savepos:()=>saveStay(),resetpos:()=>saveStay(true),
@@ -2051,3 +2127,5 @@ document.addEventListener('click',e=>{
  const target=nativeMaps6(link.href,navigator);
  if(target!==link.href){e.preventDefault();window.location.href=target}
 },true);
+// Pas nu verbinden: de kaart staat al in beeld.
+db.resume();

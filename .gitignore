@@ -9,6 +9,9 @@
 !/css/site.css
 !/js/kaart.js
 !/js/excel.js
+!/js/database.js
+!/js/firebase.js
+!/firestore.rules
 !/data/route.json
 !/data/kaart.json
 !/assets/*.woff
