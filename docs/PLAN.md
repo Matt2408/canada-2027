@@ -20,7 +20,8 @@ Begin iedere projectchat op de nieuwste `main`. Lees eerst [AGENTS.md](../AGENTS
 | 4 | Voorbereiden op de site zelf | Live. Vervangen door fase 5. |
 | 5 | Eigen voorbereidingssite voor elke reis, ter vervanging van Excel | Live. Werkt volledig zodra de eigenaar `firestore.rules` heeft gepubliceerd. |
 | 6 | AllTrails zonder handwerk | Vervallen. De eigenaar regelt wandelsporen buiten de site. |
-| 7 | Kiezen op de routekaart, Snel kiezen per dag met foto's, nieuwe reis uit Excel, tekst plakken | Klaar voor controle door de eigenaar |
+| 7 | Kiezen op de routekaart, Snel kiezen per dag met foto's, nieuwe reis uit Excel, tekst plakken | Live |
+| 8 | Foto's kiezen, taken per dag, elke stop op de kaart aanpasbaar, filters passend op elk scherm, 134 extra wandelingen en uitkijkpunten | Klaar voor controle door de eigenaar |
 
 ## Wat je ingelogd kunt
 
@@ -29,11 +30,11 @@ Alles staat op `voorbereiden.html`. Zonder inloggen is daar niets te zien. Wijzi
 - **Overzicht:** aftellen, voortgang en wat nu te doen is, op datum
 - **Dagen:** naam van de dag, activiteiten met status en tijd, notitie en overnachting
 - **Verblijven:** te boeken, aangevraagd of geboekt, alle boekingsgegevens, advies per camping en een eigen top drie van plekken
-- **Snel kiezen:** per dag alle aanraders naast elkaar, met foto's, wat je ziet, waarom wel of niet, kosten, omweg en links. Bovenaan staat een strook met alle dagen, onderaan de routekaart van die dag. Kies Nee, Idee, Concept of Definitief en je gaat door naar de volgende.
+- **Snel kiezen:** per dag alle aanraders naast elkaar, met foto's, wat je ziet, waarom wel of niet, kosten, omweg en links. Bovenaan staat een strook met alle dagen, onderaan de routekaart van die dag. Kies Nee, Idee, Concept of Definitief en je gaat door naar de volgende. Blader door de foto's met de pijlen, de kleine foto's of door te vegen, en tik voor groot beeld.
 - **Grabbelbak:** alles op Idee bij elkaar. Maak die leeg vóór vertrek, zodat er alleen Definitief en Concept overblijft.
-- **Activiteiten:** 349 ideeën uit de reisgids, met per idee een advies, waarom het bijzonder is en waar je op let. Filteren op advies, Wow, Hidden gem, Voor kinderen, Bij regen, Met de buggy en Tot 45 minuten. Met één tik in de planning zetten, wegleggen met "Niet voor ons", of zelf iets toevoegen
+- **Activiteiten:** 483 ideeën uit de reisgids, met per idee een advies, waarom het bijzonder is en waar je op let. Filteren op advies, Wow, Hidden gem, Voor kinderen, Bij regen, Met de buggy en Tot 45 minuten. Met één tik in de planning zetten, wegleggen met "Niet voor ons", of zelf iets toevoegen
 - **Tekst plakken:** plak een reisverslag van een website die kopiëren toestaat. De site herkent slaapplekken en activiteiten, zoekt ze op en laat je alles nakijken voordat er iets wordt bewaard.
-- **Taken:** eigen lijsten en voorstellen uit het boekingsplan
+- **Taken:** elke taak kan bij een dag horen en een uiterste datum hebben. Bekijk ze op datum, per dag of per lijst. Bij een dag zelf staan de taken en voorstellen van die dag. Bij een taak kies je met één tik 3 maanden, 1 maand of 1 week vooraf.
 - **Kosten:** soorten, twee valuta, wisselkoers en budget
 - **Instellingen:** naam, startdatum, valuta, lijsten, reservekopie, Excel eenmalig overzetten en nieuwe reizen
 - **Nieuwe reis:** uit een Excel-bestand of leeg. Leeg vraagt alleen naam, bestemming en startdatum. Daarna voeg je overnachtingen toe en maakt de site zelf de dagen, de route en de kaart. Andere volgorde of meer nachten: activiteiten, tijden en notities schuiven mee.
@@ -42,6 +43,7 @@ Op de routekaart kun je ingelogd bijna hetzelfde:
 
 - De vierde kolom **Voorstellen** toont alles waar nog geen keuze over is, met foto, uitleg en de afstand tot de route. Filteren kan op Must do, Aanrader, Wandeling, Uitzicht en meer.
 - Status met één tik, met **Ongedaan maken**. Ook een dag eerder of later zetten, een tijd invullen of een plek toevoegen door lang op de kaart te drukken.
+- Ook een ferry, tankstop of rit is aan te passen: tijd en notitie. Een pauze, rit of klus kun je overslaan. Is het hotel nog niet gekozen, dan staat er **Hotel nog te kiezen** met een knop om het in te vullen.
 - De dagkiezer filtert op Nog kiezen, Must do open, Met ideeën, Nog leeg, Rijdagen en Op één plek.
 
 ## Wat nog ontbreekt
@@ -98,7 +100,11 @@ Controleer bij de beheerder of een vaste openingsdag, een voortschrijdend venste
 - Maligne Canyon en de weg naar Mount Edith Cavell waren in december 2026 nog gesloten.
 - De nieuwe activiteiten zijn in december 2026 opgezocht, vooral bij parkbeheerders, toeristenbureaus en reisblogs. Reddit en Instagram waren niet rechtstreeks te lezen. Controleer seizoen, prijs en regels voor een baby vóór je boekt.
 - De adviezen Must do, Aanrader, Optioneel en Overslaan zijn een redactionele keuze op uitzicht, omweg, haalbaarheid met een jong kind en overlap. Pas ze aan als jullie anders kiezen.
-- De kaartpunten bij de ideeën komen uit OpenStreetMap en zijn alleen op afstand tot de route nagekeken. Bij 37 ideeën ontbreekt het punt, onder andere bij Kalamalka Lake Viewpoint (dag 31).
+- De kaartpunten bij de ideeën komen uit OpenStreetMap, de Canadese plaatsnamenlijst en wandelsites. Ze zijn alleen op afstand tot de route nagekeken. Een startpunt kan er dus een paar honderd meter naast liggen. Bij 37 ideeën ontbreekt het punt, onder andere bij Kalamalka Lake Viewpoint (dag 31).
+- De controle op ontbrekende wandelingen en uitkijkpunten (december 2026) vergeleek de lijst met de wandelpagina's van Parks Canada voor alle zeven nationale parken, BC Parks, Vancouver Trails, 10Adventures (600 routes met beoordeling), Komoot, Wikivoyage en regionale toeristenbureaus. AllTrails en TripAdvisor staan automatisch uitlezen niet toe en zijn niet vergeleken. Compleet is zo'n lijst nooit. Grens: ongeveer 10 km of 4 uur. Bekende langere tochten staan erin als Overslaan, of met een omkeerpunt.
+- Van de 410 wandelingen, uitkijkpunten en watervallen hebben er 342 een foto. Bij de rest was geen vrij te gebruiken foto van de plek zelf te vinden. Sommige foto's tonen de omgeving of het uitzicht, niet het pad.
+- Trophy Meadows (dag 14) was in september 2026 dicht vanwege grizzly's.
+- Knox Mountain Drive (dag 31) was in 2026 lang dicht voor auto's. De Trout Creek Trestle (dag 32) krijgt reparaties.
 - Lake O'Hara werkt met een loting. Toegangsregels voor Joffre Lakes in 2027 zijn nog niet bekend.
 
 ## Reisvoorbereiding voor deze en volgende reizen
@@ -109,7 +115,7 @@ De openbare inhoud uit drie eerdere HTML-bestanden staat nu in herbruikbare tabe
 |---|---|---|
 | [Boekingsplan](reizen/west-canada/BOEKINGSPLAN.md) | 19 verblijven met controles en alternatieven, 12 acties | Advies bij het verblijf. Een actie wordt pas een taak na een tik. |
 | [Campingkeuzes](reizen/west-canada/CAMPINGKEUZES.md) | 30 kandidaten op 10 locaties met pluspunt en controle per plek | "Plekken vergelijken" bij het verblijf. De voorkeur staat los van het geboekte plaatsnummer. |
-| [Reisgids](reizen/west-canada/REISGIDS.md) | 35 dagideeën en 435 gidsregels inclusief varianten en logistiek | Dagidee bij de dag. Van de gidsregels staan er 349 als idee bij Activiteiten. De rest staat al op de route of is logistiek. |
+| [Reisgids](reizen/west-canada/REISGIDS.md) | 35 dagideeën en 569 gidsregels inclusief varianten en logistiek | Dagidee bij de dag. Van de gidsregels staan er 483 als idee bij Activiteiten. De rest staat al op de route of is logistiek. |
 
 De site leest deze tabellen rechtstreeks. Een gidsregel komt pas op de kaart nadat iemand hem kiest. De meeste ideeën hebben al een kaartpunt. Zonder kaartpunt vraagt de site om de plaats. Ritten, ferry's en rust staan onder de soort Praktisch en worden hooguit een taak. Oude bevestigingen, tijden, bedragen, correspondentie en persoonsgegevens zijn weggelaten. Beschouw routes, geschiktheid en toegangsregels als aanwijzingen die opnieuw controle vragen.
 

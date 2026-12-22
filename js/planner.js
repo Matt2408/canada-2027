@@ -4,7 +4,7 @@ import {createDatabase,personal,shareable,stayRules,collections} from './databas
 import {createPrep,mergeActivities,newId,readPlace,refused,searchPlaces} from './voorbereiden.js';
 import {PROPOSAL,picks,decide,loadGuide,practical,guideType,guideIcon,marks,advices,rankOf,tagsOf,factsOf,rideText,shortName,asideKey,fromGuide,thumb,gallery,factChips,linkRow,story} from './gids.js';
 import {readTrip,parseText,emptyBook} from './inlezen.js';
-import {WEST,tripCode,storageScope,buildTrip,dayMap,moveDays,orderStays,levels,levelOf,isBooked,sourceStatus,inWest,validPoint} from './reis.js';
+import {WEST,tripCode,storageScope,buildTrip,dayMap,moveDays,taskDay,taskNote,taskInfo,orderStays,levels,levelOf,isBooked,sourceStatus,inWest,validPoint} from './reis.js';
 
 const $=q=>document.querySelector(q),code=tripCode(),west=code===WEST;
 const S={planning:null,reizen:{}};for(const name of collections)if(name!=='planning')S[name]={};
@@ -121,7 +121,7 @@ function agenda(){
   if(!s.booked&&o?.date)out.push({date:o.date,title:s.name,sub:(o.date<=now?'Reserveren kan nu':'Reserveren opent')+(o.own?'':' · datum nakijken'),icon:s.type==='bed'?'bed':'camp',to:'verblijf/'+s.key});
   if(s.booked&&s.row.deadline&&s.row.deadline>=now)out.push({date:s.row.deadline,title:s.name,sub:'Laatste dag om te annuleren',icon:'bell',to:'verblijf/'+s.key})
  }
- for(const [id,t] of Object.entries(S.taken))if(!t.gereed&&t.datum)out.push({date:t.datum,title:t.tekst,sub:t.datum<now?'Taak · te laat':'Taak',icon:'task',task:id,late:t.datum<now});
+ for(const [id,t] of Object.entries(S.taken))if(!t.gereed&&t.datum)out.push({date:t.datum,title:t.tekst,sub:['Taak',taskDay(t)?'dag '+taskDay(t):'',t.datum<now?'te laat':''].filter(Boolean).join(' · '),icon:'task',task:id,late:t.datum<now});
  return out.sort((a,b)=>a.date.localeCompare(b.date))
 }
 function costs(){
@@ -164,10 +164,17 @@ function autosave(el){
  if(!value&&'need' in el.dataset){toast('Dit veld mag niet leeg zijn.',true);render(true);return}
  if(!save(path,{...fixed,[field]:value}))render(true)
 }
-const saveTrip=fields=>{const name=meta().naam?{}:{naam:tripName()};return saveAll([['/reizen/'+code,Object.fromEntries(Object.entries({...meta(),...name,...fields}).filter(([,v])=>v!==null))]])};
+// De instellingen worden als geheel bewaard. Een tweede veld vlak erna moet de eerste wijziging al kennen.
+async function saveTrip(fields){
+ const old=S.reizen[code],row=Object.fromEntries(Object.entries({...(meta().naam?{}:{naam:tripName()}),...meta(),...fields}).filter(([,v])=>v!==null));
+ S.reizen={...S.reizen,[code]:row};
+ const done=await saveAll([['/reizen/'+code,row]]);
+ if(!done&&S.reizen[code]===row){if(old)S.reizen[code]=old;else delete S.reizen[code]}
+ return done
+}
 // Wijzigt de overnachtingen en laat activiteiten, tijden en notities meeschuiven.
 function saveStays(after,text){
- const rows=moveDays(dayMap(S.plekken,after),{activities:S.activiteiten,choices:S.keuzes,planning:S.planning,titles:S.dagen});
+ const rows=moveDays(dayMap(S.plekken,after),{activities:S.activiteiten,choices:S.keuzes,planning:S.planning,titles:S.dagen,tasks:S.taken});
  for(const k of Object.keys(S.plekken))if(!after[k])rows.push(['plekken/'+k,null],...(S.verblijven[k]?[['verblijven/'+k,null]]:[]));
  for(const [k,v] of Object.entries(after))if(JSON.stringify(S.plekken[k])!==JSON.stringify(v))rows.push(['plekken/'+k,v]);
  return saveAll(rows,text)
@@ -177,7 +184,7 @@ function saveStays(after,text){
 const head=(title,sub='',extra='')=>'<div class="viewhead"><div><h1>'+title+'</h1>'+(sub?'<p>'+sub+'</p>':'')+'</div>'+extra+'</div>';
 const back=(to,text)=>'<a class="backlink" href="#'+to+'">'+ico('left')+text+'</a>';
 const card=(html,cls='')=>'<section class="card '+cls+'">'+html+'</section>';
-const button=(act,text,data={},cls='btn')=>'<button class="'+cls+'" data-do="'+act+'"'+Object.entries(data).map(([k,v])=>' data-'+k+'="'+esc(v)+'"').join('')+'>'+text+'</button>';
+const button=(act,text,data={},cls='btn')=>'<button type="button" class="'+cls+'" data-do="'+act+'"'+Object.entries(data).map(([k,v])=>' data-'+k+'="'+esc(v)+'"').join('')+'>'+text+'</button>';
 const seg=(act,options,current,data={},label='')=>'<div class="seg" role="group" aria-label="'+esc(label)+'">'+options.map(([v,t])=>'<button data-do="'+act+'" data-val="'+esc(v)+'"'+Object.entries(data).map(([k,x])=>' data-'+k+'="'+esc(x)+'"').join('')+' aria-pressed="'+(String(v)===String(current))+'">'+t+'</button>').join('')+'</div>';
 const auto=(label,path,field,value='',{check='text',type='text',max=200,id='',extra='',rows=0}={})=>{
  const data=' data-path="'+esc(path)+'" data-field="'+field+'" data-check="'+check+'" data-id="'+esc(id)+'" ';
@@ -192,7 +199,18 @@ const extLink=(url,text)=>'<a class="btn quiet" href="'+esc(url)+'" target="_bla
 const mapsLink=(q)=>extLink('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q),'Google Maps');
 
 // Schermen
-const filters={verblijf:'open',ideeen:'alles',soort:'',advies:'',dag:'',zoek:'',taak:'open',agenda:false,ken:[]};
+const filters={verblijf:'open',ideeen:'alles',soort:'',advies:'',dag:'',zoek:'',taakorde:'datum',agenda:false,ken:[]};
+// Taken. Elke taak kan bij een dag horen en een uiterste datum hebben.
+const taskRow=([id,t],onDay=false)=>{
+ const day=taskDay(t),late=!t.gereed&&t.datum&&t.datum<todayIso();
+ return '<div class="task'+(t.gereed?' done':'')+'"><button class="tick" data-do="check" data-id="'+esc(id)+'" aria-pressed="'+!!t.gereed+'" aria-label="'+esc((t.gereed?'Zet terug: ':'Klaar: ')+t.tekst)+'">'+ico('check')+'</button><button class="taskbody" data-do="taskform" data-id="'+esc(id)+'"><strong>'+esc(t.tekst)+'</strong><small>'+(t.datum&&!t.gereed?'<b'+(late?' class="late"':'')+'>'+(late?'Had klaar moeten zijn op ':'Uiterlijk ')+nl(t.datum,{day:'numeric',month:'short',year:'numeric'})+'</b>':'')+esc([t.bedrag?cash(amount(t.bedrag)):'',filters.taakorde==='lijst'||onDay?'':t.groep,taskNote(t)].filter(Boolean).join(' · '))+'</small></button>'+(day&&!onDay&&trip.days[day-1]?'<a class="daychip" href="#dag/'+day+'" aria-label="Naar dag '+day+', '+esc(titleOf(trip.days[day-1]))+'">Dag '+day+'</a>':'')+'</div>'
+};
+const byTask=([,a],[,b])=>(a.gereed?1:0)-(b.gereed?1:0)||(a.datum||'9999').localeCompare(b.datum||'9999')||(taskDay(a)||999)-(taskDay(b)||999)||a.tekst.localeCompare(b.tekst);
+const dayOptions=(none='Geen dag')=>[['',none],...trip.days.map(d=>[d.day,'Dag '+d.day+' · '+titleOf(d)])];
+const tasksOn=n=>Object.entries(S.taken).filter(([,t])=>taskDay(t)===n).sort(byTask);
+const adviceOn=n=>guide.acties.filter(a=>+a.dag===n&&!S.taken['advies-'+a.id]);
+const quickTask=(n=0)=>'<form class="quick" data-form="task"><input id="quickTask" maxlength="200" placeholder="'+(n?'Nieuwe taak voor dag '+n:'Nieuwe taak')+'" aria-label="Nieuwe taak" autocomplete="off"><button class="btn main" type="submit" aria-label="Voeg taak toe">'+ico('plus')+'</button>'+(n?'<input type="hidden" id="quickDay" value="'+n+'">':'<select id="quickDay" aria-label="Hoort bij dag">'+dayOptions('Geen vaste dag').map(([v,t])=>'<option value="'+v+'"'+(String(filters.taakdag||'')===String(v)?' selected':'')+'>'+esc(t)+'</option>').join('')+'</select><select id="quickGroup" aria-label="Lijst">'+taskGroups().map(g=>'<option'+(filters.groep===g?' selected':'')+'>'+esc(g)+'</option>').join('')+'</select>')+'</form>';
+const adviceRow=(a,onDay)=>line('plus',esc(a.onderwerp),esc((onDay?'':'Dag '+a.dag+' · ')+a.controle),'data-do="takeadvice" data-id="'+esc(a.id)+'"',' ');
 function agendaRow(a){
  const d=between(todayIso(),a.date),when=d<0?nl(a.date,{day:'numeric',month:'short'}):d===0?'Vandaag':d===1?'Morgen':d<14?'Over '+d+' dagen':nl(a.date,{day:'numeric',month:'short',...(a.date.slice(0,4)!==todayIso().slice(0,4)?{year:'2-digit'}:{})});
  return line(a.icon,esc(a.title),esc(a.sub),a.task?'data-do="taskform" data-id="'+esc(a.task)+'"':'href="#'+esc(a.to)+'"','<b class="when '+(a.late?'late':d<=14?'soon':'')+'">'+esc(when)+'</b>')
@@ -230,6 +248,7 @@ const screens={
    '<div class="cols"><div>'+card('<div class="cardhead"><h2>Wat gaan we doen?</h2>'+button('new',ico('plus')+'Activiteit',{n})+'</div>'+(planned.length?planned.map(row).join(''):empty('Nog niets gepland.'))+
     (ideas.length?'<details'+(planned.length?'':' open')+'><summary>'+plural(ideas.length,'idee','ideeën')+' voor deze dag</summary>'+ideas.map(row).join('')+'</details>':'')+(guide.activiteiten.length?'<div class="row2"><a class="btn" href="#kiezen/'+n+'">'+ico('star')+(open?plural(open,'voorstel','voorstellen')+' bekijken':'Keuzes van deze dag')+'</a></div>':''))+'</div><div>'+
    card('<h2>Overnachting</h2>'+(s?'<div class="items">'+line(s.type==='bed'?'bed':'camp',esc(s.name),esc(period(s)),'href="#verblijf/'+esc(s.key)+'"',pillOf(s))+'</div>':'<p>Geen overnachting op deze dag.</p>'))+
+   card('<h2>Taken voor deze dag</h2>'+tasksOn(n).map(r=>taskRow(r,true)).join('')+quickTask(n)+(adviceOn(n).length?'<h3 class="subhead">Voorstel</h3><div class="items">'+adviceOn(n).map(a=>adviceRow(a,true)).join('')+'</div>':''))+
    card('<h2>Notitie</h2>'+(plan()?auto('Zichtbaar voor alle reisgenoten met toegang','planning','notes.'+n,plan().notes?.[n],{max:3000,rows:5}):'<p>Vul eerst de startdatum in. Daarna kun je notities en tijden bewaren.</p><a class="btn quiet" href="#instellingen">Naar instellingen</a>'))+
    card('<h2>Naam van de dag</h2>'+auto('Laat leeg voor de standaardnaam','dagen/'+n,'titel',S.dagen[n]?.titel,{max:80,extra:'placeholder="'+esc(d.title)+'"'}))+'</div></div>'
  },
@@ -300,17 +319,20 @@ const screens={
    }).join('')+(rows.length>shown.length?button('more','Toon meer ('+(rows.length-shown.length)+')',{},'btn quiet wide'):''):empty(rows.length||own.length||ideas.length?'Niets gevonden. Pas de filters aan.':'Voeg toe wat je wilt zien of doen.',button('new',ico('plus')+'Activiteit',{n:filters.dag||1})))
  },
  taken(){
-  const rows=Object.entries(S.taken),open=rows.filter(([,t])=>!t.gereed),shown=filters.taak==='open'?open:rows,groups=[...new Set([...taskGroups(),...rows.map(([,t])=>t.groep).filter(Boolean)])];
-  const by=([,a],[,b])=>(a.gereed?1:0)-(b.gereed?1:0)||(a.datum||'9999').localeCompare(b.datum||'9999')||a.tekst.localeCompare(b.tekst);
-  const suggestions=guide.acties.filter(a=>!S.taken['advies-'+a.id]);
-  const row=([id,t])=>'<div class="task'+(t.gereed?' done':'')+'"><button class="tick" data-do="check" data-id="'+esc(id)+'" aria-pressed="'+t.gereed+'" aria-label="'+esc((t.gereed?'Zet terug: ':'Klaar: ')+t.tekst)+'">'+ico('check')+'</button><button class="taskbody" data-do="taskform" data-id="'+esc(id)+'"><strong>'+esc(t.tekst)+'</strong><small>'+esc([t.datum?(t.gereed?'':'Uiterlijk ')+nl(t.datum):'',t.bedrag?cash(amount(t.bedrag)):'',t.info].filter(Boolean).join(' · '))+'</small></button></div>';
-  const part=(name,list)=>list.length?card('<h2>'+esc(name)+'</h2>'+list.sort(by).map(row).join('')):'';
-  return head('Taken',rows.length?open.length?'Nog '+open.length+' te doen':'Alles is klaar':'')+
-   '<form class="quick" data-form="task"><input id="quickTask" maxlength="200" placeholder="Nieuwe taak…" aria-label="Nieuwe taak" autocomplete="off"><select id="quickGroup" aria-label="Lijst">'+groups.map(g=>'<option'+(filters.groep===g?' selected':'')+'>'+esc(g)+'</option>').join('')+'</select><button class="btn main" type="submit">'+ico('plus')+'<span>Voeg toe</span></button></form>'+
-   (rows.length?seg('taskfilter',[['open','Te doen '+open.length],['alles','Alles '+rows.length]],filters.taak,{},'Filter'):'')+
-   '<div class="masonry">'+groups.map((g,i)=>part(g,shown.filter(([,t])=>(t.groep||groups[0])===g))).join('')+'</div>'+
-   (!shown.length?empty(rows.length?'Alles is klaar.':'Nog geen taken. Typ hierboven je eerste taak.'):'')+
-   (suggestions.length?card('<h2>Voorstellen voor deze reis</h2><p>Tik op een voorstel om er een taak van te maken.</p><div class="items">'+suggestions.map(a=>line('plus',esc(a.onderwerp),esc('Dag '+a.dag+' · '+a.controle),'data-do="takeadvice" data-id="'+esc(a.id)+'"',' ')).join('')+'</div>'+button('alladvice','Neem alles over',{},'btn quiet')):'')
+  const rows=Object.entries(S.taken).sort(byTask),open=rows.filter(([,t])=>!t.gereed),done=rows.filter(([,t])=>t.gereed),now=todayIso(),soon=isoAdd(now,30),list=taskGroups()[0];
+  const suggestions=guide.acties.filter(a=>!S.taken['advies-'+a.id]).sort((a,b)=>a.dag-b.dag);
+  const views={
+   datum:()=>[['Te laat',t=>t.datum&&t.datum<now],['Komende 30 dagen',t=>t.datum>=now&&t.datum<=soon],['Later',t=>t.datum>soon],['Nog geen datum',t=>!t.datum]],
+   dag:()=>[['Voor de hele reis',t=>!taskDay(t)||!trip.days[taskDay(t)-1]],...trip.days.map(d=>['<a href="#dag/'+d.day+'">Dag '+d.day+' · '+esc(titleOf(d))+'</a>',t=>taskDay(t)===d.day])],
+   lijst:()=>[...new Set([...taskGroups(),...open.map(([,t])=>t.groep).filter(Boolean)])].map(g=>[esc(g),t=>(t.groep||list)===g])
+  };
+  const parts=(views[filters.taakorde]||views.datum)().map(([name,test])=>[name,open.filter(([,t])=>test(t))]).filter(([,l])=>l.length);
+  return head('Taken',rows.length?open.length?'Nog '+open.length+' te doen, '+done.length+' klaar':'Alles is klaar':'')+card(quickTask())+
+   (open.length?seg('taskorder',[['datum','Op datum'],['dag','Per dag'],['lijst','Per lijst']],filters.taakorde,{},'Volgorde'):'')+
+   '<div class="masonry">'+parts.map(([name,l])=>card('<h2>'+name+' <i class="count">'+l.length+'</i></h2>'+l.map(r=>taskRow(r)).join(''),name==='Te laat'?'alert':'')).join('')+'</div>'+
+   (!open.length?empty(rows.length?'Alles is klaar.':'Nog geen taken. Typ hierboven je eerste taak.'):'')+
+   (done.length?'<details class="card donelist"'+'><summary>Klaar ('+done.length+')</summary>'+done.map(r=>taskRow(r)).join('')+'</details>':'')+
+   (suggestions.length?card('<h2>Voorstellen voor deze reis</h2><p>Tik op een voorstel om er een taak van te maken.</p><div class="items">'+suggestions.map(a=>adviceRow(a)).join('')+'</div>'+button('alladvice','Neem alles over',{},'btn quiet')):'')
  },
  kosten(){
   const k=costs(),budget=amount(meta().budget),rows=Object.entries(S.kosten).sort(([,a],[,b])=>(b.datum||'').localeCompare(a.datum||'')||a.naam.localeCompare(b.naam)),max=Math.max(1,...k.parts.map(p=>p.value)),left=budget-k.total,sure=k.rate||currency()==='EUR';
@@ -359,9 +381,9 @@ function render(force=false){
  showMap();
  if(!force&&html===drawn&&$('#view').dataset.screen===screen+arg)return;
  // Foto's en stroken houden hun plek als alleen de keuze verandert.
- const had=!!$('.strip'),keep=['.strip','.film','.gal'].map(q=>[q,$(q)?.scrollLeft||0,pick.shown]),same=$('#view').dataset.pick===pick.shown;
+ const had=!!$('.strip'),keep=['.strip','.film'].map(q=>[q,$(q)?.scrollLeft||0]);
  $('#view').innerHTML=drawn=html;$('#view').dataset.pick=pick.shown;
- for(const [q,x] of keep)if(x&&$(q)&&(q!=='.gal'||same))$(q).scrollLeft=x;
+ for(const [q,x] of keep)if(x&&$(q))$(q).scrollLeft=x;
  if($('#view').dataset.screen===screen+arg)document.querySelectorAll('#view details').forEach((d,i)=>{if(openDetails[i]!==undefined)d.open=openDetails[i]});
  const fresh=$('#view').dataset.screen!==screen+arg;$('#view').dataset.screen=screen+arg;if(screen==='kiezen'&&(fresh||!had))showStrip();
  if(live&&$('#'+live)){$('#'+live).focus({preventScroll:true});$('#'+live).setSelectionRange(q,q)}
@@ -448,7 +470,7 @@ const acts={
  logout(){if(db.unsaved&&!confirm('Er zijn wijzigingen die nog niet online staan. Die gaan verloren als je nu uitlogt.'))return;hideMap();setTimeout(()=>db.logout(),mapAt?200:0)},
  trips(){page('Kies een reis','<div class="items">'+tripList().map(tripLine).join('')+'</div>'+button('tripform',ico('plus')+'Nieuwe reis',{},'btn main'))},
  agenda(){filters.agenda=!filters.agenda;render()},
- stayfilter:b=>{filters.verblijf=b.dataset.val;render()},ideafilter:b=>{filters.ideeen=b.dataset.val;filters.meer=0;render()},taskfilter:b=>{filters.taak=b.dataset.val;render()},
+ stayfilter:b=>{filters.verblijf=b.dataset.val;render()},ideafilter:b=>{filters.ideeen=b.dataset.val;filters.meer=0;render()},
  more(){filters.meer=(filters.meer||60)+60;render()},
  trait(b){const k=b.dataset.id;filters.ken=filters.ken.includes(k)?filters.ken.filter(x=>x!==k):[...filters.ken,k];filters.meer=0;render()},
  clearfilters(){Object.assign(filters,{dag:'',soort:'',advies:'',zoek:'',ken:[],meer:0});render(true)},
@@ -481,7 +503,7 @@ const acts={
   if(pick.day!==u.day){arg=String(u.day);history.replaceState(null,'','#kiezen/'+arg);pick.day=u.day}
   Object.assign(pick,{ref:u.ref,done:false});render(true);setTimeout(showStrip,60)
  },
- guidetask(b){const g=guide.activiteiten.find(x=>x.bron===b.dataset.id);save('taken/gids-'+g.bron.toLowerCase(),{tekst:g.titel.slice(0,200),gereed:false,groep:taskGroups()[0],info:'Dag '+g.dag+(g.aandachtspunt?' · '+g.aandachtspunt:'')})},
+ guidetask(b){const g=guide.activiteiten.find(x=>x.bron===b.dataset.id);save('taken/gids-'+g.bron.toLowerCase(),{tekst:g.titel.slice(0,200),gereed:false,groep:taskGroups()[0],info:taskInfo(+g.dag,g.aandachtspunt)})},
  restore:b=>save('activiteiten/'+b.dataset.id,{weg:null}),
  staystatus:b=>save('verblijven/'+b.dataset.key,{id:b.dataset.id,status:b.dataset.val}),
  rank(b){
@@ -522,8 +544,11 @@ const acts={
  check:b=>save('taken/'+b.dataset.id,{gereed:!S.taken[b.dataset.id].gereed},true),
  taskform(b){
   const id=b.dataset.id||'',t=S.taken[id]||{};
-  page(id?'Taak wijzigen':'Taak toevoegen',form('taskedit','<input type="hidden" id="taskId" value="'+esc(id)+'">'+input('taskText','Taak','maxlength="200" required',t.tekst)+'<div class="grid">'+input('taskDate','Uiterlijk (mag leeg)','type="date"',t.datum)+input('taskFee','Kosten in '+currency()+' (mag leeg)','inputmode="decimal" maxlength="10"',t.bedrag)+'</div>'+select('taskGroup','Lijst',[...new Set([...taskGroups(),t.groep].filter(Boolean))].map(g=>[g,g]),t.groep||taskGroups()[0])+'<label class="field"><span>Notitie (mag leeg)</span><textarea id="taskInfo" rows="3" maxlength="1000">'+esc(t.info||'')+'</textarea></label>','Bewaar',id?button('droptask','Verwijder',{id},'btn quiet warn'):''))
+const day=taskDay(t)||+b.dataset.n||'';
+  page(id?'Taak wijzigen':'Taak toevoegen',form('taskedit','<input type="hidden" id="taskId" value="'+esc(id)+'">'+input('taskText','Taak','maxlength="200" required',t.tekst)+select('taskDay','Hoort bij',dayOptions('De hele reis'),day)+input('taskDate','Uiterlijk klaar op (mag leeg)','type="date"',t.datum)+(start()?'<div class="chips presets" role="group" aria-label="Snel een datum kiezen">'+[[90,'3 maanden vooraf'],[30,'1 maand vooraf'],[7,'1 week vooraf'],[0,'Op de dag zelf']].map(([v,n])=>button('taskwhen',n,{val:v},'')).join('')+'</div>':'')+'<div class="grid">'+select('taskGroup','Lijst',[...new Set([...taskGroups(),t.groep].filter(Boolean))].map(g=>[g,g]),t.groep||taskGroups()[0])+input('taskFee','Kosten in '+currency()+' (mag leeg)','inputmode="decimal" maxlength="10"',t.bedrag)+'</div><label class="field"><span>Notitie (mag leeg)</span><textarea id="taskInfo" rows="3" maxlength="980">'+esc(taskNote(t))+'</textarea></label>','Bewaar',id?button('droptask','Verwijder',{id},'btn quiet warn'):''))
  },
+ taskwhen(b){$('#taskDate').value=isoAdd(start(),(+$('#taskDay').value||1)-1-b.dataset.val)},
+ taskorder(b){filters.taakorde=b.dataset.val;render(true)},
  droptask:b=>{save('taken/'+b.dataset.id,null);close()},
  takeadvice:b=>{const a=guide.acties.find(x=>x.id===b.dataset.id);save('taken/advies-'+a.id,adviceTask(a))},
  alladvice:()=>saveAll(guide.acties.filter(a=>!S.taken['advies-'+a.id]).map(a=>['taken/advies-'+a.id,adviceTask(a)]),'Overgenomen'),
@@ -545,15 +570,15 @@ const acts={
   a.href=url;a.download='reservekopie-'+code+'-'+todayIso()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
  }
 };
-const adviceTask=a=>({tekst:a.onderwerp,gereed:false,groep:taskGroups()[0],info:'Dag '+a.dag+' · '+a.controle});
+const adviceTask=a=>({tekst:a.onderwerp,gereed:false,groep:taskGroups()[0],info:taskInfo(+a.dag,a.controle)});
 const val=id=>$('#'+id)?.value.trim()||'';
 const dropEmpty=o=>Object.fromEntries(Object.entries(o).filter(([,v])=>v!==''&&v!==null&&v!==undefined));
 const submits={
  paste(){const text=$('#pasteText').value,link=val('pasteLink');if(link&&!checks.link(link)){say(wrongText.link);return}openIntake({...parseText(text),link,day:screen==='dag'?+arg:0,source:'tekst'})},
- task(){const tekst=val('quickTask');if(!tekst)return;filters.groep=val('quickGroup');if(save('taken/'+newId('t-'),{tekst,gereed:false,groep:filters.groep},true)){$('#quickTask').value='';$('#quickTask').focus();render(true)}},
+ task(){const tekst=val('quickTask');if(!tekst)return;const dag=+val('quickDay'),groep=val('quickGroup')||taskGroups()[0];if(screen==='taken')Object.assign(filters,{groep,taakdag:dag});if(save('taken/'+newId('t-'),dropEmpty({tekst,gereed:false,groep,info:taskInfo(dag,'')}),true)){$('#quickTask').value='';$('#quickTask').focus();render(true)}},
  async taskedit(){
   const bedrag=cleanMoney(val('taskFee'));if(bedrag&&!stayRules.fee(bedrag)){say(wrongText.money);return}
-  const id=val('taskId');if(await saveAll([['taken/'+(id||newId('t-')),dropEmpty({tekst:val('taskText'),gereed:!!S.taken[id]?.gereed,datum:val('taskDate'),bedrag,groep:val('taskGroup'),info:val('taskInfo')})]]))close()
+  const id=val('taskId');if(await saveAll([['taken/'+(id||newId('t-')),dropEmpty({tekst:val('taskText'),gereed:!!S.taken[id]?.gereed,datum:val('taskDate'),bedrag,groep:val('taskGroup'),info:taskInfo(+val('taskDay'),val('taskInfo'))})]]))close()
  },
  async cost(){
   const bedrag=cleanMoney(val('costFee'));if(!stayRules.fee(bedrag)){say(wrongText.money);return}
@@ -759,7 +784,7 @@ document.addEventListener('click',e=>{const b=e.target.closest?.('[data-do]');if
 document.addEventListener('submit',e=>{e.preventDefault();submits[e.target.dataset.form]?.()});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='placeText'){e.preventDefault();$('[data-do=findplace]').click()}
  if(e.key==='Enter'&&e.target.dataset?.k==='zoek'){e.preventDefault();e.target.closest('.inrow').querySelector('button').click()}
- if(screen==='kiezen'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!$('#dialog').open&&!/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)&&!e.target.closest?.('.gal')){
+ if(screen==='kiezen'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!$('#dialog').open&&!/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)){
   const k=e.key.toLowerCase(),v={n:'nee',i:'2',m:'2',c:'1',j:'1',d:'0'}[k],step={arrowleft:-1,arrowright:1}[k];
   if(v)$('#view [data-do=judge][data-val="'+v+'"]')?.click();else if(k==='z')$('#view [data-do=pickback]')?.click();
   else if(step)e.shiftKey?acts.pickday({dataset:{val:+arg+step||1}}):acts.pickstep({dataset:{val:step}})

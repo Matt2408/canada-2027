@@ -63,6 +63,8 @@ De kaart berekent de route met kaartpunten. Google Maps zoekt de plaatsnamen zel
 - **Alternatieven:** met de status Idee staan ze buiten de route. Op Concept of Definitief komen ze op de plek met de minste omweg.
 - **Voorstellen op de kaart:** staan los van de route. Tik je er een aan, dan loopt een witte stippellijn naar het dichtstbijzijnde punt van de route. Een keuze gaat door naar het volgende voorstel.
 - **Snel wijzigen (ingelogd):** status, dag eerder of later, tijd en ongedaan maken staan bij de activiteit zelf. Lang drukken of rechts klikken op de kaart voegt daar iets toe.
+- **Praktische stops:** ferry, terminal, pauze, rit en klus krijgen alleen tijd en notitie (`stopEdit`). `mayskip` bepaalt wat je mag overslaan. Dat schrijft `weg` bij `activiteiten/<dag>_<stop-ID>`, terug te zetten bij Instellingen. Zonder hoteladres rekent de route met het centrum; die rij heeft `hotel` met de nacht en opent `openStay`.
+- **Foto's:** `gallery` in `js/gids.js` toont één grote foto met een strook eronder. De keuze per idee staat in `shownPhoto`, zodat verversen haar niet terugzet. Tik voor groot beeld.
 - **Toetsen:** D, C, I en N kiezen, Z maakt ongedaan, V schakelt Voorstellen, pijltjes gaan naar een andere dag.
 - **Lopen of camper:** op een dag met dezelfde camping lopen we binnen de ingestelde afstand (1, 2 of 3 km enkele reis, standaard 2). Daarboven gaat de camper mee. Per activiteit is dit zelf te kiezen.
 - **Onbereikbare stop:** de berekende route slaat alleen die stop over en toont een melding. De stop blijft in de Google Maps-link.
@@ -87,7 +89,7 @@ Het project heet `canada-2027-8635c`. We gebruiken Firestore en inloggen met Goo
 | `activiteiten` | `eigen-…`, uit Snel kiezen `eigen-gids<bron>` | Eigen activiteit: `dag`, `naam`, `type`, `pos`, `zoek` (naam voor Google Maps), `notitie`, `link`, `minuten`, `bron` (code uit de reisgids) |
 | `activiteiten` | `<oorspronkelijke dag>_<stop-ID>` | Aanpassing op de vaste route: `dag` (verplaatst), `weg` (verborgen), `notitie` |
 | `activiteiten` | `<dag>_gids-<bron>` | Idee uit de reisgids met "Niet voor ons" weggelegd: `weg`. Terugzetten verwijdert het document. |
-| `taken` | Willekeurige code, `advies-<id>` of `gids-<bron>` | `tekst`, `gereed`, `datum`, `bedrag`, `groep`, `info` |
+| `taken` | Willekeurige code, `advies-<id>` of `gids-<bron>` | `tekst`, `gereed`, `datum`, `bedrag`, `groep`, `info`. Begint `info` met `Dag 12` of `Dag 12 · …`, dan hoort de taak bij die dag. |
 | `opties` | `<stop-ID>_<plek>` of `eigen-…` | Plekken vergelijken: `verblijf`, `naam`, `plus`, `let`, `keus` (1 tot 3), `link` |
 | `kosten` | Willekeurige code | `naam`, `soort`, `bedrag`, `valuta`, `betaald`, `datum` |
 | `dagen` | Dagnummer | `titel`: eigen naam van de dag |
@@ -95,9 +97,11 @@ Het project heet `canada-2027-8635c`. We gebruiken Firestore en inloggen met Goo
 
 **Meerdere reizen.** West-Canada staat in de hoofdverzamelingen, zodat bestaande gegevens op hun plek blijven. Elke andere reis heeft dezelfde verzamelingen onder `reizen/<code>/`. Gelijke dag- en stopcodes in twee reizen raken elkaar daardoor niet. Ook de opslag op het apparaat is per reis gescheiden.
 
-**Een reis zonder vaste route.** `buildTrip` in `js/reis.js` maakt de dagen uit `plekken`: de volgorde en het aantal nachten bepalen alles. Bij een wijziging berekent `dayMap` waar elke dag naartoe gaat en verplaatst `moveDays` activiteiten, statussen, tijden, notities en dagnamen mee, in één opdracht aan de database.
+**Een reis zonder vaste route.** `buildTrip` in `js/reis.js` maakt de dagen uit `plekken`: de volgorde en het aantal nachten bepalen alles. Bij een wijziging berekent `dayMap` waar elke dag naartoe gaat en verplaatst `moveDays` activiteiten, statussen, tijden, notities, dagnamen en taken mee, in één opdracht aan de database.
 
 **Voorbereiden.** `mergeActivities` legt de eigen activiteiten en aanpassingen over de dagen. De bron verandert niet. Een eigen of verplaatste activiteit komt op de plek met de minste omweg. Openingsdagen van reserveringen staan in `gids.reserveren` in `data/kaart.json` (`opent`: vaste dag, `vooraf`: maanden vóór aankomst). Het scherm toont ze als "nog nakijken" tot iemand bij het verblijf zelf een datum invult. Alleen de status Geboekt of Bevestigd telt als geboekt; Gekozen niet. Velden bewaren zodra je ze verlaat. Komen er intussen gegevens binnen, dan wacht het scherm tot je klaar bent met typen.
+
+**Taken en dagen.** `taskDay`, `taskNote` en `taskInfo` in `js/reis.js` lezen en schrijven de dag in het veld `info`. Zo was er geen nieuw veld en geen nieuwe regel in Firestore nodig. Gebruik altijd deze functies en toon `info` nooit rechtstreeks.
 
 **Snel kiezen.** Het scherm `#kiezen` opent de eerste dag waar nog een aanrader wacht, `#kiezen/<dag>` één dag en `#kiezen/ideeen` de grabbelbak. `choicesOn` geeft alles van een dag: ideeën uit de gids en stops op de vaste route. Eerst staan er alleen Must do's en Aanraders; de rest komt erbij met één tik. De keuze loopt via `decide` in `js/gids.js`, net als op de kaart. Definitief en Concept maken een activiteit met een vaste code, zodat twee telefoons samen één activiteit maken. Zonder `pos` opent het formulier. Bij een routestop wijzigt alleen de status en verbergt Nee de stop. Ongedaan maken werkt tot je het scherm verlaat.
 

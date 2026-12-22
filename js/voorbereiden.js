@@ -68,13 +68,14 @@ export function createPrep({$,esc,ico,db,trip,locs,shared,page,west,near,goDay,g
   if(needLogin('Activiteit'))return;
   const item=id?refresh.find(n,id):null,own=!id||id.startsWith('eigen-'),key=id?(own?id:(item?.moved||n)+'_'+id):'';
   const row=shared.activities[key]||start,time=vault()?.times?.[n+'_'+id]||'';
+  const plain=!own&&!types.some(t=>t[0]===(item?.kind||locs[id]?.type)),fixed=plain&&!['camper','pause','rest','task'].includes(item?.kind||locs[id]?.type);
   editing={id,key,own,n,item,bron:start.bron};place=row.pos?{pos:row.pos,query:row.zoek||''}:null;
-  page(id?'Activiteit wijzigen':'Activiteit toevoegen',wrap((own?
+  page(plain?'Stop wijzigen':id?'Activiteit wijzigen':'Activiteit toevoegen',wrap((own?
    '<div class="overline">1 · Waar is het?</div><label>Zoek op naam, of plak een Google Maps-link of coördinaten<input id="actPlace" autocomplete="off" maxlength="600" value="'+esc(start.vraag||'')+'" placeholder="Bijvoorbeeld: Maligne Canyon"></label><button class="trackbtn" data-prep="search">Zoek plaats</button><div id="placeList" class="preplist"></div><p id="placeNow" role="status">'+(!place?'':id?'De huidige plaats blijft bewaard.':place.query?'De plaats komt uit de reisgids: '+esc(place.query)+'. Zoeken hoeft alleen als die niet klopt.':'Het punt dat je op de kaart aanwees blijft staan. Zoek op naam als Google Maps de plaats bij naam moet tonen.')+'</p><div class="overline fileHead">2 · Wat ga je doen?</div>'+
-   field('actName','Naam',row.naam||'','maxlength="80"')+'<div class="filterrow statuspick" role="group" aria-label="Soort activiteit">'+types.map(([t,label])=>'<button data-prep="type" data-id="'+t+'" aria-pressed="'+((row.type||'walk')===t)+'">'+label+'</button>').join('')+'</div>':'<h3>'+esc(locs[id].name)+'</h3><p>Deze activiteit hoort bij de vaste route. De naam en plaats blijven gelijk.</p>')+
-   '<label>Dag<select id="actDay">'+trip.days.map(d=>'<option value="'+d.day+'"'+(d.day===n?' selected':'')+'>Dag '+d.day+' · '+esc(d.title)+'</option>').join('')+'</select></label><div class="editGrid5">'+
+   field('actName','Naam',row.naam||'','maxlength="80"')+'<div class="filterrow statuspick" role="group" aria-label="Soort activiteit">'+types.map(([t,label])=>'<button data-prep="type" data-id="'+t+'" aria-pressed="'+((row.type||'walk')===t)+'">'+label+'</button>').join('')+'</div>':'<h3>'+esc(locs[id].name)+'</h3><p>'+(plain?'Deze stop':'Deze activiteit')+' hoort bij de vaste route. De naam en plaats blijven gelijk.</p>')+
+   (plain?'<input type="hidden" id="actDay" value="'+n+'">':'<label>Dag<select id="actDay">'+trip.days.map(d=>'<option value="'+d.day+'"'+(d.day===n?' selected':'')+'>Dag '+d.day+' · '+esc(d.title)+'</option>').join('')+'</select></label>')+'<div class="editGrid5">'+
    (shared.planning?field('actTime','Tijd (mag leeg)',time,'type="time"'):'')+(own?field('actMin','Duur in minuten (mag leeg)',row.minuten||'','inputmode="numeric" maxlength="4"'):'')+'</div>'+(own?field('actLink','Link, bijvoorbeeld AllTrails (mag leeg)',row.link||'','type="url" maxlength="500"'):'')+
-   area('actNote','Notitie (mag leeg)',row.notitie,1000)+'<p id="prepMsg" role="status"></p><div class="line tools4"><button data-prep="saveact">'+(id?'Bewaar':'Voeg toe als concept')+'</button>'+(id?'<button data-prep="removeact">Verwijder</button>':'')+'</div>'));
+   area('actNote','Notitie (mag leeg)',row.notitie,1000)+'<p id="prepMsg" role="status"></p><div class="line tools4"><button data-prep="saveact">'+(id?'Bewaar':'Voeg toe als concept')+'</button>'+(id&&!fixed?'<button data-prep="removeact">'+(plain?'Overslaan':'Verwijder')+'</button>':'')+'</div>'));
   $('#actPlace')?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('[data-prep=search]').click()}});
   if(start.vraag)$('[data-prep=search]').click()
  }
@@ -134,7 +135,7 @@ export function createPrep({$,esc,ico,db,trip,locs,shared,page,west,near,goDay,g
  }
  function removeActivity(){
   const {id,key,own,n}=editing;
-  if(!confirm(own?'Deze activiteit voor jullie beiden verwijderen?':'Deze activiteit uit de planning halen? Je kunt haar terugzetten via Voorbereiden.'))return;
+  if(!confirm(own?'Deze activiteit voor jullie beiden verwijderen?':'Uit de planning halen? Terugzetten kan via Voorbereiden, Instellingen.'))return;
   if(vault()?.times?.[n+'_'+id])saveTime(n+'_'+id,'');
   db.choose('activiteiten/'+key,own?null:{weg:true});refresh.close();setTimeout(()=>goDay(n),60)
  }
