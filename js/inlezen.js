@@ -95,7 +95,7 @@ const stayLine=/^(?:overnacht\w*|slapen|slaapplek\w*|slaapplaats\w*|verblij\w+|a
 const actLine=/^(?:activiteit\w*|doen|bekijk|bezoek|must[- ]?(?:do|see)|wandeling|hike|uitstapje|tip|highlight|see|visit|things to do|stop)\s*\d*\s*[:–—-]\s*(.+)$/i;
 const verbs=/\b(?:slapen|sliepen|slaap|overnacht\w*|verbleven|verblijf|kampeer\w*|geboekt|stayed|stay|staying|slept|camped|camp|checked in|booked)\b/i;
 const dayHead=/^(?:#+\s*)?(?:dag|day|tag|jour)\s*(\d{1,2})(?:\s*(?:-|–|—|&|\+|t\/m|tot|to|en|and)\s*(?:dag|day)?\s*(\d{1,2}))?\b\s*[:.–—|-]*\s*(.*)$/i;
-const noise=/^(?:the|a|an|this|that|our|we|you|it|its|de|het|een|dit|deze|dat|onze|wij|je|jij|in|on|at|from|to|if|when|where|with|for|of|and|or|but|also|na|naar|als|waar|met|voor|en|of|maar|ook|tip|dag|day|visit|bezoek|see|bekijk|doe|do|try|take|neem|check|hier|here|there|er|then|dan|next|morning|afternoon|evening|ochtend|middag|avond|vandaag|today|after|before|near|bij|vanaf|langs|drive|rijd|walk|hike|explore|ontdek|stop|start|everyone|ride|discover|enjoy|follow|volg|geniet|book|boek|stay|sleep|camp|slaap)\s+/i;
+const noise=/^(?:the|a|an|this|that|our|we|you|it|its|de|het|een|dit|deze|dat|onze|wij|je|jij|in|on|at|from|to|aan|door|over|through|onder|tussen|if|when|where|with|for|of|and|or|but|also|na|naar|als|waar|met|voor|en|of|maar|ook|tip|dag|day|visit|bezoek|see|bekijk|doe|do|try|take|neem|check|hier|here|there|er|then|dan|next|morning|afternoon|evening|ochtend|middag|avond|vandaag|today|after|before|near|bij|vanaf|langs|drive|rijd|walk|hike|explore|ontdek|stop|start|everyone|ride|discover|enjoy|follow|volg|geniet|book|boek|stay|sleep|camp|slaap)\s+/i;
 const generic=new RegExp('^(?:'+stayWords+'|'+actWords+'|hike|hikes|activities|accommodation|activiteiten|wandelingen|national parks?|the park|the lake|canada|europe|tips?|(?:image|photo) gallery|(?:.* )?national park service|u\\.?s\\.? national park)$','i');
 export function spanOf(text){
  const h=String(text||'').match(/(\d{1,2}(?:[.,]\d)?)\s*(?:-|–|à|to|tot)?\s*(?:\d{1,2}(?:[.,]\d)?)?\s*(?:uur|uren|u\b|hours?|hrs?\b|h\b)/i),m=String(text||'').match(/(\d{1,3})\s*(?:-\s*\d{1,3}\s*)?(?:minuten|minutes|mins?\b)/i);
@@ -107,7 +107,7 @@ const tidy=v=>{v=v.replace(/https?:\/\/\S+/g,' ').replace(/[*_#`]+/g,'').replace
 const pairs=m=>{const p=m.split(/\s+(?:and|en|&)\s+(?:the\s+|de\s+|het\s+)?/);return p.length>1&&p.every(v=>new RegExp('\\b(?:'+actWords+')\\b|\\b'+joined+'\\b').test(v))?p:[m]};
 export function parseText(text){
  const stays=[],acts=[],seen=new Map();let day=0,lastDay=0,days=0,last=null,section='';
- const lines=String(text||'').slice(0,60000).replace(/\u00a0/g,' ').split(/\r?\n+/).map(v=>v.trim()).filter(Boolean);
+ const lines=String(text||'').slice(0,60000).replace(/\u00a0/g,' ').replace(/\S{400,}/g,' ').split(/\r?\n+/).map(v=>v.trim()).filter(Boolean);
  // Een plaats uit een dagtitel is meestal een dorp en geen activiteit.
  const heads=lines.map(l=>l.match(dayHead)?.[3]).filter(Boolean).map(plain).join(' ');
  function add(list,raw,line,sure){
