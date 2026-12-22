@@ -13,6 +13,14 @@ Gebruik GitHub Pages vanaf de hoofdmap van de goedgekeurde branch. Lokaal werkt 
 - De kaart gebruikt de locaties, wegen en volgorde in `data/route.json`. Contacten van campings, geografie en de voorbeeldroute staan in `data/kaart.json`. Bij nieuwe stops of gewijzigde verblijven hoort een gecontroleerde kaartwijziging. De werkmap wordt nooit automatisch gepubliceerd.
 - De kaart vraagt voor de weergave kaarttegels en voor routeberekening coördinaten op bij externe diensten. Privévelden worden niet meegestuurd. Routeberekening en straten kun je in de legenda uitzetten. Google Maps ontvangt de gekozen route als je de link opent.
 
+## Activiteiten en route
+
+- Elke activiteit is Definitief, Concept of Idee. De filters lopen op: Definitief, daarna ook Concept, daarna alles. Tik op een activiteit om de status te wijzigen. Die keuze blijft op dit apparaat en gaat voor op het werkboek. In het werkboek tellen Bevestigd als Definitief, Optioneel als Concept en andere waarden als Idee. Afvaller blijft verborgen.
+- Google Maps bevat alleen de definitieve activiteiten, met de plaatsnaam uit `query`. Zonder `query` gaan de coördinaten mee.
+- Ligt een activiteit ver van de weg, geef de locatie dan `park` met de coördinaten van de parkeerplaats. De autoroute op de kaart gebruikt dat punt. De kaart toont `pos`.
+- Openbare campinginformatie staat in `gids.campinfo` in `data/kaart.json`, met de officiële pagina als bron. Zet er geen eigen boeking of reisdatum bij.
+- De Uber-knop op dag 1 stuurt het ingevulde hoteladres pas naar Uber als je erop tikt.
+
 ## Onderhoud
 
 Voer `python tools/controleren.py` uit vóór commit of upload. Lees altijd de wijzigingen na. De controle herkent geen willekeurige persoonsgegevens in vrije tekst. Houd ook testbestanden buiten Git.

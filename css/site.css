@@ -826,3 +826,11 @@ body.reading{overflow:auto;background:#081610;color:#eff8f2;scrollbar-color:#476
 #openGuide.loaded svg{color:#bbf53f}#openGuide.loaded{border-color:#bbf53f}.contact5 a{overflow-wrap:anywhere}
 
 #daylabel small{display:block;max-width:min(44vw,220px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+
+.statuspick{margin:2px 0 12px;max-width:340px}
+.campfacts{margin:14px 0 6px}
+.campfacts .fact5{overflow-wrap:anywhere}
+.ubercard strong{display:flex;align-items:center;gap:8px;color:#e8daff}
+.ubercard strong svg{width:18px;height:18px}
+.ubercard .line{margin-top:6px}

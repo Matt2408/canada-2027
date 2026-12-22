@@ -203,13 +203,13 @@
  ],
  "locations": {
   "sal": {
-   "name": "Salish Seaside RV Haven",
+   "name": "Salish Seaside RV Resort & Marina",
    "type": "camp",
    "pos": [
     48.427,
     -123.397
    ],
-   "query": "Salish Seaside RV Haven, Victoria BC",
+   "query": "Salish Seaside RV Resort & Marina, 445 Head Street, Victoria BC",
    "status": "Gekozen",
    "short": "Salish Seaside"
   },
@@ -272,7 +272,7 @@
     50.80963,
     -121.30732
    ],
-   "query": "1621 East Trans-Canada Hwy, Cache Creek, BC, Canada",
+   "query": "Cache Creek Campground & RV Park, Cache Creek BC",
    "status": "Gekozen"
   },
   "well": {
@@ -392,8 +392,8 @@
    "name": "Lightning Lake Campground",
    "type": "camp",
    "pos": [
-    49.1145,
-    -120.8566
+    49.06205,
+    -120.84388
    ],
    "query": "Lightning Lake Campground, Manning Park BC",
    "status": "In planning",
@@ -640,7 +640,7 @@
     48.4266,
     -123.3961
    ],
-   "query": "Salish Seaside RV Haven, Victoria, BC",
+   "query": "Salish Seaside RV Resort & Marina, 445 Head Street, Victoria BC",
    "sourceId": "37",
    "km": 0.6,
    "hours": 0.4
@@ -993,10 +993,10 @@
    "name": "Seton Lake",
    "type": "activity",
    "pos": [
-    50.684,
-    -121.975
+    50.66235,
+    -121.9908
    ],
-   "query": "Seton Lake, Seton Lake Recreation Area Lillooet",
+   "query": "Seton Lake Lookout, Lillooet BC",
    "sourceId": "158",
    "hours": 0.3
   },
@@ -1050,7 +1050,11 @@
     -120.05
    ],
    "query": "Moul Falls, Wells Gray BC",
-   "sourceId": "V4"
+   "sourceId": "V4",
+   "park": [
+    51.8266,
+    -120.0264
+   ]
   },
   "V5": {
    "name": "Rearguard Falls",
@@ -1293,8 +1297,8 @@
    "name": "Lightning Lake",
    "type": "walk",
    "pos": [
-    49.109,
-    -120.827
+    49.06211,
+    -120.82931
    ],
    "query": "Lightning Lake Day Use Area, Manning Park, BC",
    "sourceId": "V34"
@@ -1319,7 +1323,7 @@
    "other": [],
    "segments": [
     {
-     "mode": "transfer",
+     "mode": "uber",
      "overview": false,
      "path": [
       "yvr",
@@ -3853,16 +3857,40 @@
        -120.596
       ],
       [
-       49.265,
-       -120.617
+       49.289,
+       -120.578
       ],
       [
-       49.179,
-       -120.725
+       49.246,
+       -120.583
       ],
       [
-       49.138,
-       -120.785
+       49.225,
+       -120.546
+      ],
+      [
+       49.187,
+       -120.556
+      ],
+      [
+       49.165,
+       -120.582
+      ],
+      [
+       49.147,
+       -120.608
+      ],
+      [
+       49.076,
+       -120.699
+      ],
+      [
+       49.056,
+       -120.749
+      ],
+      [
+       49.061,
+       -120.804
       ],
       "light"
      ]
@@ -3933,8 +3961,16 @@
      "path": [
       "light",
       [
-       49.139,
-       -120.79
+       49.063,
+       -120.783
+      ],
+      [
+       49.092,
+       -120.83
+      ],
+      [
+       49.117,
+       -120.87
       ],
       [
        49.151,
