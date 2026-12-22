@@ -29,7 +29,7 @@ service cloud.firestore {
 
     match /verblijven/{dag} {
       function geldig(d) {
-        return d.keys().hasOnly(['id', 'status', 'checkIn', 'checkOut', 'fee', 'site', 'ref', 'paid', 'deadline', 'cancel', 'info'])
+        return d.keys().hasOnly(['id', 'status', 'checkIn', 'checkOut', 'fee', 'site', 'ref', 'paid', 'deadline', 'cancel', 'info', 'opent'])
           && tekst(d, 'id', '[A-Za-z0-9_-]{1,40}')
           && vrij(d, 'status', 40)
           && tekst(d, 'checkIn', '[0-2][0-9]:[0-5][0-9]')
@@ -40,10 +40,41 @@ service cloud.firestore {
           && vrij(d, 'paid', 60)
           && tekst(d, 'deadline', '[0-9]{4}-[0-9]{2}-[0-9]{2}')
           && vrij(d, 'cancel', 2000)
-          && vrij(d, 'info', 2000);
+          && vrij(d, 'info', 2000)
+          && tekst(d, 'opent', '[0-9]{4}-[0-9]{2}-[0-9]{2}');
       }
       allow read: if lid();
       allow create, update: if lid() && dag.matches('[0-9]{1,2}') && geldig(request.resource.data);
+    }
+
+    // Eigen activiteiten (eigen-...) en aanpassingen op de vaste route (<dag>_<stop-ID>).
+    match /activiteiten/{id} {
+      function geldig(d) {
+        return d.keys().hasOnly(['dag', 'naam', 'type', 'pos', 'zoek', 'notitie', 'link', 'minuten', 'weg'])
+          && (!('dag' in d) || (d.dag is int && d.dag >= 1 && d.dag <= 35))
+          && (!('type' in d) || d.type in ['walk', 'activity', 'boat'])
+          && (!('pos' in d) || (d.pos is list && d.pos.size() == 2 && d.pos[0] is number && d.pos[1] is number))
+          && (!('minuten' in d) || (d.minuten is int && d.minuten > 0 && d.minuten < 10000))
+          && (!('weg' in d) || d.weg == true)
+          && vrij(d, 'naam', 80) && vrij(d, 'zoek', 200) && vrij(d, 'notitie', 1000)
+          && (!('link' in d) || (d.link is string && d.link.size() <= 500 && d.link.matches('https?://.*')));
+      }
+      allow read, delete: if lid();
+      allow create, update: if lid() && geldig(request.resource.data)
+        && (id.matches('[0-9]{1,2}_[A-Za-z0-9_-]{1,40}')
+          || (id.matches('eigen-[a-z0-9]{6,12}') && request.resource.data.keys().hasAll(['dag', 'naam', 'type', 'pos'])));
+    }
+
+    match /taken/{id} {
+      function geldig(d) {
+        return d.keys().hasOnly(['tekst', 'gereed', 'datum', 'bedrag'])
+          && d.tekst is string && vrij(d, 'tekst', 200)
+          && d.gereed is bool
+          && tekst(d, 'datum', '[0-9]{4}-[0-9]{2}-[0-9]{2}')
+          && tekst(d, 'bedrag', '[0-9]{1,5}(,[0-9]{2})?');
+      }
+      allow read, delete: if lid();
+      allow create, update: if lid() && id.matches('[a-z0-9]{8,20}') && geldig(request.resource.data);
     }
 
     // Hotel en eigen kaartpunten van verblijven.

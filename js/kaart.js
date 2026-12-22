@@ -1,5 +1,6 @@
 import {readWorkbook} from './excel.js';
 import {createDatabase,shareable,stayRules} from './database.js';
+import {createPrep,mergeActivities} from './voorbereiden.js';
 // Brondata staat los van de weergave. Een halte verwijst naar één locatie in reis.locations.
 const $=q=>document.querySelector(q),app=$('#app'),canvas=$('#atlas'),ctx=canvas.getContext('2d',{alpha:false}),pins=$('#pins');
 async function dataFile(name){
@@ -538,7 +539,7 @@ function changeTrack(remove){
 let bookOpen=false;
 let vault=null,loadedFrom='',fileVault=null;
 // Gedeelde gegevens uit de database. Een geladen bestand gaat voor zolang dit tabblad open blijft.
-const shared={planning:null,stays:{}};
+const shared={planning:null,stays:{},choices:{},activities:{},tasks:{}};
 function stayRow(n,id){
  const own=fileVault?.stays?.[n],online=shared.stays[n];
  const row={...(online?.id===id?online:null),...(own?.id===id?Object.fromEntries(Object.entries(own).filter(([,v])=>v!=='')):null)};
@@ -565,9 +566,9 @@ function databasePanel(){
  const button=(id,text)=>'<button class="projectlink" id="'+id+'">'+text+'</button>',st=db.state;
  const count=fileVault?shareable(fileVault):null;
  let html='<div class="overline">Samen plannen</div>';
- if(st==='aan')html+='<h3>Gedeelde planning actief</h3><p>Ingelogd als '+esc(db.email)+'. Statussen, vervoer en campinggegevens zijn voor jullie beiden gelijk.'+(db.unsaved?' Er wachten nog wijzigingen op verbinding.':'')+'</p>'+
+ if(st==='aan')html+='<h3>Gedeelde planning actief</h3><p>Ingelogd als '+esc(db.email)+'. Jullie zien allebei dezelfde planning.'+(db.unsaved?' Er wachten nog wijzigingen op verbinding.':'')+'</p>'+
   (shared.planning&&shared.planning.version!==trip.revision?'<p class="tripnotice">De gedeelde reisdatums horen bij een andere kaartversie. Laad het actuele werkboek en deel het opnieuw.</p>':'')+
-  (count?'<div class="tripnotice"><strong>Geladen bestand delen</strong><p>Online komen: de startdatum, '+Object.keys(count.planning.times).length+' tijden, '+Object.keys(count.planning.statuses).length+' activiteitstatussen, '+Object.keys(count.planning.notes).length+' dagnotities en de boekingen van '+Object.keys(count.stays).length+' verblijven. Dit vervangt de gedeelde waarden.</p><p>'+(count.held?'<b>'+count.held+(count.held===1?' waarde blijft':' waarden blijven')+' op dit apparaat</b>, omdat er mogelijk een naam, kaartnummer of ongeldige waarde in staat.':'Er zijn geen persoonlijke gegevens herkend.')+' Controleer vrije tekst zelf op namen en adressen.</p><button class="trackbtn" id="dbShare">Deel deze gegevens</button></div>':'')+button('dbOut','Uitloggen op dit apparaat');
+  (count?'<div class="tripnotice"><strong>Geladen bestand delen</strong><p>Online komen: de startdatum, '+Object.keys(count.planning.times).length+' tijden, '+Object.keys(count.planning.statuses).length+' activiteitstatussen, '+Object.keys(count.planning.notes).length+' dagnotities en de boekingen van '+Object.keys(count.stays).length+' verblijven. Dit vervangt de gedeelde waarden.</p><p>'+(count.held?'<b>'+count.held+(count.held===1?' waarde blijft':' waarden blijven')+' op dit apparaat</b>, omdat er mogelijk een naam, kaartnummer of ongeldige waarde in staat.':'Er zijn geen persoonlijke gegevens herkend.')+' Controleer vrije tekst zelf op namen en adressen.</p><button class="trackbtn" id="dbShare">Deel deze gegevens</button></div>':'')+'<button class="projectlink" data-action="prep">Voorbereiden: boeken, taken en kosten '+ico('right')+'</button>'+(db.outdated?'<p class="tripnotice">Publiceer de nieuwste toegangsregels in Firebase om activiteiten en taken te bewaren.</p>':'')+button('dbOut','Uitloggen op dit apparaat');
  else if(st==='geen')html+='<h3>Nog geen toegang</h3><p>'+esc(db.message)+' Voeg '+esc(db.email)+' in Firebase toe aan de verzameling leden.</p>'+button('dbRetry','Opnieuw proberen')+button('dbOut','Uitloggen');
  else if(st==='laden')html+='<h3>Verbinden…</h3><p>De gedeelde planning wordt geladen.</p>';
  else html+='<h3>Plan met z’n tweeën</h3><p>'+(db.message?esc(db.message):'Log in om statussen, prijzen en reisdatums op al jullie apparaten te delen.')+'</p>'+(st==='fout'?button('dbRetry','Opnieuw proberen'):'<button class="projectlink" id="dbIn"'+(db.ready?'':' disabled')+'>Inloggen met Google</button>');
@@ -623,7 +624,7 @@ function reservationPanel5(s){
 }
 
 // De bron is onveranderd. Deze afgeleide weergave bevat alleen wat op de kaart zichtbaar mag zijn.
-const sourceDays=trip.days,modeChoices=['Definitief','Concept','Idee'];
+const sourceDays=trip.days.map(d=>({...d})),modeChoices=['Definitief','Concept','Idee'];
 let choice=0;
 try{const k=+localStorage.getItem(storageScope+'filter');if(modeChoices[k])choice=k}catch{}
 
@@ -729,7 +730,7 @@ function segmentsFor(day,items){
 function displayDay(day){
  const n=day.day,{items,other}=fullStops(n),planned=other.filter(s=>levelOf(statusOf(s))<2),selected=items.filter(s=>canShow(s)),bonus=planned.filter(s=>canShow(s)).map(s=>({...s,extra:true}));
  const options=other.filter(s=>levelOf(statusOf(s))===2&&canShow(s));
- const segments=segmentsFor(day,selected);
+ const segments=segmentsFor(day,selected.filter(s=>!s.own));
  return dayData({...day,stops:selected.concat(bonus),other:options,segments})
 }
 function recalculate(){
@@ -1023,11 +1024,16 @@ function databaseData(kind,rows){
   for(const [k,v] of Object.entries(ownTravel))(out[k]||={}).vervoer=v;
   return out
  }
- const now=()=>JSON.stringify([ownStatus,ownTravel,shared,bookPins]),before=now();
- if(kind==='leeg'){shared.planning=null;shared.stays={}}
+ const now=()=>JSON.stringify([ownStatus,ownTravel,shared,bookPins,db.outdated]),before=now();
+ if(kind==='fout'){alert('De database heeft deze wijziging geweigerd. De vorige waarde staat er weer. Controleer of de nieuwste toegangsregels zijn gepubliceerd.');return}
+ if(kind==='leeg')Object.assign(shared,{planning:null,stays:{},choices:{},activities:{},tasks:{}});
+ if(kind==='activiteiten')shared.activities=rows;
+ if(kind==='taken')shared.tasks=rows;
+ if(kind==='leeg'||kind==='activiteiten')mergeActivities(trip.days,sourceDays,locs,shared.activities);
  if(kind==='planning')shared.planning=rows;
  if(kind==='verblijven')shared.stays=rows;
  if(kind==='keuzes'){
+  shared.choices=rows;
   const fill=(target,field,ok)=>{
    for(const k of Object.keys(target))delete target[k];
    for(const k of Object.keys(rows).sort())if(ok(rows[k][field]))target[k]=rows[k][field]
@@ -1041,18 +1047,42 @@ function databaseData(kind,rows){
   try{localStorage.setItem(spaceKey,JSON.stringify(bookPins))}catch{}
  }
  if(now()===before)return;
- composeVault();recalculate();updateUI(false)
+ if(kind==='taken'){prep.update();return}
+ composeVault();recalculate();
+ // Open formulieren blijven staan terwijl de kaart erachter wordt bijgewerkt.
+ if(F&&D&&!inDay(F))F='';updateUI(false);prep.update()
+}
+// Een geladen bestand gaat voor in dit tabblad. Een wijziging komt daarom op beide plekken.
+// Een gekozen camping is nog niet geboekt.
+const isBooked=status=>/^(geboekt|bevestigd)/i.test(status||'');
+function savePlanning(field,key,value){
+ if(fileVault)(fileVault[field]||={})[key]=value;
+ db.choose('planning/reis',{[field]:{[key]:value||null}})
+}
+const prep=createPrep({$,esc,ico,db,trip,locs,shared,guide:guideData,page:modalPage,stayRow,openStay,goDay,getDay:()=>D,vault:()=>vault,validPoint:fixedPoint,
+ stays:()=>sourceDays.map(d=>stayFor(d.day)).filter((s,i)=>s&&s.first===i+1),
+ booked:(s,row)=>isBooked(row?.status||s.status),
+ saveTime:(key,v)=>savePlanning('times',key,v),saveNote:(n,v)=>savePlanning('notes',n,v),
+ refresh:{
+  find:(n,id)=>{const {items,other}=fullStops(n);return items.concat(other).find(s=>s.id===id)},
+  level:item=>levelOf(statusOf(item)),
+  show:level=>{if(choice<level){choice=level;try{localStorage.setItem(storageScope+'filter',String(choice))}catch{}recalculate()}},
+  close:()=>calendar.close()
+ }});
+function dayTools(){
+ if(db.state!=='aan'||inDemo())return '';
+ return '<div class="line tools4 daytools"><button class="trackbtn" data-action="newact">'+ico('plus')+'Activiteit</button><button class="trackbtn" data-action="daynote">'+(vault?.notes?.[D]?'Notitie wijzigen':'Notitie toevoegen')+'</button></div>'
 }
 function stayForm(s){
  if(db.state!=='aan'||run?.demo||!s.first||s.changed)return '';
- const row=stayRow(s.first,s.id)||{},now=row.status||s.status,booked=levelOf(now)===0;
+ const row=stayRow(s.first,s.id)||{},now=row.status||s.status,booked=isBooked(now);
  const field=(k,label,extra)=>'<label>'+label+'<input id="edit-'+k+'" value="'+esc(row[k]||'')+'" autocomplete="off" '+extra+'></label>';
  return '<details class="stayEdit edit5"><summary>Boeking bijwerken</summary><p>Deze gegevens zijn zichtbaar voor jullie beiden. Zet hier geen namen, adressen of creditcardgegevens.</p><div class="filterrow statuspick" role="group" aria-label="Status van dit verblijf">'+[['Open',!booked],['Geboekt',booked]].map(([v,on])=>'<button type="button" data-action="staystatus" data-val="'+v+'" aria-pressed="'+on+'">'+v+'</button>').join('')+'</div><div class="editGrid5">'+
- field('checkIn','Check-in','type="time"')+field('checkOut','Check-out','type="time"')+field('fee','Prijs in CAD','inputmode="decimal" placeholder="120,00" maxlength="8"')+field('site','Plaatsnummer','maxlength="40"')+field('ref','Boekingsnummer','maxlength="60"')+field('paid','Betaalstatus','maxlength="60"')+field('deadline','Annuleren tot en met','type="date"')+'</div>'+[['cancel','Voorwaarden'],['info','Details']].map(([k,t])=>'<label>'+t+'<textarea id="edit-'+k+'" rows="3" maxlength="2000">'+esc(row[k]||'')+'</textarea></label>').join('')+'<div class="line tools4"><button data-action="savestay">Bewaar en deel</button></div><p role="status" id="shareMsg"></p></details>'
+ field('checkIn','Check-in','type="time"')+field('checkOut','Check-out','type="time"')+field('fee','Totaalprijs in CAD','inputmode="decimal" placeholder="120,00" maxlength="8"')+field('site','Plaatsnummer','maxlength="40"')+field('ref','Boekingsnummer','maxlength="60"')+field('paid','Betaalstatus','maxlength="60"')+field('deadline','Annuleren tot en met','type="date"')+field('opent','Reserveren vanaf','type="date"')+'</div>'+[['cancel','Voorwaarden'],['info','Details']].map(([k,t])=>'<label>'+t+'<textarea id="edit-'+k+'" rows="3" maxlength="2000">'+esc(row[k]||'')+'</textarea></label>').join('')+'<div class="line tools4"><button data-action="savestay">Bewaar en deel</button></div><p role="status" id="shareMsg"></p></details>'
 }
 async function shareStay(){
  const s=selectedStay,row={status:document.querySelector('[data-action=staystatus][aria-pressed=true]')?.dataset.val||'Open'};
- for(const k of ['checkIn','checkOut','fee','site','ref','paid','deadline','cancel','info'])row[k]=$('#edit-'+k).value.trim();
+ for(const k of ['checkIn','checkOut','fee','site','ref','paid','deadline','cancel','info','opent'])row[k]=$('#edit-'+k).value.trim();
  row.fee=row.fee.replace('.',',').replace(/,(\d)$/,',$10');
  const wrong=Object.keys(row).find(k=>row[k]&&!stayRules[k](row[k]));
  if(wrong){$('#shareMsg').textContent=wrong==='fee'?'Vul de prijs in als 120 of 120,50.':'Niet bewaard. Bij '+({site:'Plaatsnummer',ref:'Boekingsnummer',paid:'Betaalstatus',cancel:'Voorwaarden',info:'Details'}[wrong]||'een van de velden')+' staat mogelijk een naam, e-mailadres of kaartnummer.';return}
@@ -1621,7 +1651,7 @@ function listDay(){
  let html=p.steps.map((a,i)=>(i?journeyLine(p.segments[i-1]):'')+journeyRow(a)).join('');
  let more=d.other.length?'<button class="alt" data-action="alternatives" aria-expanded="'+alternatives+'">'+(alternatives?'Alternatieven verbergen':d.other.length+(d.other.length===1?' alternatief':' alternatieven'))+ico('down')+'</button>'+(alternatives?'<div id="options"><p class="tiny">Alternatieven tellen niet mee in de rit.</p>'+d.other.map(row).join('')+'</div>':''):'';
  $list.innerHTML='<div class="ribbon4">'+html+'</div>'+p.notes.map(row).join('')+
- (inDemo()?'':skipNote(p)+onMapDay()+uberCard(p))+more+(inDemo()?'':privateNotes(D))+mapNote(p)
+ (inDemo()?'':skipNote(p)+onMapDay()+uberCard(p))+more+(inDemo()?'':privateNotes(D)+dayTools())+mapNote(p)
 
 }
 function routeDetail(refresh=false){
@@ -1953,7 +1983,7 @@ function row(item){
  if(v.access)meta.push(({Beide:'Buggy of draagzak','Buggy ok':'Buggy mogelijk','Buggy deels':'Deels met buggy'})[v.access]||v.access);
  const num=item.number||run.pins.find(a=>a.id===k)?.number||0;
  const url=v.url&&/^https?:/.test(v.url)&&!inDemo()?'<a class="openlink" href="'+esc(v.url)+'" target="_blank" rel="noopener noreferrer">Bron '+ico('out')+'</a>':'';
- let more='<div class="more appear">'+statusPicker(item)+travelPicker(item)+(meta.length?'<div class="meta">'+meta.map(s=>'<span>'+esc(s)+'</span>').join('')+'</div>':'')+(note?'<p>'+esc(note)+'</p>':v.type==='camp'&&status!=='Geboekt'?'<p>Deze camping staat in de reisplanning. Er is nog geen boeking bevestigd.</p>':'')+'<div class="line">'+mapsLink(v)+url+'</div></div>';
+ let more='<div class="more appear">'+statusPicker(item)+travelPicker(item)+(meta.length?'<div class="meta">'+meta.map(s=>'<span>'+esc(s)+'</span>').join('')+'</div>':'')+(note?'<p>'+esc(note)+'</p>':v.type==='camp'&&status!=='Geboekt'?'<p>Deze camping staat in de reisplanning. Er is nog geen boeking bevestigd.</p>':'')+'<div class="line">'+mapsLink(v)+url+(db.state==='aan'&&!inDemo()&&activityKeys.has(kind)&&!item.id.startsWith('gpx')?'<button class="trackbtn" data-action="editact" data-val="'+k+'">Wijzigen</button>':'')+'</div></div>';
  if(!inDemo()){
   if(changed)more=more.replace(mapsLink(v),'<a class="openlink" rel="noopener" target="_blank" href="https://www.google.com/maps/search/?api=1&amp;query='+encodeURIComponent(title+', Canada')+'">Zoek in Maps ↗</a>');
   if(k==='176'&&D===24)more=more.slice(0,-6)+'<p class="tripnotice">Johnston Canyon staat op dag 23 in de activiteitenlijst. Het dagadvies en de routekaart houden dag 24 aan.</p></div>';
@@ -2033,7 +2063,7 @@ function openDialog(isInfo){
 }
 
 const actions={
- menu:openMenu,filter:chooseMode,status:setStatus,travel:setTravel,savestay:()=>shareStay(),staystatus:(v,b)=>{for(const x of b.parentNode.children)x.setAttribute('aria-pressed',String(x===b))},streets:toggleStreets,
+ menu:openMenu,filter:chooseMode,status:setStatus,travel:setTravel,savestay:()=>shareStay(),prep:()=>prep.overview(),newact:()=>prep.activityForm(),editact:k=>prep.activityForm(k),daynote:()=>prep.noteForm(),staystatus:(v,b)=>{for(const x of b.parentNode.children)x.setAttribute('aria-pressed',String(x===b))},streets:toggleStreets,
  track:(n,button)=>trackDialog(+n,button.dataset.id),applytrack:()=>changeTrack(false),deletetrack:()=>changeTrack(true),
  segments:()=>routeDetail(),tonight:()=>{const s=run?.night||run?.last?.stay&&run.last||run?.prev;if(s)openStay(s.id)},retry:retryRoad,schematic:()=>{run.fallback=!run.fallback;if(calendar.open)calendar.close();$('#ride4').innerHTML=totalLine(run);fit()},
  lodging:k=>openStay(k),campmap:(d,b)=>openStay(b.dataset.stop,+d),savepos:()=>saveStay(),resetpos:()=>saveStay(true),

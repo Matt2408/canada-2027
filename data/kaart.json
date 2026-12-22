@@ -1943,6 +1943,80 @@
     ],
     "url": "https://bcparks.ca/ec-manning-park/frontcountry-camping/"
    }
+  },
+  "reserveren": {
+   "ill": {
+    "opent": [
+     2027,
+     1,
+     13
+    ]
+   },
+   "snow": {
+    "opent": [
+     2027,
+     1,
+     13
+    ]
+   },
+   "green": {
+    "opent": [
+     2027,
+     1,
+     15
+    ]
+   },
+   "kick": {
+    "opent": [
+     2027,
+     1,
+     19
+    ]
+   },
+   "ramp": {
+    "opent": [
+     2027,
+     1,
+     22
+    ]
+   },
+   "prot": {
+    "opent": [
+     2027,
+     1,
+     22
+    ]
+   },
+   "john": {
+    "opent": [
+     2027,
+     1,
+     22
+    ]
+   },
+   "tun": {
+    "opent": [
+     2027,
+     1,
+     22
+    ]
+   },
+   "jas": {
+    "opent": [
+     2027,
+     1,
+     26
+    ]
+   },
+   "rat": {
+    "vooraf": 3
+   },
+   "oka": {
+    "vooraf": 3
+   },
+   "light": {
+    "vooraf": 3
+   }
   }
  },
  "geografie": [

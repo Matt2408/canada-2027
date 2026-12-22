@@ -13,7 +13,7 @@ Samen met z'n tweeën de reis voorbereiden en onderweg gebruiken, vanaf de telef
 | 1 | Drie statussen, Uber op dag 1, campinginformatie, plaatsnamen in Google Maps | Live |
 | 2 | Route breekt niet op één stop, logische volgorde, lopen of camper | Live |
 | 3 | Gedeelde planning met Google-login | Live. Inloggen en delen werken volgens de eigenaar; het echte Excel-bestand is nog niet getest. |
-| 4 | Voorbereiden op de site zelf | Voorstel, wacht op akkoord |
+| 4 | Voorbereiden op de site zelf | Gebouwd. Live na samenvoegen én publiceren van `firestore.rules`. |
 | 5 | AllTrails zonder handwerk | Gepland |
 
 ## Wat je ingelogd al kunt
@@ -21,16 +21,18 @@ Samen met z'n tweeën de reis voorbereiden en onderweg gebruiken, vanaf de telef
 - De status en het vervoer van een bestaande activiteit wijzigen
 - Een boeking bijwerken: status, tijden, prijs, plaats, boekingsnummer, betaalstatus, voorwaarden en details
 - Het hotel en kaartpunten van verblijven invullen
+- Een activiteit toevoegen, wijzigen, verplaatsen naar een andere dag of verwijderen
+- Dagnotities, tijden en de startdatum bewerken
+- Taken bijhouden, zien wat nog geboekt moet worden en de kosten optellen
+- Een reservekopie downloaden en terugzetten
 
-## Wat nog ontbreekt (voorstel fase 4)
+## Wat nog ontbreekt
 
-1. Dagnotities, tijden en de startdatum op de site bewerken. Dit kan nu alleen via Excel.
-2. Een activiteit toevoegen, wijzigen, verplaatsen naar een andere dag of verwijderen
-3. Een voorbereidingslijst: wat moet er nog geboekt worden, per wanneer, met openingsdagen van reserveringen
-4. Een overzicht van de kosten
-5. Een reservekopie van de gedeelde planning downloaden. **Tot die tijd is er geen automatische back-up van Firestore.**
+- Overnachtingen of de volgorde van dagen wijzigen. Dit blijft een aanpassing in `data/route.json` met een nieuwe `revision`.
+- Er is geen automatische back-up van Firestore. Download af en toe zelf een reservekopie via Voorbereiden.
+- Bijhouden wie wat heeft gewijzigd
 
-De route in `data/route.json` blijft de openbare basis. Eigen activiteiten komen als aanvulling in Firestore, zodat de site zonder inloggen blijft werken.
+De route in `data/route.json` blijft de openbare basis. Eigen activiteiten staan als aanvulling in Firestore, zodat de site zonder inloggen blijft werken.
 
 ## Fase 5: AllTrails
 
