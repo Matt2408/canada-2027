@@ -272,7 +272,7 @@ const screens={
   '<div class="cols"><div>'+card('<h2>Deze reis</h2>'+auto('Naam','reis','naam',tripName(),{max:60,extra:'data-need'})+'<label class="field"><span>Startdatum (dag 1)</span><input type="date" id="startDate" value="'+esc(start()||S.planning?.start||'')+'"></label><div class="grid">'+select('setCurrency','Valuta',currencies(currency()),currency(),'data-trip="valuta"')+auto('1 euro is hoeveel '+currency()+'?','reis','koers',m.koers,{check:'rate',extra:currency()==='EUR'?'disabled placeholder="Niet nodig"':'placeholder="Bijvoorbeeld 1,60"'})+auto('Budget in euro','reis','budget',m.budget,{check:'money'})+(west?'':select('setDrive','Vervoer',[['camper','Camper'],['auto','Auto']],m.vervoer||'camper','data-trip="vervoer"'))+'</div>'+
    auto('Kostensoorten, met komma’s ertussen','reis','soorten',costKinds().join(', '),{check:'list',max:400})+auto('Takenlijsten, met komma’s ertussen','reis','groepen',taskGroups().join(', '),{check:'list',max:400})+(west?'':button('placeform','Bestemming wijzigen'+(m.plaats?' · '+esc(m.plaats):''),{},'btn quiet')))+
    card('<h2>Reservekopie</h2><p>Bewaar af en toe een kopie van deze reis. Het bestand bevat je boekingen. Terugzetten vult aan en overschrijft, maar verwijdert niets.</p><div class="row2">'+button('backup',ico('download')+'Download kopie')+'<label class="btn quiet filebtn">Kopie terugzetten<input type="file" id="backupFile" accept=".json"></label></div>')+
-   (west?card('<h2>Excel overzetten</h2><p>Zet datums, tijden, statussen, notities en boekingen één keer over. Daarna werk je alleen nog hier.</p><label class="btn quiet filebtn">Kies Excel-bestand<input type="file" id="excelFile" accept=".xlsx"></label>'):'')+'</div><div>'+
+   (west?card('<h2>Excel overzetten</h2><p>Zet datums, tijden, statussen, notities en boekingen over. Je ziet eerst wat er verandert. Daarna werk je alleen nog hier.</p><label class="btn quiet filebtn">Kies Excel-bestand<input type="file" id="excelFile" accept=".xlsx"></label>'):'')+'</div><div>'+
    card('<div class="cardhead"><h2>Reizen</h2>'+button('tripform',ico('plus')+'Nieuwe reis',{},'btn quiet')+'</div><div class="items">'+trips.map(tripLine).join('')+'</div>'+(west?'':button('archive',m.archief?'Zet terug in de lijst':'Verberg deze reis',{},'btn quiet')))+
    (removed.length?card('<h2>Verwijderde activiteiten</h2><div class="items">'+removed.map(([k])=>line('loop',esc(locs[k.slice(k.indexOf('_')+1)]?.name||k),'Dag '+k.split('_')[0]+' · Tik om terug te zetten','data-do="restore" data-id="'+esc(k)+'"',' ')).join('')+'</div>'):'')+
    card('<h2>Account</h2><p>Ingelogd als '+esc(db.email)+'.'+(db.unsaved?' Er wachten nog wijzigingen op verbinding.':'')+'</p><p class="fine">Iedereen in de ledenlijst ziet alle reizen. Nieuwe leden voeg je toe in Firebase, bij de verzameling leden.</p>'+button('logout','Uitloggen op dit apparaat',{},'btn quiet'))+'</div></div>'
@@ -366,6 +366,7 @@ const prep=createPrep({$,esc,ico,db,trip:prepTrip,locs,west,validPoint:west?inWe
  refresh:{find:(n,id)=>days[n-1].stops.concat(days[n-1].other).find(s=>s.id===id),level:item=>{for(const d of days){const a=activitiesOn(d.day).find(x=>x.id===item.id);if(a)return a.level}return 2},show(){},close(){close();toast('Bewaard')}}});
 
 const acts={
+ sheetgo:applyExcel,
  close,login:()=>db.login(),retry:()=>db.retry(),
  logout(){if(!db.unsaved||confirm('Er zijn wijzigingen die nog niet online staan. Die gaan verloren als je nu uitlogt.'))db.logout()},
  trips(){page('Kies een reis','<div class="items">'+tripList().map(tripLine).join('')+'</div>'+button('tripform',ico('plus')+'Nieuwe reis',{},'btn main'))},
@@ -472,14 +473,45 @@ async function readBackup(file){
   await db.restore(v.data);if(v.instellingen?.naam)await db.write([['/reizen/'+code,v.instellingen]]);toast('De reservekopie is teruggezet')
  }catch(e){toast(e.code?'Terugzetten is niet gelukt.':e.message.startsWith('De')||e.message.startsWith('Dit')?e.message:'Dit is geen geldige reservekopie.',true)}
 }
+// Excel overzetten: eerst laten zien wat er verandert, daarna teruglezen of alles online staat.
+const fieldNames={status:'Status',checkIn:'Inchecken',checkOut:'Uitchecken',fee:'Prijs',site:'Plaatsnummer',ref:'Boekingsnummer',paid:'Betaalstatus',deadline:'Annuleren tot en met',cancel:'Voorwaarden',info:'Notitie'};
+let sheetData=null;
 async function readExcel(file){
+ sheetData=null;let v;
+ try{v=await (await import('./excel.js')).readWorkbook(file,trip)}
+ catch(e){page('Excel overzetten','<h3>Het bestand is niet gelezen</h3><p>'+esc(/^(De|Het|Kies|Geen|Te) /.test(e.message)?e.message:'Dit is geen leesbaar .xlsx-bestand in de verwachte indeling.')+'</p><p class="fine">Er is niets gewijzigd.</p>');return}
+ const list=stays(),skipped=[],show=x=>/^\d{4}-\d\d-\d\d$/.test(x)?nl(x):x;
+ if(v.version!==trip.revision){page('Excel overzetten','<h3>Het bestand hoort bij een andere route</h3><p>Kaartversie in Excel (Verblijven, cel N1): '+esc(v.version||'leeg')+'. Versie van de site: '+trip.revision+'.</p><p class="fine">Er is niets gewijzigd.</p>');return}
+ if(!stayRules.deadline(v.start)){page('Excel overzetten','<h3>De startdatum is niet te lezen</h3><p>Zet in het tabblad Activiteiten in cel B2 een datum.</p><p class="fine">Er is niets gewijzigd.</p>');return}
+ for(const [k,row] of Object.entries(v.stays)){
+  const s=list.find(x=>x.first===+k&&x.id===row.id);
+  if(!s||s.last+1!==row.end){skipped.push('Dag '+k+' · '+row.name+': '+(s?'loopt in Excel tot dag '+row.end+' en op de site tot dag '+(s.last+1):'dit verblijf staat niet op deze dag in de route'));delete v.stays[k]}
+ }
+ const {planning,stays:rows}=shareable(v);
+ for(const [k,row] of Object.entries(v.stays))for(const f of Object.keys(fieldNames))if(row[f]&&rows[k][f]===undefined)skipped.push('Dag '+k+' · '+row.name+': '+fieldNames[f]+(['deadline','checkIn','checkOut','fee'].includes(f)?' "'+row[f]+'" is niet te lezen':' bevat mogelijk een naam of kaartnummer, of is te lang'));
+ for(const [k,x] of Object.entries(v.times))if(x&&!planning.times[k])skipped.push('Tijd bij '+k.replace('_',', ')+': "'+x+'" is niet te lezen');
+ for(const [k,x] of Object.entries(v.statuses))if(x&&!planning.statuses[k])skipped.push('Status van activiteit '+k+': "'+x+'" is onbekend');
+ for(const k of Object.keys(v.notes))if(!planning.notes[k])skipped.push('Notitie bij dag '+k+': bevat mogelijk een naam of kaartnummer, of is te lang');
+ const now=S.planning?.version===trip.revision?S.planning:{};
+ // Wat alleen op de site staat, blijft staan.
+ v.times={...now.times,...planning.times};v.notes={...now.notes,...planning.notes};v.statuses={...now.statuses,...planning.statuses};
+ const lines=list.map(s=>{const row=rows[s.key];if(!row)return '';const diff=Object.entries(row).filter(([f,x])=>fieldNames[f]&&(s.row[f]||'')!==x);
+  return '<details><summary>'+esc(s.name)+'&nbsp;<span class="state '+(isBooked(row.status)?'good':'')+'">'+esc(row.status||'Geen status')+'</span></summary>'+(diff.length?'<dl>'+diff.map(([f,x])=>'<div><dt>'+fieldNames[f]+'</dt><dd>'+(s.row[f]?'<s>'+esc(show(s.row[f]))+'</s> → ':'')+esc(show(x))+'</dd></div>').join('')+'</dl>':'<p>Al gelijk aan de site.</p>')+'</details>'}).join('');
+ sheetData={v,rows};
+ const booked=Object.values(rows).filter(r=>isBooked(r.status)).length,box=(title,items)=>items.length?'<div class="tip"><div><b>'+title+'</b><ul>'+items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div></div>':'';
+ page('Controleer de Excel','<p><b>'+booked+' van '+Object.keys(rows).length+' verblijven geboekt</b> · start '+nl(v.start)+' · '+Object.values(rows).filter(r=>r.deadline).length+' annuleerdatums · '+Object.keys(planning.times).length+' tijden · '+Object.keys(planning.statuses).length+' statussen · '+Object.keys(planning.notes).length+' notities</p>'+box('Wordt niet overgezet',skipped)+box('Kent de site niet',v.unread||[])+
+  '<h3>Per verblijf</h3>'+lines+'<p class="fine">Excel gaat voor. Wat alleen op de site staat, blijft staan. Download bij twijfel eerst een reservekopie.</p><div class="row2">'+button('sheetgo','Zet over',{},'btn main')+button('backup','Download kopie',{},'btn quiet')+'</div>')
+}
+async function applyExcel(b){
+ const {v,rows}=sheetData;b.disabled=true;b.textContent='Bezig…';
  try{
-  const v=await (await import('./excel.js')).readWorkbook(file,trip),list=stays();
-  if(v.version!==trip.revision||!stayRules.deadline(v.start)||Object.entries(v.stays).some(([k,row])=>!list.some(s=>s.first===+k&&s.id===row.id&&s.last+1===row.end)))throw Error();
-  const {planning,stays:rows,held}=shareable(v);
-  if(!confirm('Overzetten: de startdatum, '+Object.keys(planning.times).length+' tijden, '+Object.keys(planning.statuses).length+' statussen, '+Object.keys(planning.notes).length+' notities en '+Object.keys(rows).length+' verblijven. Dit vervangt de waarden op de site.'+(held?' '+held+' waarden worden overgeslagen, omdat er mogelijk een naam of kaartnummer in staat.':'')+' Doorgaan?'))return;
-  await db.share(v);toast('Excel is overgezet. Je kunt nu alleen op de site verder.')
- }catch{toast('Dit bestand past niet bij de route. Controleer de versie en de verblijfsdagen.',true)}
+  if(!navigator.onLine)throw Error();
+  await db.share(v);
+  const [saved,plans]=await Promise.all([db.peek(code,'verblijven'),db.peek(code,'planning')]),want=shareable(v).planning,got=plans.reis||{},wrong=[];
+  for(const [k,row] of Object.entries(rows))for(const [f,x] of Object.entries(row))if(saved[k]?.[f]!==x)wrong.push('Dag '+k+' · '+(fieldNames[f]||f));
+  if(got.start!==want.start)wrong.push('Startdatum');for(const f of ['times','statuses','notes'])for(const [k,x] of Object.entries(want[f]))if(got[f]?.[k]!==x)wrong.push(({times:'Tijd ',statuses:'Status ',notes:'Notitie dag '})[f]+k);
+  page('Excel overgezet',wrong.length?'<h3>Nog niet alles klopt</h3><p>Deze gegevens wijken af:</p><ul>'+wrong.slice(0,30).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<h3>Alles staat online</h3><p>De database is teruggelezen en is gelijk aan de overgezette gegevens: '+Object.values(rows).filter(r=>isBooked(r.status)).length+' van '+Object.keys(rows).length+' verblijven zijn geboekt.</p><p>Vanaf nu is de site de juiste bron. Wijzigingen in Excel komen niet vanzelf mee.</p>');sheetData=null
+ }catch{b.disabled=false;b.textContent='Zet over';toast('Overzetten is niet gelukt. Controleer je verbinding en de toegangsregels.',true)}
 }
 
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-do]');if(b&&!b.disabled)acts[b.dataset.do]?.(b);if(e.target===$('#dialog'))close()});
@@ -493,7 +525,7 @@ document.addEventListener('change',e=>{
  else if(el.dataset.filter){filters[el.dataset.filter]=el.value;filters.meer=0;render(true)}
  else if(el.id==='startDate'){if(stayRules.deadline(el.value))save('planning/reis',{start:el.value,version:trip.revision,...(S.planning?{}:{times:{},statuses:{},notes:{}})})}
  else if(el.id==='backupFile'&&el.files[0])readBackup(el.files[0]);
- else if(el.id==='excelFile'&&el.files[0])readExcel(el.files[0])
+ else if(el.id==='excelFile'&&el.files[0]){const file=el.files[0];el.value='';readExcel(file)}
 });
 document.addEventListener('focusout',()=>setTimeout(()=>{if(postponed)render()},120));
 addEventListener('hashchange',readHash);

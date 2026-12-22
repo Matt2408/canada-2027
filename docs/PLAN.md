@@ -18,7 +18,7 @@ Begin iedere projectchat op de nieuwste `main`. Lees eerst [AGENTS.md](../AGENTS
 | 2 | Route breekt niet op één stop, logische volgorde, lopen of camper | Live |
 | 3 | Gedeelde planning met Google-login | Live. Inloggen en delen werken volgens de eigenaar; het echte Excel-bestand is nog niet getest. |
 | 4 | Voorbereiden op de site zelf | Live. Vervangen door fase 5. |
-| 5 | Eigen voorbereidingssite voor elke reis, ter vervanging van Excel | Gebouwd en getest met de emulator. Werkt volledig na samenvoegen én publiceren van `firestore.rules`. |
+| 5 | Eigen voorbereidingssite voor elke reis, ter vervanging van Excel | Live. Werkt volledig zodra de eigenaar `firestore.rules` heeft gepubliceerd. |
 | 6 | AllTrails zonder handwerk | Gepland |
 
 ## Wat je ingelogd kunt
@@ -79,8 +79,7 @@ Controleer bij de beheerder of een vaste openingsdag, een voortschrijdend venste
 - Parkeren met de camper bij de Inner Harbour in Victoria (dag 4)
 - Lengte van de camper. Honeymoon Lake past het best bij hooguit ongeveer 8,2 m.
 - Safari op iPhone: inloggen en delen, ook op de voorbereidingssite
-- Het echte Excel-bestand overzetten. Getest met een fictief bestand in dezelfde indeling.
-- Kaarttegels en berekende routes buiten Canada, op de echte site
+- Het echte Excel-bestand overzetten. De site toont vooraf de verschillen en wat niet te lezen is, en leest daarna de database terug. Getest met fictieve bestanden.
 - Controleer de openingsmomenten per park opnieuw bij de beheerder. De eerdere lijst was deels gebaseerd op zoekresultaten. Neem geen algemene termijn over zonder de parkregels te controleren.
 - Lake O'Hara werkt met een loting. Toegangsregels voor Joffre Lakes in 2027 zijn nog niet bekend.
 

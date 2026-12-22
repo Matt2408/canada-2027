@@ -15,7 +15,8 @@ let lastSearch=0;
 export async function searchPlaces(text,west,near){
  const wait=lastSearch+1100-Date.now();if(wait>0)await new Promise(ok=>setTimeout(ok,wait));lastSearch=Date.now();
  const area=west?'&countrycodes=ca&bounded=1&viewbox=-129,54,-113,48':near?'&viewbox='+[near[1]-8,near[0]+6,near[1]+8,near[0]-6].map(v=>v.toFixed(2)).join(','):'';
- const reply=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&accept-language='+(west?'en':'nl')+area+'&q='+encodeURIComponent(text),{credentials:'omit'});
+ // De zoekdienst weigert aanvragen zonder afzender. Alleen het adres van de site gaat mee, niet de pagina.
+ const reply=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&accept-language='+(west?'en':'nl')+area+'&q='+encodeURIComponent(text),{credentials:'omit',referrerPolicy:'origin'});
  if(!reply.ok)throw Error();
  return (await reply.json()).map(r=>{
   const parts=String(r.display_name||'').split(',').map(v=>v.trim()),name=r.name||parts[0];
