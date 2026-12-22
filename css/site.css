@@ -834,3 +834,5 @@ body.reading{overflow:auto;background:#081610;color:#eff8f2;scrollbar-color:#476
 .ubercard strong{display:flex;align-items:center;gap:8px;color:#e8daff}
 .ubercard strong svg{width:18px;height:18px}
 .ubercard .line{margin-top:6px}
+.row .travel{color:#e2f6d2;font-weight:600}
+.back .row{cursor:default}

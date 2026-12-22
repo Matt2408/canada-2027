@@ -951,7 +951,11 @@
    "query": "Lost Lake, Whistler BC",
    "sourceId": "140",
    "km": 4,
-   "hours": 1.5
+   "hours": 1.5,
+   "park": [
+    50.119,
+    -122.949
+   ]
   },
   "141": {
    "name": "Alta Lake",
@@ -1004,10 +1008,10 @@
    "name": "Crown Lake",
    "type": "walk",
    "pos": [
-    50.872,
-    -121.721
+    50.834,
+    -121.694
    ],
-   "query": "Crown Lake, Marble Canyon BC",
+   "query": "Crown Lake, Marble Canyon Provincial Park BC",
    "sourceId": "162",
    "km": 1,
    "hours": 0.75
@@ -1117,7 +1121,8 @@
     -118.097
    ],
    "query": "Pyramid Island, Jasper, Alberta",
-   "sourceId": "V10"
+   "sourceId": "V10",
+   "shuttle": true
   },
   "V13": {
    "name": "Athabasca Falls",
@@ -1178,7 +1183,8 @@
     -116.181
    ],
    "query": "Moraine Lake, AB",
-   "sourceId": "V20"
+   "sourceId": "V20",
+   "shuttle": "louiseLot"
   },
   "V21": {
    "name": "Lake Louise",
@@ -1188,7 +1194,8 @@
     -116.214
    ],
    "query": "Lake Louise, AB",
-   "sourceId": "V21"
+   "sourceId": "V21",
+   "shuttle": "louiseLot"
   },
   "176": {
    "name": "Johnston Canyon",
@@ -1239,7 +1246,8 @@
     -116.333
    ],
    "query": "Lake O’Hara, Yoho BC",
-   "sourceId": "V27"
+   "sourceId": "V27",
+   "shuttle": "oharaLot"
   },
   "178": {
    "name": "Takakkaw Falls",
@@ -1302,6 +1310,24 @@
    ],
    "query": "Lightning Lake Day Use Area, Manning Park, BC",
    "sourceId": "V34"
+  },
+  "louiseLot": {
+   "name": "Park & Ride · Lake Louise",
+   "type": "shuttle",
+   "pos": [
+    51.44172,
+    -116.16257
+   ],
+   "query": "Lake Louise Park and Ride, Lake Louise AB"
+  },
+  "oharaLot": {
+   "name": "Bushalte · Lake O’Hara",
+   "type": "shuttle",
+   "pos": [
+    51.4454,
+    -116.3285
+   ],
+   "query": "Lake O’Hara Parking Lot, Yoho National Park BC"
   }
  },
  "days": [
@@ -1343,7 +1369,8 @@
      ]
     }
    ],
-   "timezone": "America/Vancouver"
+   "timezone": "America/Vancouver",
+   "mode": "uber"
   },
   {
    "day": 2,
@@ -1416,7 +1443,8 @@
      ]
     }
    ],
-   "timezone": "America/Vancouver"
+   "timezone": "America/Vancouver",
+   "mode": "walk"
   },
   {
    "day": 3,
@@ -1447,7 +1475,9 @@
     {
      "id": "37",
      "label": "Avondwandeling",
-     "status": "Gekozen"
+     "status": "Gekozen",
+     "from": "night",
+     "foot": 0.7
     }
    ],
    "other": [],
@@ -1607,12 +1637,17 @@
     {
      "id": "38",
      "label": "Havenwandeling",
-     "status": "Gekozen"
+     "status": "Gekozen",
+     "detour": 13,
+     "foot": 3.3
     },
     {
      "id": "40",
      "label": "Drijvende huizen",
-     "status": "Idee"
+     "status": "Idee",
+     "with": "38",
+     "detour": 19,
+     "foot": 2.7
     },
     {
      "id": "sal"
@@ -1622,12 +1657,16 @@
     {
      "id": "50",
      "label": "Boottocht",
-     "status": "Idee"
+     "status": "Idee",
+     "detour": 16,
+     "foot": 2.5
     },
     {
      "id": "44",
      "label": "Stadspark",
-     "status": "Idee"
+     "status": "Idee",
+     "detour": 19,
+     "foot": 4.4
     }
    ],
    "segments": [
@@ -1670,7 +1709,8 @@
     {
      "id": "61",
      "label": "Uitzicht over de fjord",
-     "status": "Idee"
+     "status": "Idee",
+     "detour": 8
     },
     {
      "id": "port",
@@ -1684,14 +1724,18 @@
     {
      "id": "66",
      "label": "Strandwandeling",
-     "status": "Idee"
+     "status": "Idee",
+     "from": "night",
+     "detour": 3,
+     "foot": 0.4
     }
    ],
    "other": [
     {
      "id": "59",
      "label": "Alternatief voor Malahat",
-     "status": "Idee"
+     "status": "Idee",
+     "detour": 0
     }
    ],
    "drive": [
@@ -1859,12 +1903,14 @@
     {
      "id": "68",
      "label": "Langs de vuurtoren",
-     "status": "Idee"
+     "status": "Idee",
+     "detour": 13
     },
     {
      "id": "74",
      "label": "Korte kustwandeling",
-     "status": "Idee"
+     "status": "Idee",
+     "detour": 4
     },
     {
      "id": "ucl"
@@ -1874,7 +1920,8 @@
     {
      "id": "76",
      "label": "Door het oude bos",
-     "status": "Idee"
+     "status": "Idee",
+     "detour": 2
     }
    ],
    "drive": [
@@ -1928,12 +1975,14 @@
     {
      "id": "84",
      "label": "Uitzicht op de kust",
-     "status": "Idee"
+     "status": "Idee",
+     "detour": 4
     },
     {
      "id": "85",
      "label": "Strandwandeling",
-     "status": "Idee"
+     "status": "Idee",
+     "detour": 5
     },
     {
      "id": "tof"
@@ -1941,14 +1990,18 @@
     {
      "id": "91",
      "label": "Avond aan zee",
-     "status": "Idee"
+     "status": "Idee",
+     "from": "night",
+     "detour": 5,
+     "foot": 1.2
     }
    ],
    "other": [
     {
      "id": "88",
      "label": "Alternatief voor Cox Bay",
-     "status": "Idee"
+     "status": "Idee",
+     "detour": 2
     }
    ],
    "drive": [
@@ -2000,12 +2053,16 @@
     {
      "id": "95",
      "label": "Wandeling vanaf Combers",
-     "status": "Idee"
+     "status": "Idee",
+     "detour": 47,
+     "foot": 21.5
     },
     {
      "id": "97",
      "label": "Strandwandeling",
-     "status": "Idee"
+     "status": "Idee",
+     "detour": 35,
+     "foot": 14.5
     },
     {
      "id": "tof"
@@ -2015,7 +2072,9 @@
     {
      "id": "106",
      "label": "Korte vlonderroute",
-     "status": "Idee"
+     "status": "Idee",
+     "detour": 66,
+     "foot": 27.9
     }
    ],
    "segments": [
@@ -2047,12 +2106,14 @@
     {
      "id": "115",
      "label": "Oude douglassparren",
-     "status": "Idee"
+     "status": "Idee",
+     "detour": 0
     },
     {
      "id": "118",
      "label": "Langs de watervallen",
-     "status": "Idee"
+     "status": "Idee",
+     "detour": 0
     },
     {
      "id": "rat"
@@ -2062,7 +2123,8 @@
     {
      "id": "114",
      "label": "Picknick aan het water",
-     "status": "Idee"
+     "status": "Idee",
+     "detour": 4
     }
    ],
    "drive": [
@@ -2175,12 +2237,14 @@
     {
      "id": "128",
      "label": "Wandeling naar de waterval",
-     "status": "Idee"
+     "status": "Idee",
+     "detour": 0
     },
     {
      "id": "130",
      "label": "Als er nog tijd is",
-     "status": "Idee"
+     "status": "Idee",
+     "detour": 2
     },
     {
      "id": "whi"
@@ -2190,12 +2254,14 @@
     {
      "id": "127",
      "label": "Uitzicht over Howe Sound",
-     "status": "Idee"
+     "status": "Idee",
+     "detour": 5
     },
     {
      "id": "129",
      "label": "Gondel bij Squamish",
-     "status": "Idee"
+     "status": "Idee",
+     "detour": 1
     }
    ],
    "drive": [
@@ -2333,7 +2399,9 @@
     {
      "id": "136",
      "label": "Gondel bij helder weer",
-     "status": "Idee"
+     "status": "Idee",
+     "detour": 31,
+     "foot": 3.2
     },
     {
      "id": "whi"
@@ -2343,12 +2411,16 @@
     {
      "id": "140",
      "label": "Wandeling langs het meer",
-     "status": "Idee"
+     "status": "Idee",
+     "detour": 13,
+     "foot": 2.3
     },
     {
      "id": "141",
      "label": "Valley Trail",
-     "status": "Idee"
+     "status": "Idee",
+     "detour": 28,
+     "foot": 5.5
     }
    ],
    "segments": [
@@ -2372,17 +2444,20 @@
     {
      "id": "149",
      "label": "Langs de rivier",
-     "status": "Idee"
+     "status": "Idee",
+     "detour": 0
     },
     {
      "id": "158",
      "label": "Uitzicht over het meer",
-     "status": "Idee"
+     "status": "Idee",
+     "detour": 0
     },
     {
      "id": "162",
      "label": "Korte pauze",
-     "status": "Idee"
+     "status": "Idee",
+     "detour": 1
     },
     {
      "id": "hat"
@@ -2392,7 +2467,8 @@
     {
      "id": "152",
      "label": "Alternatief voor Nairn Falls",
-     "status": "Idee"
+     "status": "Idee",
+     "detour": 0
     }
    ],
    "drive": [
@@ -2530,7 +2606,8 @@
     {
      "id": "V1",
      "label": "Uitzicht op de waterval",
-     "status": "Idee"
+     "status": "Idee",
+     "detour": 2
     },
     {
      "id": "well"
@@ -2612,12 +2689,16 @@
     {
      "id": "V2",
      "label": "Hoofdplatform",
-     "status": "Idee"
+     "status": "Idee",
+     "detour": 38,
+     "foot": 11.1
     },
     {
      "id": "V3",
      "label": "Korte wandeling",
-     "status": "Idee"
+     "status": "Idee",
+     "detour": 34,
+     "foot": 6.6
     },
     {
      "id": "well"
@@ -2660,7 +2741,9 @@
     {
      "id": "V4",
      "label": "Korte uitstap",
-     "status": "Idee"
+     "status": "Idee",
+     "detour": 34,
+     "foot": 17.1
     },
     {
      "id": "well"
@@ -2688,7 +2771,8 @@
     {
      "id": "V5",
      "label": "Tussenstop aan de Fraser",
-     "status": "Idee"
+     "status": "Idee",
+     "detour": 0
     },
     {
      "id": "jas"
@@ -2698,7 +2782,8 @@
     {
      "id": "V6",
      "label": "Alternatief bij helder weer",
-     "status": "Idee"
+     "status": "Idee",
+     "detour": 2
     }
    ],
    "segments": [
@@ -2817,12 +2902,16 @@
     {
      "id": "V8",
      "label": "Uitzicht onderweg",
-     "status": "Idee"
+     "status": "Idee",
+     "detour": 80,
+     "foot": 29.6
     },
     {
      "id": "V7",
      "label": "Boot naar Spirit Island",
-     "status": "Idee"
+     "status": "Idee",
+     "detour": 138,
+     "foot": 43.9
     },
     {
      "id": "jas"
@@ -2900,7 +2989,9 @@
     {
      "id": "V9",
      "label": "Korte lus",
-     "status": "Idee"
+     "status": "Idee",
+     "detour": 48,
+     "foot": 14.0
     },
     {
      "id": "jas"
@@ -2928,7 +3019,8 @@
     {
      "id": "V10",
      "label": "Met Jasper Transit en te voet",
-     "status": "Idee"
+     "status": "Idee",
+     "foot": 11.7
     },
     {
      "id": "jas"
@@ -2973,7 +3065,8 @@
     {
      "id": "V13",
      "label": "Uitzicht op de waterval",
-     "status": "Idee"
+     "status": "Idee",
+     "detour": 2
     },
     {
      "id": "honey"
@@ -3014,7 +3107,8 @@
     {
      "id": "V15",
      "label": "Uitzicht op de gletsjer",
-     "status": "Idee"
+     "status": "Idee",
+     "detour": 2
     },
     {
      "id": "ramp"
@@ -3078,17 +3172,20 @@
     {
      "id": "V17",
      "label": "Korte canyonwandeling",
-     "status": "Idee"
+     "status": "Idee",
+     "detour": 0
     },
     {
      "id": "V18",
      "label": "Uitzicht vanaf Bow Summit",
-     "status": "Idee"
+     "status": "Idee",
+     "detour": 5
     },
     {
      "id": "V19",
      "label": "Pauze aan het water",
-     "status": "Idee"
+     "status": "Idee",
+     "detour": 4
     },
     {
      "id": "prot"
@@ -3242,7 +3339,10 @@
     {
      "id": "176",
      "label": "Wandeling naar Lower Falls",
-     "status": "Idee"
+     "status": "Idee",
+     "from": "start",
+     "detour": 3,
+     "foot": 1.7
     },
     {
      "id": "tun"
@@ -3290,12 +3390,16 @@
     {
      "id": "V23",
      "label": "Wandeling aan de oever",
-     "status": "Idee"
+     "status": "Idee",
+     "detour": 42,
+     "foot": 9.5
     },
     {
      "id": "two",
      "label": "Korte tussenstop",
-     "status": "Idee"
+     "status": "Idee",
+     "detour": 42,
+     "foot": 10.2
     },
     {
      "id": "tun"
@@ -3333,7 +3437,9 @@
     {
      "id": "falls",
      "label": "Langs de rivier",
-     "status": "Idee"
+     "status": "Idee",
+     "detour": 27,
+     "foot": 3.8
     },
     {
      "id": "tun"
@@ -3369,12 +3475,14 @@
     {
      "id": "V25",
      "label": "Korte wandeling",
-     "status": "Idee"
+     "status": "Idee",
+     "detour": 17
     },
     {
      "id": "V26",
      "label": "Wandeling langs het meer",
-     "status": "Idee"
+     "status": "Idee",
+     "detour": 40
     },
     {
      "id": "kick"
@@ -3472,12 +3580,15 @@
     {
      "id": "V26",
      "label": "Alternatieve wandeling",
-     "status": "Idee"
+     "status": "Idee",
+     "detour": 46
     },
     {
      "id": "178",
      "label": "Vervoer nog te bepalen",
-     "status": "Idee"
+     "status": "Idee",
+     "detour": 42,
+     "foot": 12.3
     }
    ],
    "segments": [
@@ -3546,12 +3657,16 @@
     {
      "id": "rog",
      "label": "Bezoekerscentrum",
-     "status": "Planning"
+     "status": "Planning",
+     "detour": 1
     },
     {
      "id": "V28",
      "label": "Wandeling vanaf de camping",
-     "status": "Idee"
+     "status": "Idee",
+     "from": "night",
+     "detour": 4,
+     "foot": 0.5
     },
     {
      "id": "ill"
@@ -3636,7 +3751,8 @@
     {
      "id": "V30",
      "label": "Korte vlonderroute",
-     "status": "Idee"
+     "status": "Idee",
+     "detour": 1
     },
     {
      "id": "snow"
@@ -3684,7 +3800,8 @@
     {
      "id": "180",
      "label": "Waterval en hangbrug",
-     "status": "Idee"
+     "status": "Idee",
+     "detour": 0
     },
     {
      "id": "kel",
@@ -3699,7 +3816,8 @@
     {
      "id": "V32",
      "label": "Strand bij de zuidlus",
-     "status": "Idee"
+     "status": "Idee",
+     "detour": 14
     }
    ],
    "segments": [
@@ -3906,7 +4024,9 @@
     {
      "id": "V34",
      "label": "Wandeling langs de oever",
-     "status": "Idee"
+     "status": "Idee",
+     "detour": 12,
+     "foot": 2.2
     },
     {
      "id": "pack",
@@ -4077,7 +4197,8 @@
      ]
     }
    ],
-   "timezone": "America/Vancouver"
+   "timezone": "America/Vancouver",
+   "mode": "transfer"
   }
  ]
 }

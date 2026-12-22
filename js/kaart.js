@@ -645,7 +645,7 @@ function fullStops(n){
   if(items.concat(other).some(i=>i.id===id))continue;
   const a=actById.get(id);if(!a||a[1]!==n)continue;
   locs[id]={name:a[2],type:'walk',sourceId:a[0],pos:trackFor(id,n).first.slice(0,2),short:a[2].split(' - ')[0]};
-  items.push(statusItem({id,status:'Idee',label:'Eigen GPX'},n))
+  items.push(statusItem({id,status:'Idee',label:'Eigen GPX',extra:true},n))
  }
  return {items,other}
 }
@@ -692,7 +692,7 @@ function segmentsFor(day,items){
  return out
 }
 function displayDay(day){
- const n=day.day,{items,other}=fullStops(n),planned=other.filter(s=>levelOf(statusOf(s))<2),selected=items.filter(s=>canShow(s)),bonus=planned.filter(s=>canShow(s));
+ const n=day.day,{items,other}=fullStops(n),planned=other.filter(s=>levelOf(statusOf(s))<2),selected=items.filter(s=>canShow(s)),bonus=planned.filter(s=>canShow(s)).map(s=>({...s,extra:true}));
  const options=other.filter(s=>levelOf(statusOf(s))===2&&canShow(s));
  const segments=segmentsFor(day,selected);
  return dayData({...day,stops:selected.concat(bonus),other:options,segments})
@@ -921,9 +921,7 @@ function toggleStreets(){streetsOn=!streetsOn;tileTemplate=null;tileView='';tile
 
 
 // De etappes en bron blijven ongewijzigd. Per dag worden de bezoeken en verbindingen opnieuw samengesteld.
-let run=null, routingOn=true, vanMargin=20;
-const viaPark={louiseLot:['Park & Ride · Lake Louise',51.44172,-116.16257,'Lake Louise Park and Ride, Lake Louise AB'],oharaLot:['Bushalte · Lake O’Hara',51.4454,-116.3285,'Lake O’Hara Parking Lot, Yoho National Park BC']};
-for(const [id,[name,y,x,query]] of Object.entries(viaPark))locs[id]={name,type:'shuttle',pos:[y,x],query};
+let run=null, routingOn=true, vanMargin=20, walkLimit=2;
 icons.moon='M20.8 14.7A9.1 9.1 0 0 1 9.3 3.2a9.1 9.1 0 1 0 11.5 11.5Z';
 icons.loop='M4 10a8 8 0 1 1 1 7M4 4v6h6';
 icons.clock='M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v5l3 2';
@@ -933,11 +931,12 @@ const spaceKey=storageScope+'addresses',bookPins=Object.create(null);
 try{
  const prefs=JSON.parse(localStorage.getItem(storageScope+'roadopts')||'{}');
  if([0,10,20,30].includes(prefs.extra))vanMargin=prefs.extra;
+ if([1,2,3].includes(prefs.walk))walkLimit=prefs.walk;
  routingOn=prefs.on!==false;
  const saved=JSON.parse(localStorage.getItem(spaceKey)||'{}');
  for(const [k,v] of Object.entries(saved))if(v&&typeof v.name==='string'&&v.name.length<=110&&fixedPoint(v.pos))bookPins[k]=v
 }catch{}
-function saveRoadPrefs(){try{localStorage.setItem(storageScope+'roadopts',JSON.stringify({on:routingOn,extra:vanMargin}))}catch{}}
+function saveRoadPrefs(){try{localStorage.setItem(storageScope+'roadopts',JSON.stringify({on:routingOn,extra:vanMargin,walk:walkLimit}))}catch{}}
 function byNight(n){return sourceDays[n-1]?.stops.find(a=>['camp','bed'].includes(kindOf(a)))}
 function stayFor(n){
  const raw=byNight(n);if(!raw)return null;
@@ -959,17 +958,70 @@ function stayText(s){return s&&s.nights?s.nights+(s.nights===1?' nacht':' nachte
 function pointFor(id,n=D){
  const a=locs[id];return (trackFor(id,n)?.first||a?.pos)?.slice(0,2)
 }
+// Vervoer per activiteit. Op een dag met dezelfde camping lopen we binnen de ingestelde afstand, anders rijdt de camper mee.
+const travelStore=storageScope+'travel',ownTravel=Object.create(null),offRoad=new Set();
+try{for(const [k,v] of Object.entries(JSON.parse(localStorage.getItem(travelStore)||'{}')))if(/^\d+_[\w-]+$/.test(k)&&['walk','camper'].includes(v))ownTravel[k]=v}catch{}
+function restDay(n){const a=byNight(n-1),b=byNight(n);return !!a&&!!b&&a.id===b.id&&kindOf(b)==='camp'}
+function footKm(a,n){
+ const camp=stayFor(a.from==='start'?n-1:n);
+ if(a.foot&&!camp?.local&&!camp?.changed)return a.foot;
+ const pos=pointFor(a.id,n);return camp?.pos&&pos?lineGap(camp.pos,pos)*1.5:Infinity
+}
+function travelOf(a,n){
+ if(locs[a.id].shuttle)return 'shuttle';
+ const own=ownTravel[routeKey(n,a.id)];if(own)return own;
+ if(a.from)return 'walk';
+ return restDay(n)&&footKm(a,n)<=walkLimit?'walk':'camper'
+}
+function setTravel(v,button){
+ const key=routeKey(D,button.dataset.id);if(v)ownTravel[key]=v;else delete ownTravel[key];
+ try{localStorage.setItem(travelStore,JSON.stringify(ownTravel))}catch{}
+ updateUI(false)
+}
+function travelPicker(a){
+ if(inDemo()||!activityKeys.has(kindOf(a))||locs[a.id].shuttle||!restDay(D)&&!a.from)return '';
+ const own=ownTravel[routeKey(D,a.id)]||'';
+ return '<div class="filterrow statuspick" role="group" aria-label="Vervoer naar deze activiteit">'+[['','Automatisch'],['walk','Lopen'],['camper','Camper']].map(([v,t])=>'<button data-action="travel" data-val="'+v+'" data-id="'+esc(a.id)+'" aria-pressed="'+(own===v)+'">'+t+'</button>').join('')+'</div>'
+}
+function travelText(a){
+ if(inDemo()||!activityKeys.has(kindOf(a)))return '';
+ const mode=travelOf(a,D);
+ if(mode==='shuttle')return 'Met de shuttle';
+ if(a.by==='walk'&&a.with)return 'Lopend vanaf '+locs[a.with].name;
+ if(mode==='walk'){const km=footKm(a,D);return Number.isFinite(km)?distanceText(Math.round(km*10)/10)+' lopen vanaf de camping':'Lopend vanaf de camping'}
+ // De gemeten rijtijd geldt alleen voor de campings uit de reisplanning.
+ if(a.detour==null||stayFor(D-1)?.local||stayFor(D)?.local||stayFor(D-1)?.changed||stayFor(D)?.changed)return '';
+ const min=Math.round(a.detour*(1+vanMargin/100));
+ return restDay(D)?'± '+minutesText(min)+' rijden, heen en terug':min<=5?'Op de route':'Omweg · ± '+minutesText(min)+' extra rijden'
+}
+// Een toegevoegde stop komt waar hij de minste omweg geeft, nooit tussen terminal en ferry of buiten de huurperiode van de camper.
+function insertStop(list,item,from,to){
+ const at=a=>a&&pointFor(locs[a.id].shuttle&&locs[locs[a.id].shuttle]?locs[a.id].shuttle:a.id)||a?.pos,p=at(item);
+ let best=Infinity,index=list.length;
+ const first=list.findIndex(a=>kindOf(a)==='pickup')+1,end=list.findIndex(a=>kindOf(a)==='return');
+ for(let i=first;i<=(end<0?list.length:end);i++){
+  if(list[i]&&kindOf(list[i])==='ferry')continue;
+  const a=i?at(list[i-1]):from?.pos,b=i<list.length?at(list[i]):to?.pos;
+  if(!p||!a&&!b)continue;
+  const cost=a&&b?lineGap(a,p)+lineGap(p,b)-lineGap(a,b):lineGap(a||b,p);
+  if(cost<best-.001){best=cost;index=i}
+ }
+ list.splice(index,0,item)
+}
 function dayPlan(n){
  const demo=n===demoIndex,d=dayAt(n),prev=demo?null:stayFor(n-1),night=demo?null:stayFor(n);
  const stops=d.stops;
- const steps=[],notes=[],segments=[],modeBase=n===1?'uber':([2,3,4,34,35].includes(n)?'transfer':'camper');
+ const steps=[],notes=[],segments=[],skipped=[];
+ // Voor het ophalen en na het inleveren is er geen camper.
+ let drive=d.mode||(stops.some(a=>kindOf(a)==='pickup')?'transfer':'camper');
  const add=(a,mode,extra={})=>{
   const id=a.id,loc=locs[id];
   const s={name:loc.name,pos:pointFor(id,n),kind:kindOf(a),...a,...extra};
   if(steps.length&&steps.at(-1).id===s.id)return steps.at(-1);
   if(steps.length){
    const from=steps.at(-1);
-   const seg={index:segments.length,from,to:s,mode:mode||modeBase};
+   const seg={index:segments.length,from,to:s,mode:mode||drive};
+   s.by=seg.mode;
    if(!s.pos||!from.pos)seg.open=true;
    segments.push(seg)
   }
@@ -982,49 +1034,39 @@ function dayPlan(n){
  if(demo){
   stops.forEach((s,i)=>add(s,i===3?'boat':'walk',i===4?{stay:true,nights:1}:{}))
  }else{
-  const after=new Set(({3:['37'],5:['66'],7:['91'],29:['V28']})[n]||[]);
-  const pending=base.filter(a=>after.has(a.id));
-  const main=base.filter(a=>!after.has(a.id));
-  if(n===3&&prev&&!prev.pos)add({id:'van',label:'Voorlopig vertrek uit het centrum',status:'Voorstel'},'transfer');
-  let picked=false;
+  const rest=restDay(n),usable=[];
+  for(const a of base){if(offRoad.has(routeKey(n,a.id)))skipped.push({step:{...a,name:locs[a.id].name,pos:pointFor(a.id,n),kind:kindOf(a)}});else usable.push(a)}
+  const isWalk=a=>activityKeys.has(kindOf(a))&&!d.mode&&travelOf(a,n)==='walk';
+  const pending=usable.filter(a=>!rest&&a.from!=='start'&&isWalk(a)),walks=usable.filter(a=>isWalk(a)&&!pending.includes(a));
+  const main=usable.filter(a=>!pending.includes(a)&&!walks.includes(a)&&!a.extra);
+  for(const a of usable)if(a.extra&&!pending.includes(a)&&!walks.includes(a))insertStop(main,a,prev,night);
+  if(prev&&!prev.pos&&drive==='transfer'&&!d.mode)add({id:'van',label:'Voorlopig vertrek uit het centrum',status:'Voorstel'});
+  // De camper staat bij parked. Na een wandeling of shuttle gaan we eerst daarheen terug.
+  let parked=steps.at(-1),away='';
+  const back=()=>{
+   if(away&&parked)add(parked.stay?{...parked,begin:false,interim:true}:{...parked,back:true},away);away=''
+  };
+  for(const a of walks){add(a,'walk');away='walk'}
   for(const a of main){
-   const id=a.id,kind=kindOf(a);
-   if(n===23&&['V20','V21'].includes(id)){
-    if(!picked)add({id:'louiseLot',label:'Overstap op de shuttle',status:'Voorstel'},'camper');
-    picked=true;add(a,'shuttle');continue
+   const kind=kindOf(a),shuttle=locs[a.id].shuttle;
+   if(d.mode){add(a);continue}
+   if(shuttle){
+    if(typeof shuttle==='string'&&parked?.id!==shuttle){back();parked=add({id:shuttle,label:'Overstap op de shuttle',status:'Voorstel'})}
+    add(a,'shuttle');away='shuttle';continue
    }
-   if(n===28&&id==='V27'){
-    const lot={id:'oharaLot',label:'Overstap op de shuttle',status:'Voorstel'};
-    add(lot,'camper');add(a,'shuttle');add(lot,'shuttle');continue
-   }
-   if(n===24&&id==='176'){
-    add(a,'walk');if(prev)add({...prev,interim:true},'walk');continue
-   }
-   let m=modeBase;
-   if(n===2)m='walk';
-   if(n===3&&kind!=='pickup')m=kind==='ferry'?'ferry':'camper';
-   if(n===10&&kind==='ferry')m='ferry';
-   if(n===4&&steps.length>1)m='walk';
-   if(n===19)m='shuttle';
-   if(n===33)m='walk';
-   if(n===34&&id==='rv')m='camper';
-   add(a,m)
+   if(a.with&&steps.at(-1)?.id===a.with&&!ownTravel[routeKey(n,a.id)]){add(a,'walk');away='walk';continue}
+   back();parked=add(a,kind==='ferry'?'ferry':drive);
+   if(kind==='pickup')drive='camper';if(kind==='return')drive='transfer'
   }
-  if(picked)add({id:'louiseLot',status:'Voorstel',label:'Terug bij de camper'},'shuttle');
-  if(n===1&&!night?.pos)add({id:'van',label:'Voorlopig eindpunt tot het hoteladres bekend is',status:'Voorstel'},'uber');
+  if(d.mode==='uber'&&!night?.pos)add({id:'van',label:'Voorlopig eindpunt tot het hoteladres bekend is',status:'Voorstel'});
   if(night){
-   let m=modeBase;
-   if(n===2||n===33)m='walk';
-   if(n===3)m='camper';
-   if(n===19)m='shuttle';
-   if(n===34)m='transfer';
-   add(night,m);
+   if(away&&parked?.id===night.id)add(night,away);else{back();add(night)}
    if(pending.length){
     steps.at(-1).interim=true;
     for(const a of pending)add(a,'walk');
     add({...night,interim:false},'walk')
    }
-  }
+  }else back()
  }
  if(!steps.length)throw Error('Geen vertrekpunt voor dag '+n);
  const first=steps[0],last=steps.at(-1),same=first.id===last.id;
@@ -1040,7 +1082,7 @@ function dayPlan(n){
   if(first.pos)pins[0].mapStart=true;else pins[0].firstKnown=true;
   if(last.pos)points.get(last.id).mapEnd=true
  }
- const ctx={n,day:d,steps,segments,pins,first,last,prev,night,same,notes,demo,groups:[],fallback:true};
+ const ctx={n,day:d,steps,segments,pins,first,last,prev,night,same,notes,skipped,rest:!demo&&restDay(n),demo,groups:[],fallback:true};
  for(const seg of segments)planSegment(ctx,seg);
  splitRequests(ctx);return ctx
 }
@@ -1051,7 +1093,7 @@ function lineKm(p){let k=0;for(let i=1;i<p.length;i++)k+=lineGap(p[i-1],p[i]);re
 function referencePath(ctx,seg){
  const {from:a,to:b}=seg;
  // De autoverbinding door de stad gaat over de brug, ook voor een indicatieve weergave.
- if(ctx.n===4&&seg.mode==='transfer'&&(a.id==='sal'||b.id==='sal')&&!a.local&&!b.local){
+ if(ctx.n===4&&seg.profile!=='foot'&&seg.mode!=='walk'&&(a.id==='sal'||b.id==='sal')&&!a.local&&!b.local){
   const reverse=b.id==='sal',from=reverse?b:a,to=reverse?a:b;
   const points=[from.pos,[48.4314,-123.3971],[48.4324,-123.3952],[48.4325,-123.3898],[48.43155,-123.3816],[48.42955,-123.3777],[48.4284,-123.3742],[48.42815,-123.37159],[48.4283,-123.3693],[48.4266,-123.3699],[48.42417,-123.37003],[48.42226,-123.36862]];
   if(to.id==='40')points.push([48.42162,-123.37092],[48.42176,-123.37722],[48.42168,-123.3814]);
@@ -1095,7 +1137,8 @@ function planSegment(ctx,seg){
  if(mode==='boat'&&ctx.demo)seg.demoMin=15;
  seg.approx=lineKm(seg.path);
  seg.planKm=seg.approx;
- seg.planMin=mode==='walk'?seg.approx*60/4:seg.scheduled||seg.demoMin||0;
+ if(mode==='walk'&&(a.stay&&b.foot||b.stay&&a.foot)&&![a,b].some(x=>x.local||x.changed))seg.planKm=b.foot||a.foot;
+ seg.planMin=mode==='walk'?seg.planKm*60/4:seg.scheduled||seg.demoMin||0;
 }
 function estimate(ctx){
  const {n}=ctx;
@@ -1180,7 +1223,8 @@ function verifyResponse(g,r){
  if(r.code!=='Ok'||!Array.isArray(coords)||coords.length<2||coords.length>100000||!Array.isArray(r.waypoints)||r.waypoints.length!==g.coords.length||trip.legs?.length!==g.coords.length-1)throw Error('Geen doorlopende route gevonden');
  const line=coords.map(a=>[a[1],a[0]]);
  if(!line.every(validXY))throw Error('Onverwacht kaartgebied');
- const limit=g.profile==='foot'?.35:1.4;
+ // De route loopt tot het dichtstbijzijnde punt op de weg. De resterende afstand staat bij het traject.
+ const limit=g.profile==='foot'?1.5:5;
  const snaps=r.waypoints.map((w,i)=>{
   const p=[w.location[1],w.location[0]];
   if(!validXY(p)||geoDistance(p,g.coords[i])>limit||w.distance>limit*1000)throw Error('Een punt ligt te ver van de route');
@@ -1246,6 +1290,17 @@ function splitFailed(p,g){
  });
  p.groups.splice(p.groups.indexOf(g),1,...parts)
 }
+// Een activiteit zonder bereikbare weg mag de rest van de dag niet breken. De route slaat die stop over.
+function skipUnreachable(p){
+ if(run!==p||p.demo||p.groups.some(g=>g.state==='waiting'||g.state==='loading'))return false;
+ const broken=s=>s.group?.state==='error'&&/route gevonden|te ver van de route|aansluiting op de weg/.test(s.group.error||'');
+ const ids=p.steps.filter(a=>activityKeys.has(a.kind)&&!a.back).map(a=>a.id).filter(id=>{
+  const near=p.segments.filter(s=>s.profile&&(s.from.id===id||s.to.id===id));return near.length&&near.every(broken)
+ });
+ if(!ids.length)return false;
+ for(const id of ids)offRoad.add(routeKey(p.n,id));
+ startRoutes();updateDayHeading();listDay();schedule();return true
+}
 async function advanceRoads(){
  const p=run;
  if(!p||!D||bookOpen||!routingOn||roadBusy)return;
@@ -1267,7 +1322,7 @@ async function advanceRoads(){
   if(failed||g.error.includes('bezet'))for(const other of p.groups)if(other.state==='waiting')other.state=g.state
  }finally{
   clearTimeout(timer);roadBusy=false;
-  if(run===p&&D&&!bookOpen)renderRoads(p);
+  if(run===p&&D&&!bookOpen){renderRoads(p);if(skipUnreachable(p))return}
   advanceRoads()
  }
 }
@@ -1281,6 +1336,7 @@ function renderRoads(p){
 }
 window.addEventListener('online',()=>{tileView='';tileFailedUntil=0;tileTemplate=null;if(run&&!bookOpen){for(const g of run.groups)if(g.state==='offline')g.state='waiting';advanceRoads()}schedule()});
 function retryRoad(){
+ if(run.skipped.length){offRoad.clear();routingOn=true;saveRoadPrefs();calendar.close();updateUI(false);return}
  routingOn=true;saveRoadPrefs();for(const g of run.groups)if(g.state!=='ready'&&g.state!=='loading'){g.state='waiting';g.error=''}
  renderRoads(run);advanceRoads()
 }
@@ -1363,7 +1419,9 @@ function mapsDir(seq,mode){
 }
 function mapActions(plan){
  // De link volgt het gekozen filter en bevat dezelfde stops als de kaart.
- const rows=plan.steps.filter(s=>mapArg(s));
+ const all=plan.steps.slice();
+ for(const {step} of plan.skipped)insertStop(all,step,plan.prev,plan.night);
+ const rows=all.filter(s=>mapArg(s));
  const modes=new Set(plan.segments.filter(s=>!s.open).map(s=>s.mode));
  const mode=modes.size===1&&modes.has('walk')?'walking':modes.size===1&&modes.has('shuttle')?'transit':'driving';
  const current=rows.length===1,unresolved=plan.steps.some(s=>!s.pos);
@@ -1385,7 +1443,7 @@ function uberLink(from,to){
  return 'https://m.uber.com/ul/?'+String(q).replaceAll('+','%20')
 }
 function uberCard(p){
- if(p.n!==1||p.demo)return '';
+ if(p.day.mode!=='uber'||p.demo)return '';
  const {first:from,night:to}=p;
  return '<div class="tripnotice ubercard"><strong>'+ico('taxi')+'Met de Uber naar het hotel</strong><div class="line tools4">'+(to?.pos?
   '<a class="openlink" href="'+esc(uberLink(from,to))+'"'+extAttrs+'>Open Uber '+ico('out')+'</a>':
@@ -1407,7 +1465,7 @@ function metricText(s){
  if(m.open)return '<span>Adres volgt</span>';
  const prefix=m.actual?'':'≈ ';
  const km=distanceText(m.km),tm=minutesText(m.min);
- return '<b>'+esc(label)+'</b><span>'+prefix+km+'</span><span>'+(s.scheduled||!m.min?'':'± ')+tm+'</span>'+(s.road?.offset>.15?'<i>tot de weg</i>':'')
+ return '<b>'+esc(label)+'</b><span>'+prefix+km+'</span><span>'+(s.scheduled||!m.min?'':'± ')+tm+'</span>'+(s.road?.offset>1?'<i>nog '+distanceText(Math.round(s.road.offset*10)/10)+' naast de weg</i>':s.road?.offset>.15?'<i>tot de weg</i>':'')
 }
 function overviewTime(p,detail=false){
  const t=routeTotals(p);
@@ -1440,8 +1498,9 @@ function sleepRibbon(p){
   a&&b?btn(a,'Hier sliepen we')+ico('right')+btn(b,'Hier slapen we vanavond'):
   b?'<span>Vanavond</span>'+btn(b,'Hier slapen we vanavond'):
   a?btn(a,'Hier sliepen we')+ico('right')+'<span>Terugvlucht</span>':'';
+ const parkedNote=p.rest?' · '+(p.segments.some(s=>s.mode==='camper')?'Camper gaat mee':'Camper blijft staan'):'';
  const note=b?.nights>1?'Nacht '+(p.n-b.first+1)+' van '+b.nights+' · '+periodOf(b):a&&b?'Andere slaapplek':p.day.subtitle;
- return '<div class="sleepPath">'+names+'</div><div class="nightSummary">'+esc(note)+'</div>'
+ return '<div class="sleepPath">'+names+'</div><div class="nightSummary">'+esc(note+parkedNote)+'</div>'
 }
 function updateDayHeading(){
  const p=run;
@@ -1462,6 +1521,7 @@ function placeCard(s){
  return '<article class="entry stay4 '+(s.begin?'begins4':'')+'"><button class="row" data-action="lodging" data-val="'+s.id+'"><span class="icon">'+badge(camp?'camp':'bed',s.number)+'</span><span class="rtext"><span class="statusline">'+(s.time?'<time>'+esc(s.time)+'</time>':'')+role+'</span><strong>'+esc(s.name)+'</strong><span class="desc">'+esc([sub,s.pos?status:'Locatie open'].filter(Boolean).join(' · '))+'</span></span>'+ico('chev')+'</button></article>'
 }
 function journeyRow(s){
+ if(s.back)return '<article class="entry stay4 back"><div class="row"><span class="icon">'+badge('camper',s.number)+'</span><span class="rtext"><span class="statusline">Terug bij de camper</span><strong>'+esc(s.name)+'</strong></span></div></article>';
  if(s.stay)return placeCard(s);
  let item=row(s);
  if(s.begin||s.finish)item=item.replace('class="statusline">','class="statusline"><b class="endtag">'+(s.begin?'Start':'Eind')+'</b>');
@@ -1471,12 +1531,15 @@ function journeyRow(s){
 function journeyLine(s){
  return '<div class="link4 '+s.mode+'"><button data-action="'+(s.open?'lodging':'segments')+'" data-val="'+(s.open?(s.from.pos?s.to.id:s.from.id):s.index)+'" id="km4-'+s.index+'">'+metricText(s)+'</button></div>'
 }
+function skipNote(p){
+ return p.skipped.length?'<div class="tripnotice"><strong>Niet in de berekende route</strong><p>'+esc(p.skipped.map(a=>a.step.name).join(', '))+'. De routedienst vindt hier geen weg. De stop blijft wel in Google Maps staan.</p><button class="trackbtn" data-action="retry">Opnieuw proberen</button></div>':''
+}
 function listDay(){
  const d=dayAt(D),p=run;if(!p)return;
  let html=p.steps.map((a,i)=>(i?journeyLine(p.segments[i-1]):'')+journeyRow(a)).join('');
  let more=d.other.length?'<button class="alt" data-action="alternatives" aria-expanded="'+alternatives+'">'+(alternatives?'Alternatieven verbergen':d.other.length+(d.other.length===1?' alternatief':' alternatieven'))+ico('down')+'</button>'+(alternatives?'<div id="options"><p class="tiny">Alternatieven tellen niet mee in de rit.</p>'+d.other.map(row).join('')+'</div>':''):'';
  $list.innerHTML='<div class="ribbon4">'+html+'</div>'+p.notes.map(row).join('')+
- (inDemo()?'':onMapDay()+uberCard(p))+more+(inDemo()?'':privateNotes(D))+mapNote(p)
+ (inDemo()?'':skipNote(p)+onMapDay()+uberCard(p))+more+(inDemo()?'':privateNotes(D))+mapNote(p)
 
 }
 function routeDetail(refresh=false){
@@ -1498,7 +1561,7 @@ function routeDetail(refresh=false){
  (errors.length?'<p class="tripnotice">'+esc(errors[0])+'. '+(p.fallback?'De gestippelde lijn is een schets.':'Onbekende wegen blijven buiten beeld.')+'</p>':'')+
  (gap?'<div class="line tools4"><button data-action="schematic">'+(p.fallback?'Verberg schets':'Toon schets')+'</button><button data-action="retry">Opnieuw berekenen</button></div>':'')+
  '<div class="line tools4">'+mapsButton(p)+'</div>'+mapNote(p)+
- '<details class="prefs4"><summary>Rijtijd en route-instellingen</summary><p>De camperindicatie gebruikt de autorijtijd met je eigen marge. Dit is geen navigatie voor de afmetingen van de camper.</p><div class="line tools4">'+[0,10,20,30].map(v=>'<button data-action="margin" data-val="'+v+'" aria-pressed="'+(vanMargin===v)+'">+'+v+'%</button>').join('')+'</div><p>Bij elke geopende dag worden de coördinaten van de zichtbare trajecten naar de routedienst gestuurd, zonder namen of reserveringen. Berekende lijnen blijven tijdelijk beschikbaar in dit tabblad.</p><div class="tools4"><button data-action="autoroute">Wegen automatisch ophalen · '+(routingOn?'aan':'uit')+'</button></div></details>'+
+ '<details class="prefs4"><summary>Rijtijd en route-instellingen</summary><p>De camperindicatie gebruikt de autorijtijd met je eigen marge. Dit is geen navigatie voor de afmetingen van de camper.</p><div class="line tools4">'+[0,10,20,30].map(v=>'<button data-action="margin" data-val="'+v+'" aria-pressed="'+(vanMargin===v)+'">+'+v+'%</button>').join('')+'</div><p>Op een dag met dezelfde camping lopen we tot deze afstand, enkele reis. Is het verder, dan gaat de camper mee.</p><div class="line tools4">'+[1,2,3].map(v=>'<button data-action="walklimit" data-val="'+v+'" aria-pressed="'+(walkLimit===v)+'">'+v+' km</button>').join('')+'</div><p>Bij elke geopende dag worden de coördinaten van de zichtbare trajecten naar de routedienst gestuurd, zonder namen of reserveringen. Berekende lijnen blijven tijdelijk beschikbaar in dit tabblad.</p><div class="tools4"><button data-action="autoroute">Wegen automatisch ophalen · '+(routingOn?'aan':'uit')+'</button></div></details>'+
  '<details><summary>Hoe lees ik deze tijden?</summary><p>Een ≈ geeft een voorlopige afstand aan. Waar beschikbaar verdelen we de bestaande dagraming over de tussenstops. Anders gebruiken we de lengte van de schets, een omwegfactor en een indicatief tempo van 25, 45 of 65 km/u volgens de afstand. Voor voettrajecten rekenen we dan met 4 km/u. De extra campermarge geldt alleen voor berekende autoroutes. Vaartijden volgen de planning. Tijd op de bestemming telt niet mee. De geselecteerde activiteiten bepalen de kaart en het dagtotaal. Google Maps gebruikt dezelfde selectie.</p></details>'+
  (lines||'<p>Vandaag is er geen verplaatsing in deze selectie.</p>')+'<div class="legal">'+routeCredit+'</div>');
  if(expanded&&$('.prefs4'))$('.prefs4').open=true;
@@ -1798,6 +1861,7 @@ function row(item){
  const {icon,label,tone,k:kind}=symbolOf(item);
  const c=kind==='camp'?bookModel.camp(D):null,changed=c&&bookModel.place(c)!==c[3];
  const title=changed?bookModel.place(c):v.name,note=changed?'Je koos een alternatief. Het kaartpunt geeft de regio van het oorspronkelijke verblijf aan.':item.note||v.note;
+ const going=travelText(item);
  let txt=item.label||'';
  if(norm(txt)===norm(label)||['Landen in Vancouver','Inchecken','Terugvlucht'].includes(txt))txt='';
  if(!v.pos&&v.type==='bed')txt='Nog te kiezen · locatie volgt';
@@ -1806,7 +1870,7 @@ function row(item){
  if(v.access)meta.push(({Beide:'Buggy of draagzak','Buggy ok':'Buggy mogelijk','Buggy deels':'Deels met buggy'})[v.access]||v.access);
  const num=item.number||run.pins.find(a=>a.id===k)?.number||0;
  const url=v.url&&/^https?:/.test(v.url)&&!inDemo()?'<a class="openlink" href="'+esc(v.url)+'" target="_blank" rel="noopener noreferrer">Bron '+ico('out')+'</a>':'';
- let more='<div class="more appear">'+statusPicker(item)+(meta.length?'<div class="meta">'+meta.map(s=>'<span>'+esc(s)+'</span>').join('')+'</div>':'')+(note?'<p>'+esc(note)+'</p>':v.type==='camp'&&status!=='Geboekt'?'<p>Deze camping staat in de reisplanning. Er is nog geen boeking bevestigd.</p>':'')+'<div class="line">'+mapsLink(v)+url+'</div></div>';
+ let more='<div class="more appear">'+statusPicker(item)+travelPicker(item)+(meta.length?'<div class="meta">'+meta.map(s=>'<span>'+esc(s)+'</span>').join('')+'</div>':'')+(note?'<p>'+esc(note)+'</p>':v.type==='camp'&&status!=='Geboekt'?'<p>Deze camping staat in de reisplanning. Er is nog geen boeking bevestigd.</p>':'')+'<div class="line">'+mapsLink(v)+url+'</div></div>';
  if(!inDemo()){
   if(changed)more=more.replace(mapsLink(v),'<a class="openlink" rel="noopener" target="_blank" href="https://www.google.com/maps/search/?api=1&amp;query='+encodeURIComponent(title+', Canada')+'">Zoek in Maps ↗</a>');
   if(k==='176'&&D===24)more=more.slice(0,-6)+'<p class="tripnotice">Johnston Canyon staat op dag 23 in de activiteitenlijst. Het dagadvies en de routekaart houden dag 24 aan.</p></div>';
@@ -1816,7 +1880,7 @@ function row(item){
  const semantic='<span class="stopkind">'+label+'</span>';
  const state=(status==='Start'||inDemo())?'':'<span class="chip '+(yes?'chosen':'')+'">'+esc(status)+'</span>';
  const time=item.time?'<time>'+esc(item.time)+'</time>':'';
- return '<div class="entry tone-'+tone+(open?' active':'')+'" id="entry-'+k+'"><button class="row" data-action="focus" data-val="'+k+'" aria-expanded="'+open+'"><span class="icon'+(candidate(item)?' idea':'')+'">'+badge(icon,v.pos?num:0)+'</span><span class="rtext"><span class="statusline">'+time+semantic+state+'</span><strong>'+esc(title)+'</strong>'+(txt?'<span class="desc">'+esc(txt)+'</span>':'')+'</span>'+ico('down')+'</button>'+(open?more:'')+'</div>'
+ return '<div class="entry tone-'+tone+(open?' active':'')+'" id="entry-'+k+'"><button class="row" data-action="focus" data-val="'+k+'" aria-expanded="'+open+'"><span class="icon'+(candidate(item)?' idea':'')+'">'+badge(icon,v.pos?num:0)+'</span><span class="rtext"><span class="statusline">'+time+semantic+state+'</span><strong>'+esc(title)+'</strong>'+(txt?'<span class="desc">'+esc(txt)+'</span>':'')+(going?'<span class="desc travel">'+esc(going)+'</span>':'')+'</span>'+ico('down')+'</button>'+(open?more:'')+'</div>'
 }
 
 function reveal(){
@@ -1886,11 +1950,12 @@ function openDialog(isInfo){
 }
 
 const actions={
- menu:openMenu,filter:chooseMode,status:setStatus,streets:toggleStreets,
+ menu:openMenu,filter:chooseMode,status:setStatus,travel:setTravel,streets:toggleStreets,
  track:(n,button)=>trackDialog(+n,button.dataset.id),applytrack:()=>changeTrack(false),deletetrack:()=>changeTrack(true),
  segments:()=>routeDetail(),tonight:()=>{const s=run?.night||run?.last?.stay&&run.last||run?.prev;if(s)openStay(s.id)},retry:retryRoad,schematic:()=>{run.fallback=!run.fallback;if(calendar.open)calendar.close();$('#ride4').innerHTML=totalLine(run);fit()},
  lodging:k=>openStay(k),campmap:(d,b)=>openStay(b.dataset.stop,+d),savepos:()=>saveStay(),resetpos:()=>saveStay(true),
  stayfocus:k=>{calendar.close();if(F===k)F='';focusStop(k)},
+ walklimit:v=>{walkLimit=+v;saveRoadPrefs();updateUI(false);routeDetail();const el=$('.prefs4');if(el)el.open=true},
  margin:v=>{vanMargin=+v;saveRoadPrefs();renderRoads(run);const el=$('.prefs4');if(el)el.open=true},
  autoroute:()=>{routingOn=!routingOn;saveRoadPrefs();startRoutes();if(run)renderRoads(run);if($('#modalTitle').textContent==='Legenda')openDialog(true)},
  demo:openExample,enddemo:exitExample,

@@ -14,3 +14,4 @@
 !/assets/*.woff
 !/assets/*.webp
 !/tools/controleren.py
+!tools/meten.py

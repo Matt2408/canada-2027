@@ -18,6 +18,11 @@ Gebruik GitHub Pages vanaf de hoofdmap van de goedgekeurde branch. Lokaal werkt 
 - Elke activiteit is Definitief, Concept of Idee. De filters lopen op: Definitief, daarna ook Concept, daarna alles. Tik op een activiteit om de status te wijzigen. Die keuze blijft op dit apparaat en gaat voor op het werkboek. In het werkboek tellen Bevestigd als Definitief, Optioneel als Concept en andere waarden als Idee. Afvaller blijft verborgen.
 - Google Maps volgt het gekozen filter, met de plaatsnaam uit `query`. Zonder `query` gaan de coördinaten mee. Alternatieven met de status Idee tellen niet mee in de route of de link.
 - Ligt een activiteit ver van de weg, geef de locatie dan `park` met de coördinaten van de parkeerplaats. De autoroute op de kaart gebruikt dat punt. De kaart toont `pos`.
+- Op een dag met dezelfde camping lopen we naar activiteiten binnen de ingestelde afstand (standaard 2 km enkele reis). Is het verder, dan gaat de camper mee. Per activiteit kun je dit zelf kiezen. Die keuze blijft op dit apparaat.
+- Vindt de routedienst geen weg naar een activiteit, dan slaat de berekende route alleen die stop over. De stop blijft in de lijst van Google Maps.
+- Een alternatief dat op Concept of Definitief staat, komt op de plek met de minste omweg.
+- Velden bij een locatie: `shuttle` (`true`, of het ID van de overstapplaats). Velden bij een stop: `from` (`night` of `start`: te voet vanaf die camping), `with` (te voet vanaf die stop), `foot` (km lopen, enkele reis), `detour` (minuten extra rijden) en `offroad` (km van de weg). Veld bij een dag: `mode` voor het vervoer van de hele dag.
+- `python tools/meten.py` werkt `foot`, `detour` en `offroad` bij na een wijziging van kaartpunten of campings, bijvoorbeeld `python tools/meten.py 11` voor dag 11.
 - Openbare campinginformatie staat in `gids.campinfo` in `data/kaart.json`, met de officiële pagina als bron. Zet er geen eigen boeking of reisdatum bij.
 - De Uber-knop op dag 1 stuurt het ingevulde hoteladres pas naar Uber als je erop tikt.
 
