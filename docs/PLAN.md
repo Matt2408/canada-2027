@@ -50,7 +50,7 @@ Op de routekaart kun je ingelogd bijna hetzelfde:
 - Er is geen automatische back-up van Firestore. Download af en toe zelf een reservekopie bij Instellingen.
 - Iedereen in de ledenlijst ziet alle reizen. Toegang per reis bestaat niet.
 - Een nieuwe reis heeft geen reisgids met voorstellen, alleen eigen ideeën en wat je uit Excel of tekst haalt.
-- Tekst plakken werkt met vaste herkenning, zonder AI-dienst. Losse namen zonder soortwoord, zoals alleen "Bryggen" midden in een zin, mist de site.
+- Tekst plakken werkt met vaste herkenning, zonder AI-dienst. Losse namen zonder soortwoord, zoals alleen "Bryggen" midden in een zin, mist de site. Die voeg je op het nakijkscherm zelf toe.
 - Bijhouden wie wat heeft gewijzigd
 
 De route in `data/route.json` blijft de openbare basis van West-Canada, zodat de kaart zonder inloggen blijft werken. Andere reizen staan alleen in Firestore.

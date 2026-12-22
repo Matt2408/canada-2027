@@ -77,6 +77,8 @@ Foto's van Wikimedia Commons bij de ideeën in [REISGIDS.md](REISGIDS.md). De si
 | 44 | 9/9d/Petting_Zoo_in_Victoria,_BC_21.jpg | Grandmaster Huon | CC0 |
 | 48 | d/d3/View_of_Mount_Douglas_from_the_south.jpg | ecwiebe | CC BY-SA 4.0 |
 | 48 | a/a4/Mt_Tolmie_Park_springtime._READ_INFO_IN_PANORAMIO-COMMENTS_-_panoramio.jpg | John Newcomb | CC BY 3.0 |
+| 50 | 9/9b/San_Juan_Islands_NM_in_Washington_(19254852552).jpg | Bureau of Land Management | Publiek domein |
+| 50 | f/f4/Whale_sighted_from_boat.JPG | Kingofthedead | CC0 |
 | 51 | 9/92/Fort_Rodd_Hill_upper_battery_3.jpg | Ymblanter | CC BY-SA 4.0 |
 | 51 | 8/80/Fort_Rodd_Hill_upper_battery_1.jpg | Ymblanter | CC BY-SA 4.0 |
 | 51 | 9/96/Strait_of_Juan_de_Fuca_from_Fort_Rodd_Hill_upper_battery.jpg | Ymblanter | CC BY-SA 4.0 |
@@ -180,6 +182,8 @@ Foto's van Wikimedia Commons bij de ideeën in [REISGIDS.md](REISGIDS.md). De si
 | 120 | 8/85/Beach_at_Rathtrevor_Provincial_Park.JPG | Kevstan | CC BY-SA 3.0 |
 | 120 | 7/76/Rathtrevor_beach_tide_out.jpg | Jlabrie | Publiek domein |
 | 120 | 0/0c/Rathtrevor_Beach_Provincial_Park.jpg | marneejill | CC BY-SA 2.0 |
+| 122 | b/b5/CoombsMarket.jpg | Gillian | CC BY-SA 2.0 |
+| 122 | b/ba/Old_Country_Market,_Goats_on_Roof_-_Coombs,_British_Columbia,_Canada_-_July_1990.jpg | Giorgio Galeotti | CC BY-SA 4.0 |
 | 127 | 1/1f/Porteau_Cove_view_01.jpg | Joe Mabel | CC BY 3.0 |
 | 127 | f/fd/Porteau_Cove_Provincial_Marine_Park_01.jpg | Joe Mabel | CC BY 3.0 |
 | 127 | 3/36/Stawamus_Chief_Provincial_Park,_BC_(DSCF7644).jpg | Trougnouf | CC BY 4.0 |
@@ -192,6 +196,9 @@ Foto's van Wikimedia Commons bij de ideeën in [REISGIDS.md](REISGIDS.md). De si
 | 130 | 4/49/BrandywineFalls_1200W.jpg | JohnHarvey at English Wikipedia | CC BY-SA 2.5 |
 | 130 | d/d0/Brandywine_Falls_Vancouver_BC_-_panoramio.jpg | bynyalcin | CC BY 3.0 |
 | 130 | 1/18/BrandywineTal.JPG | Redonebird | Publiek domein |
+| 131 | b/b3/Train_Wreck_Forest_(102846587).jpeg | Billy Bush | CC BY-SA 3.0 |
+| 131 | 0/04/Graffiti_on_the_Train_Wreck,_Whistler_(42777490474).jpg | Ruth Hartnup | CC BY 2.0 |
+| 131 | 4/42/Graffiti_on_the_Train_Wreck,_Whistler_(41686258180).jpg | Ruth Hartnup | CC BY 2.0 |
 | 132 | 7/7a/Alpha_and_Tantalus.jpg | kcxd | CC BY 2.0 |
 | 132 | c/c7/Tantalus_Range_Rocky_Road.jpg | Alexander Gabiniewicz | CC BY-SA 4.0 |
 | 132 | 8/8b/Alpha_and_Serratus_from_Black_Tusk_Meadows.jpg | Martin Bravenboer | CC BY 2.0 |
@@ -265,7 +272,9 @@ Foto's van Wikimedia Commons bij de ideeën in [REISGIDS.md](REISGIDS.md). De si
 | V8 | 9/9c/Medicine_Lake_02.jpg | Natulive Canada | CC BY-SA 4.0 |
 | V8 | e/ef/Medicine_Lake_01.jpg | Natulive Canada | CC BY-SA 4.0 |
 | V8 | b/b3/Medicine_Lake_sunset_Jasper_National_Park.jpg | Anthonymaw | CC BY-SA 4.0 |
-| V9 | d/d2/By_ovedc_-_5_lakes,_Jasper_-_23.jpg | Ovedc | CC BY-SA 4.0 |
+| V9 | 2/2e/Valley_of_Five_Lakes_(9826528935).jpg | Gary | CC BY-SA 2.0 |
+| V9 | f/f9/Valley_of_Five_Lakes.jpg | NingChien | CC BY-SA 4.0 |
+| V9 | 9/97/Valley_of_the_Five_Lakes_-_No.4_-_Jasper_National_Park.jpg | NaCl58 | CC BY-SA 4.0 |
 | V10 | f/fb/Pyramid_Island,_Alberta_(5770808567).jpg | Antony Stanley | CC BY-SA 2.0 |
 | V10 | 1/19/Pyramid_Lake_JNP.JPG | Wheateater | Publiek domein |
 | V10 | 4/4e/Pyramid_Lake_(Alberta).jpg | DI Florian Fuchs | Publiek domein |
@@ -312,8 +321,13 @@ Foto's van Wikimedia Commons bij de ideeën in [REISGIDS.md](REISGIDS.md). De si
 | V27 | 3/31/Lake_O_Hara_from_Yukness_Ledge_Alpine_Route.jpg | John Johnston | CC BY 2.0 |
 | V27 | 5/50/Lake_O%27Hara_Resort_-_panoramio.jpg | Jack Borno | CC BY-SA 3.0 |
 | V28 | 4/4d/Glacier_House_Ruins_-_panoramio.jpg | Jack Borno | CC BY-SA 3.0 |
+| V31 | 5/5c/Meadows_in_the_Sky_(3865620481).jpg | Phil Whitehouse | CC BY 2.0 |
+| V31 | 3/3f/Revelstoke_and_the_Columbia_River_from_Meadows_in_the_Sky_Parkway.jpg | Ymblanter | CC BY-SA 4.0 |
 | V32 | e/e9/Environment_Canada_Lake_Evaporation_Monitoring_Buoy_in_Lake_Okanagan.JPG | Extemporalist | CC0 |
 | V32 | c/c8/Along_the_Shore_of_Okanagan_Lake_-_Lake_Country_-_BC_-_Canada_-_04_(8540389345).jpg | Adam Jones | CC BY-SA 2.0 |
+| V33 | c/c3/Myra_Canyon_Trestles_No-6.jpg | Mack Male | CC BY-SA 2.0 |
+| V33 | 7/73/Myra_Canyon_Trestles_(30314948996).jpg | Mack Male | CC BY-SA 2.0 |
+| V33 | 5/57/Bellevue_Trestle_In_The_Summer_-_panoramio.jpg | Kiwibirdman | CC BY 3.0 |
 | V34 | 3/32/Lightning_Lake_Canoe.jpg | Jonhall | CC BY 3.0 |
 | N1 | 6/61/Phillips,_Hager_and_North_Garden,_Vancouver_Public_Central_Library_(45148685751).jpg | GoToVan | CC BY 2.0 |
 | N1 | a/a3/Phillips,_Hager_and_North_Garden,_Vancouver_Public_Central_Library_(43334874000).jpg | GoToVan | CC BY 2.0 |
@@ -332,6 +346,11 @@ Foto's van Wikimedia Commons bij de ideeën in [REISGIDS.md](REISGIDS.md). De si
 | N7 | f/f8/Whytecliff_Park,_West_Vancouver.jpg | Northwest | CC BY-SA 4.0 |
 | N7 | 9/93/WhytecliffSeagull.jpg | Justine Nichol | CC BY-SA 3.0 |
 | N7 | f/f7/Whytecliff_Park_on_May_18th,_2015_(17886461515).jpg | GoToVan | CC BY 2.0 |
+| N10 | 2/29/Plaza_of_Nations_Ferry_Dock,_False_Creek_-_panoramio.jpg | Shane Smith | CC BY-SA 3.0 |
+| N10 | e/ee/Yaletown_Dock_Terminal.jpg | Ymblanter | CC BY-SA 4.0 |
+| N10 | 2/24/Fun_ferry_in_Vancouver_-a.jpg | flightlog | CC BY 2.0 |
+| N11 | a/af/Granville_Island_Vancouver_02.JPG | Xicotencatl | CC BY-SA 4.0 |
+| N11 | 5/5d/Granville_Island_Kids_Market_inside_2025.jpg | Canmenwalker | CC BY 4.0 |
 | N12 | 6/68/Museum_of_Anthropology_@_UBC_(5650650563).jpg | Guilhem Vellut | CC BY 2.0 |
 | N12 | 0/02/Museum_of_Anthropology_@_UBC_(5650645983).jpg | Guilhem Vellut | CC BY 2.0 |
 | N12 | 8/87/Main_hall,_UBC_Museum_of_Anthropology_(5945871627).jpg | Roy Luck | CC BY 2.0 |
@@ -444,6 +463,9 @@ Foto's van Wikimedia Commons bij de ideeën in [REISGIDS.md](REISGIDS.md). De si
 | N81 | a/ac/Ray_Farm.jpg | ChickenChocken | CC BY-SA 4.0 |
 | N82 | 1/18/Bailey%27s_Chute,_Wells_Gray_Park,_BC,_Canada_(54881187296).jpg | Christoph Strässler | CC BY-SA 4.0 |
 | N82 | 8/87/BaileysCgute.JPG | GerthMichael | CC BY-SA 3.0 |
+| N83 | 4/4e/Clearwater_Lake,_Wells_Gray_Park,_BC,_Canada_(54880133127).jpg | Christoph Strässler | CC BY-SA 4.0 |
+| N83 | d/da/Wells_Grey_Clearwater_Lake.jpg | Rkwitkoski77 | CC BY-SA 4.0 |
+| N83 | 2/2c/Clearwater_Lake_(3817835967).jpg | Jason Hollinger | CC BY 2.0 |
 | N84 | a/a1/Moul_Falls1.jpg | Roland Neave | CC BY 3.0 |
 | N84 | 4/40/Moul_Falls_pool.jpg | Ronald Neave | CC BY 3.0 |
 | N84 | 2/2b/Moul.Falls.Wells.Gray.Provincial.Park.Caveview.P1033668.jpg | Bautsch | CC0 |
@@ -541,6 +563,8 @@ Foto's van Wikimedia Commons bij de ideeën in [REISGIDS.md](REISGIDS.md). De si
 | N144 | 7/77/Mount_Rundle,_as_seen_from_First_Vermillion_Lake_20240821_2.jpg | DXR | CC BY-SA 4.0 |
 | N144 | 8/80/Vermilion_Lakes_2_-_Banff.jpg | Jakub Fryš | CC BY-SA 4.0 |
 | N144 | 1/10/Vermillions_Lakes_-_Banff_-_panoramio.jpg | Jack Borno | CC BY-SA 3.0 |
+| N146 | c/c7/Sunrise_at_Hoodoos,_Banff_-_Flickr_-_Jaykhuang.jpg | Jay Huang | CC BY 2.0 |
+| N146 | 0/07/Bow_River_3.jpg | Phil Whitehouse | CC BY 2.0 |
 | N147 | c/ca/Tunnel_Mountain_Sleeping_Buffalo.jpg | Harvey Locke | CC BY-SA 3.0 |
 | N148 | 9/91/Banff_Springs_Hotel_-_Fall_2013-2.jpg | James Levy | CC BY-SA 3.0 |
 | N149 | c/cd/Cascade_Mountain_and_Ponds_-_panoramio.jpg | Jack Borno | CC BY-SA 3.0 |
