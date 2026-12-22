@@ -16,8 +16,8 @@ Gebruik GitHub Pages vanaf de hoofdmap van de goedgekeurde branch. Lokaal werkt 
 ## Activiteiten en route
 
 - Elke activiteit is Definitief, Concept of Idee. De filters lopen op: Definitief, daarna ook Concept, daarna alles. Tik op een activiteit om de status te wijzigen. Die keuze blijft op dit apparaat en gaat voor op het werkboek. In het werkboek tellen Bevestigd als Definitief, Optioneel als Concept en andere waarden als Idee. Afvaller blijft verborgen.
-- Google Maps bevat alleen de definitieve activiteiten.
-- Ligt een activiteit ver van de weg, geef de locatie dan `park` met de coördinaten van de parkeerplaats. De autoroute en Google Maps gebruiken dat punt. De kaart toont `pos`.
+- Google Maps bevat alleen de definitieve activiteiten, met de plaatsnaam uit `query`. Zonder `query` gaan de coördinaten mee.
+- Ligt een activiteit ver van de weg, geef de locatie dan `park` met de coördinaten van de parkeerplaats. De autoroute op de kaart gebruikt dat punt. De kaart toont `pos`.
 - Openbare campinginformatie staat in `gids.campinfo` in `data/kaart.json`, met de officiële pagina als bron. Zet er geen eigen boeking of reisdatum bij.
 - De Uber-knop op dag 1 stuurt het ingevulde hoteladres pas naar Uber als je erop tikt.
 

@@ -923,8 +923,8 @@ function toggleStreets(){streetsOn=!streetsOn;tileTemplate=null;tileView='';tile
 
 // De etappes en bron blijven ongewijzigd. Per dag worden de bezoeken en verbindingen opnieuw samengesteld.
 let run=null, routingOn=true, vanMargin=20;
-const viaPark={louiseLot:['Park & Ride · Lake Louise',51.44172,-116.16257],oharaLot:['Bushalte · Lake O’Hara',51.4454,-116.3285]};
-for(const [id,[name,y,x]] of Object.entries(viaPark))locs[id]={name,type:'shuttle',pos:[y,x]};
+const viaPark={louiseLot:['Park & Ride · Lake Louise',51.44172,-116.16257,'Lake Louise Park and Ride, Lake Louise AB'],oharaLot:['Bushalte · Lake O’Hara',51.4454,-116.3285,'Lake O’Hara Parking Lot, Yoho National Park BC']};
+for(const [id,[name,y,x,query]] of Object.entries(viaPark))locs[id]={name,type:'shuttle',pos:[y,x],query};
 icons.moon='M20.8 14.7A9.1 9.1 0 0 1 9.3 3.2a9.1 9.1 0 1 0 11.5 11.5Z';
 icons.loop='M4 10a8 8 0 1 1 1 7M4 4v6h6';
 icons.clock='M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v5l3 2';
@@ -1352,10 +1352,17 @@ function paintMetrics(used,l,r,t,b){
  ctx.restore()
 }
 
-function mapArg(s){return s.pos?gate(s).slice(0,2).join(','):s.changed?s.name+', '+s.c[2]+', Canada':''}
+// Google Maps krijgt plaatsnamen, zodat elke stop herkenbaar is en los te verwijderen. Zonder naam blijven de coördinaten over.
+function mapArg(s){
+ if(s.changed)return s.name+', '+s.c[2]+', Canada';
+ if(!s.pos)return '';
+ const place=locs[s.id];
+ if(s.local&&s.kind==='bed'&&s.name!==place.name)return s.name+', Vancouver BC, Canada';
+ return place?.query?place.query.replace(/, Canada$/,'')+', Canada':gate(s).slice(0,2).join(',')
+}
 const mapLinkFor=s=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(mapArg(s)||s.name+', Canada');
 function mapsDir(seq,mode){
- const vals=seq.map(mapArg).filter(Boolean);
+ const vals=seq.map(mapArg).filter((v,i,all)=>v&&v!==all[i-1]);
  if(vals.length<2)return seq.length?mapLinkFor(seq[0]):'';
  const via=vals.slice(1,-1);
  return 'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(vals[0])+'&destination='+encodeURIComponent(vals.at(-1))+'&travelmode='+mode+(via.length?'&waypoints='+encodeURIComponent(via.join('|')):'')
