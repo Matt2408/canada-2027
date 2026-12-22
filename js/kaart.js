@@ -632,7 +632,6 @@ function statusItem(s,n){
  }
  return s
 }
-const fixedActivity=s=>levelOf(statusOf(s))===0;
 function canShow(s,ch=choice){
  if(!activityKeys.has(kindOf(s)))return true;
  if(statusOf(s)==='Afvaller')return false;
@@ -693,8 +692,8 @@ function segmentsFor(day,items){
  return out
 }
 function displayDay(day){
- const n=day.day,{items,other}=fullStops(n),fixed=other.filter(s=>fixedActivity(s)),selected=items.filter(s=>canShow(s)),bonus=fixed.filter(s=>canShow(s));
- const options=other.filter(s=>!fixedActivity(s)&&canShow(s));
+ const n=day.day,{items,other}=fullStops(n),planned=other.filter(s=>levelOf(statusOf(s))<2),selected=items.filter(s=>canShow(s)),bonus=planned.filter(s=>canShow(s));
+ const options=other.filter(s=>levelOf(statusOf(s))===2&&canShow(s));
  const segments=segmentsFor(day,selected);
  return dayData({...day,stops:selected.concat(bonus),other:options,segments})
 }
@@ -960,13 +959,9 @@ function stayText(s){return s&&s.nights?s.nights+(s.nights===1?' nacht':' nachte
 function pointFor(id,n=D){
  const a=locs[id];return (trackFor(id,n)?.first||a?.pos)?.slice(0,2)
 }
-function dayPlan(n,def=false){
+function dayPlan(n){
  const demo=n===demoIndex,d=dayAt(n),prev=demo?null:stayFor(n-1),night=demo?null:stayFor(n);
- let stops=d.stops.slice();
- if(def&&!demo){
-  const {items,other}=fullStops(n);
-  stops=items.filter(s=>canShow(s,0)).concat(other.filter(s=>fixedActivity(s)&&canShow(s,0)))
- }
+ const stops=d.stops;
  const steps=[],notes=[],segments=[],modeBase=n===1?'uber':([2,3,4,34,35].includes(n)?'transfer':'camper');
  const add=(a,mode,extra={})=>{
   const id=a.id,loc=locs[id];
@@ -990,7 +985,7 @@ function dayPlan(n,def=false){
   const after=new Set(({3:['37'],5:['66'],7:['91'],29:['V28']})[n]||[]);
   const pending=base.filter(a=>after.has(a.id));
   const main=base.filter(a=>!after.has(a.id));
-  if(n===3&&prev&&!prev.pos&&!def)add({id:'van',label:'Voorlopig vertrek uit het centrum',status:'Voorstel'},'transfer');
+  if(n===3&&prev&&!prev.pos)add({id:'van',label:'Voorlopig vertrek uit het centrum',status:'Voorstel'},'transfer');
   let picked=false;
   for(const a of main){
    const id=a.id,kind=kindOf(a);
@@ -1045,7 +1040,7 @@ function dayPlan(n,def=false){
   if(first.pos)pins[0].mapStart=true;else pins[0].firstKnown=true;
   if(last.pos)points.get(last.id).mapEnd=true
  }
- const ctx={n,day:d,steps,segments,pins,first,last,prev,night,same,notes,demo,def,groups:[],fallback:true};
+ const ctx={n,day:d,steps,segments,pins,first,last,prev,night,same,notes,demo,groups:[],fallback:true};
  for(const seg of segments)planSegment(ctx,seg);
  splitRequests(ctx);return ctx
 }
@@ -1225,7 +1220,6 @@ function startRoutes(){
  if(roadTimer&&typeof clearTimeout==='function')clearTimeout(roadTimer);
  if(!D){run=null;return}
  const p=dayPlan(D);
- p.maps=inDemo()?p:dayPlan(D,true);
  run=p;
  for(const g of p.groups){
   if(loadRoad(g))continue;
@@ -1368,7 +1362,7 @@ function mapsDir(seq,mode){
  return 'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(vals[0])+'&destination='+encodeURIComponent(vals.at(-1))+'&travelmode='+mode+(via.length?'&waypoints='+encodeURIComponent(via.join('|')):'')
 }
 function mapActions(plan){
- // Altijd één URL vanaf de definitieve dag, ook bij het bekijken van ideeën.
+ // De link volgt het gekozen filter en bevat dezelfde stops als de kaart.
  const rows=plan.steps.filter(s=>mapArg(s));
  const modes=new Set(plan.segments.filter(s=>!s.open).map(s=>s.mode));
  const mode=modes.size===1&&modes.has('walk')?'walking':modes.size===1&&modes.has('shuttle')?'transit':'driving';
@@ -1380,7 +1374,7 @@ function mapActions(plan){
 }
 const extAttrs=' target="_blank" rel="noopener noreferrer"';
 function mapsButton(p){
- const m=mapActions(p.maps),label=p.demo?'Google Maps':m.current&&!m.unresolved?'Plek in Maps':'Google Maps';
+ const m=mapActions(p),label=p.demo?'Google Maps':m.current&&!m.unresolved?'Plek in Maps':'Google Maps';
  const title=(m.unresolved?'Bekende punten':'Dagroute')+' · '+m.rows.map(s=>s.name).join(' → ');
  return '<a class="openMaps" href="'+esc(m.url)+'"'+extAttrs+' title="'+esc(title)+'" aria-label="Google Maps · '+esc(title)+'">'+ico('dir')+label+ico('out')+'</a>'
 }
@@ -1398,7 +1392,7 @@ function uberCard(p){
   '<button class="trackbtn" data-action="lodging" data-val="hotel">Vul het hoteladres in</button>')+'</div></div>'
 }
 function mapNote(p){
- const m=mapActions(p.maps),via=m.rows.length-2,notes=[];
+ const m=mapActions(p),via=m.rows.length-2,notes=[];
  if(m.unresolved)notes.push('De route gebruikt de bekende punten. Tik op de ontbrekende slaapplek om het adres aan te vullen.');
  if(via>9)notes.push('Controleer de route in Maps. Meer dan negen tussenstops.');
  if(m.modes.has('shuttle')||m.modes.has('boat'))notes.push('De oversteek of shuttle volgt de dienstregeling. Rijd alleen tot de opstapplaats.');
@@ -1505,7 +1499,7 @@ function routeDetail(refresh=false){
  (gap?'<div class="line tools4"><button data-action="schematic">'+(p.fallback?'Verberg schets':'Toon schets')+'</button><button data-action="retry">Opnieuw berekenen</button></div>':'')+
  '<div class="line tools4">'+mapsButton(p)+'</div>'+mapNote(p)+
  '<details class="prefs4"><summary>Rijtijd en route-instellingen</summary><p>De camperindicatie gebruikt de autorijtijd met je eigen marge. Dit is geen navigatie voor de afmetingen van de camper.</p><div class="line tools4">'+[0,10,20,30].map(v=>'<button data-action="margin" data-val="'+v+'" aria-pressed="'+(vanMargin===v)+'">+'+v+'%</button>').join('')+'</div><p>Bij elke geopende dag worden de coördinaten van de zichtbare trajecten naar de routedienst gestuurd, zonder namen of reserveringen. Berekende lijnen blijven tijdelijk beschikbaar in dit tabblad.</p><div class="tools4"><button data-action="autoroute">Wegen automatisch ophalen · '+(routingOn?'aan':'uit')+'</button></div></details>'+
- '<details><summary>Hoe lees ik deze tijden?</summary><p>Een ≈ geeft een voorlopige afstand aan. Waar beschikbaar verdelen we de bestaande dagraming over de tussenstops. Anders gebruiken we de lengte van de schets, een omwegfactor en een indicatief tempo van 25, 45 of 65 km/u volgens de afstand. Voor voettrajecten rekenen we dan met 4 km/u. De extra campermarge geldt alleen voor berekende autoroutes. Vaartijden volgen de planning. Tijd op de bestemming telt niet mee. De geselecteerde activiteiten bepalen de kaart en het dagtotaal. Google Maps gebruikt altijd de definitieve activiteiten.</p></details>'+
+ '<details><summary>Hoe lees ik deze tijden?</summary><p>Een ≈ geeft een voorlopige afstand aan. Waar beschikbaar verdelen we de bestaande dagraming over de tussenstops. Anders gebruiken we de lengte van de schets, een omwegfactor en een indicatief tempo van 25, 45 of 65 km/u volgens de afstand. Voor voettrajecten rekenen we dan met 4 km/u. De extra campermarge geldt alleen voor berekende autoroutes. Vaartijden volgen de planning. Tijd op de bestemming telt niet mee. De geselecteerde activiteiten bepalen de kaart en het dagtotaal. Google Maps gebruikt dezelfde selectie.</p></details>'+
  (lines||'<p>Vandaag is er geen verplaatsing in deze selectie.</p>')+'<div class="legal">'+routeCredit+'</div>');
  if(expanded&&$('.prefs4'))$('.prefs4').open=true;
  calendar.scrollTop=before
@@ -1867,7 +1861,7 @@ function findDays(){
 
 function legendContent(){
  const categories=[['arrival','Aankomst'],['departure','Terugvlucht'],['walk','Wandeling'],['activity','Activiteit'],['camp','Camping'],['bed','Hotel'],['camper','Camper'],['ferry','Ferry'],['boat','Bootexcursie'],['start','Vertrekpunt']];
- return (inDemo()?'':'<h3>Activiteiten op de kaart</h3>'+filterUI()+'<p class="tiny">Definitief toont wat vaststaat. Concept voegt de activiteiten toe die jullie overwegen. Idee toont alles. Tik op een activiteit om de status te wijzigen. Google Maps opent altijd alleen de definitieve activiteiten. Verblijven, vervoer en praktische stops blijven in beeld. Alternatieven klap je per dag uit.</p><button class="projectlink" data-action="streets">'+ico('map')+(streetsOn?'Straatkaart bij inzoomen · aan':'Straatkaart bij inzoomen · uit')+'</button><p class="tiny">Online laden bij OpenFreeMap. Zonder verbinding blijft de schets beschikbaar. Voor een nieuwe poging zet je de laag uit en weer aan.</p>')+'<div class="legendintro">Een nummer op de kaart hoort bij hetzelfde nummer in de dagplanning.</div>'+
+ return (inDemo()?'':'<h3>Activiteiten op de kaart</h3>'+filterUI()+'<p class="tiny">Definitief toont wat vaststaat. Concept voegt de activiteiten toe die jullie overwegen. Idee toont alles. Tik op een activiteit om de status te wijzigen. Google Maps opent de activiteiten van het gekozen filter. Verblijven, vervoer en praktische stops blijven in beeld. Alternatieven klap je per dag uit.</p><button class="projectlink" data-action="streets">'+ico('map')+(streetsOn?'Straatkaart bij inzoomen · aan':'Straatkaart bij inzoomen · uit')+'</button><p class="tiny">Online laden bij OpenFreeMap. Zonder verbinding blijft de schets beschikbaar. Voor een nieuwe poging zet je de laag uit en weer aan.</p>')+'<div class="legendintro">Een nummer op de kaart hoort bij hetzelfde nummer in de dagplanning.</div>'+
  '<button class="projectlink" data-action="autoroute">'+ico('route')+'Wegen automatisch ophalen · '+(routingOn?'aan':'uit')+'</button><p class="tiny">De routedienst ontvangt coördinaten van de geopende dag. Voor de camper telt de kaart standaard 20% op bij de autorijtijd. Tik op de rijtijd om dit aan te passen.</p><h3>Stops</h3><div class="symbolgrid">'+categories.map(([k,a])=>symbolChip(k,a)).join('')+'</div>'+
  '<h3>Trajecten</h3><div class="modegrid">'+['camper','walk','ferry','transfer','shuttle','boat','uber'].map(m=>modeLine(m)).join('')+'</div>'+
  '<p class="explain">Pijlen op de lijn tonen de reisrichting. De vlag ‘Start + eind’ betekent dat je terugkeert bij dezelfde plek. Bij een grijze lijn staat het vervoer nog open of is een transfer voorzien.</p>'+
