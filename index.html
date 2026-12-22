@@ -7,7 +7,7 @@
 <title>West-Canada 2027 · Routekaart</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://apis.google.com; frame-src https://canada-2027-8635c.firebaseapp.com; connect-src 'self' https://routing.openstreetmap.de https://tiles.openfreemap.org https://nominatim.openstreetmap.org https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://apis.google.com; frame-src https://canada-2027-8635c.firebaseapp.com; connect-src 'self' https://routing.openstreetmap.de https://tiles.openfreemap.org https://nominatim.openstreetmap.org https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; img-src 'self' data: https://thumb.wikimedia.org; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
@@ -35,7 +35,8 @@
 <dialog id="dialog" aria-labelledby="modalTitle">
 <div id="modalhead"><div class="line space"><h2 id="modalTitle">Kies een dag</h2><button class="circle" id="close" data-action="close" aria-label="Sluiten"><i data-icon="close"></i></button></div>
 <div id="searchbar"><input id="search" type="search" autocapitalize="off" autocomplete="off" placeholder="Zoek dag, plaats of activiteit" aria-label="Zoek dag, plaats of activiteit"><button id="today" hidden></button><button class="examplelink" id="tryDemo" data-action="demo"><i data-icon="route"></i><span>Voorbeelddag in Victoria<small>Fictieve stops</small></span><i data-icon="right"></i></button></div>
-</div>
+<div id="dayfilter" class="lookrow" role="group" aria-label="Filter de dagen"></div></div>
 <div id="days"></div><div id="info" hidden></div></dialog>
+<div id="toast" role="status"></div>
 <script type="module" src="js/kaart.js"></script>
 </body></html>
