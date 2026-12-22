@@ -853,3 +853,10 @@ body.reading{overflow:auto;background:#081610;color:#eff8f2;scrollbar-color:#476
 #info .prep summary{padding:12px 0;font-weight:700}
 .daytools{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
 .daytools svg{width:16px;height:16px}
+.hero .pill.ghost{background:#07150eb3;color:#fff;border:1px solid #ffffff52}
+.hero .pill.ghost:hover{background:#ffffff29}
+.hero-tail:has(.ghost){gap:12px}
+.hero:has(h1.free) .hero-text{min-width:0;flex:1}.hero-tail{flex:none}
+h1.free{font-size:clamp(28px,4.4vw,92px);line-height:.95;transform:none}
+h1.free span{width:auto;overflow-wrap:anywhere;hyphens:auto;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:760px){h1.free{font-size:clamp(25px,7.6vw,46px)}}

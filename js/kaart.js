@@ -1,6 +1,8 @@
+import {ico,esc} from './iconen.js';
 import {readWorkbook} from './excel.js';
-import {createDatabase,shareable,stayRules} from './database.js';
+import {createDatabase,readTrip,shareable,stayRules} from './database.js';
 import {createPrep,mergeActivities} from './voorbereiden.js';
+import {WEST,tripCode,storageScope as scopeOf,buildTrip,levels,levelOf,isBooked,sourceStatus,inWest,validPoint} from './reis.js';
 // Brondata staat los van de weergave. Een halte verwijst naar één locatie in reis.locations.
 const $=q=>document.querySelector(q),app=$('#app'),canvas=$('#atlas'),ctx=canvas.getContext('2d',{alpha:false}),pins=$('#pins');
 async function dataFile(name){
@@ -8,52 +10,23 @@ async function dataFile(name){
  if(!response.ok)throw Error('Kaartbestand ontbreekt');
  return response.json()
 }
-const [trip,config]=await Promise.all([dataFile('route'),dataFile('kaart')]).catch(error=>{
+// West-Canada staat in data/. Elke andere reis komt uit de database en vraagt om inloggen.
+const code=tripCode(),west=code===WEST,prepUrl=(screen='')=>'voorbereiden.html'+(west?'':'?reis='+code)+(screen?'#'+screen:'');
+let origin=null;
+async function ownTrip(){
+ origin=await readTrip(code);
+ if(!origin){location.replace(prepUrl());return new Promise(()=>{})}
+ const [world,config]=await Promise.all([dataFile('wereld'),dataFile('kaart')]);
+ origin.built=buildTrip(origin);
+ return [origin.built.trip,{voorbeeld:config.voorbeeld,kaartpunten:{},gids:{camps:[],acts:[],contacts:{},campinfo:{},reserveren:{}},geografie:world.map(r=>Array.from({length:r.length/2},(_,i)=>[r[2*i],r[2*i+1]]))}]
+}
+const [trip,config]=await (west?Promise.all([dataFile('route'),dataFile('kaart')]):ownTrip()).catch(error=>{
  $('#intro').textContent='De kaart kon niet laden. Controleer je verbinding en vernieuw de pagina.';throw error
 });
 const {stages,places}=trip,{voorbeeld:example,geografie:land,gids:guideData,kaartpunten:routeOverrides}=config,locs={...trip.locations,...example.locations};
-const icons={
- burger:'M3 5h18M3 12h18M3 19h12',
- calendar:'M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2M3 10h18M8 3v4m8-4v4M7 14h1m3 0h1m3 0h1M7 17h1m3 0h1',
- expand:'M3.5 9V4h5m7 0H21v5M3.5 15v5h5m7 0H21v-5',
- collapse:'M9 3v6H3m12-6v6h6M9 21v-6H3m12 6v-6h6',
- left:'M14.5 5.5 8 12l6.5 6.5',right:'m9 5.5 6.5 6.5L9 18.5',down:'m5.5 9 6.5 6.5L18.5 9',
- plus:'M5 12h14M12 5v14',minus:'M5 12h14',close:'M5 5l14 14M19 5 5 19',
- fit:'M12 2v3m0 14v3M2 12h3m14 0h3M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M14 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
- info:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v6m0-10v.4',
- out:'M5 19 19 5M6 5h13v13',flag:'M6 22V3m0 1c5-5 8 5 14 0v10c-6 5-9-5-14 0',
- camper:'M2 17V6a2 2 0 0 1 2-2h10a3 3 0 0 1 3 3v1h2l3 5v4h-2m-5 0H9m-5 0H2m13-9v5h7M5 8h6v4H5ZM8.5 17.5a2.1 2.1 0 1 1-4.2 0 2.1 2.1 0 1 1 4.2 0M19.7 17.5a2.1 2.1 0 1 1-4.2 0 2.1 2.1 0 1 1 4.2 0',
- route:'M8 6.5A2.5 2.5 0 1 1 3 6.5a2.5 2.5 0 1 1 5 0M21 17.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0M8 6.5h8.5a2.75 2.75 0 0 1 0 5.5h-9a2.75 2.75 0 0 0 0 5.5H16',
- map:'M3 5l6-3 6 3 6-3v17l-6 3-6-3-6 3ZM9 2v17m6-14v17',
- ferry:'M3 13l9-3 9 3-2.5 5M5 18l-2-5m3-1V6h12v6M9 6V3h6v3m-3 4v7M2 20q2.5 2 5 0 2.5 2 5 0 2.5 2 5 0 2.5 2 5 0',
- camp:'M2 20 13.5 3m8.5 17L10.5 3M2 20h20M8.2 20l3.8-7 3.8 7',
- bed:'M2 19V5m0 12h20v2m0-2v-5a2 2 0 0 0-2-2H10v7m-8-4h8M8 10a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
- mount:'M2 19 10.5 4 19 19ZM7 10l3 2 2-2 2 1m1 1 2-4 6 11h-4',
- water:'M2 8q2.5 2 5 0t5 0 5 0 5 0M2 13q2.5 2 5 0t5 0 5 0 5 0M2 18q2.5 2 5 0t5 0 5 0 5 0',
- walk:'M16 4a1.7 1.7 0 1 1-3.4 0A1.7 1.7 0 1 1 16 4M6 13l1-4 5-2 4 5 3 1M13 8l-3 6 5 3 1 5M10 14l-2 4-4 3',
- pin:'M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
- rest:'M20 13a8.6 8.6 0 1 1-10-10 8.4 8.4 0 0 0 10 10Z',
- plane:'M21 4c1 1 0 3-1 4l-4 4 2 8-2 1-4-6-5 4v3l-2-3-3-2h3l4-5-6-4 1-2 8 2 5-4q2-2 4 0Z'
-};
-const ico=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="'+(icons[k]||icons.pin)+'"/></svg>';
 document.querySelectorAll('[data-icon]').forEach(x=>x.outerHTML=ico(x.dataset.icon));
-const esc=v=>String(v??'').replace(/[<>&"']/g,x=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[x]));
 let D=0,S=0,F='',alternatives=false,wide=false,prevDay=1,screenW,screenH,small,cam=null,box,raf=0,frame=0,base,markers=[],cap=195000;
 // Eén woordenboek voor de kaart, legenda, zoekfunctie en tijdlijn.
-Object.assign(icons,{
- arrival:'M2 20h20M3 5.5l2 5 14.6 4.1c1.8.5 2-1.6.1-2.5L15 10l-2.5-7-2-.5.3 6.4-4.9-1.4-1.6-2.4Z',
- departure:'M2 20h20M2 10l4 4 14-6c2.4-1 1-3.1-.9-2.6L14 7 8 3l-2 .8 4 5-4.3 1.7L3 9.6Z',
- activity:'M3 7h4l2-3h6l2 3h4a1 1 0 0 1 1 1v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a1 1 0 0 1 1-1ZM16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0M18.5 10h.2',
- walk:'M15.9 3.9a1.8 1.8 0 1 1-3.6 0 1.8 1.8 0 1 1 3.6 0M6 13l1.2-4.1L12 7l4 5 4 1M12 7l-2.2 7.2 5.1 3 1 4.8M10 14.2l-2 4.1L4 22',
- boat:'M2 13h20l-4 5H6Zm10 0V2l7 8h-7M9 10H4l5-6ZM3 21l3-1 3 1 3-1 3 1 3-1 3 1',
- bus:'M7 3h10q3 0 3 3v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6q0-3 3-3ZM4 7h16M4 13h16M7 16h1m8 0h1M7 19v3m10-3v3',
- coffee:'M3 9h14v4a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6ZM17 10h2a2.5 2.5 0 0 1 0 5h-2M3 22h15M6 3v2m4-3v3m4-2v2',
- taxi:'M5 11 7 6h10l2 5M3 11h18v7H3ZM5 18v2m14-2v2M9.5 3h5v3h-5ZM7 14.5h1m8 0h1',
- task:'M5 4h14v17H5ZM9 2h6v4H9Zm0 11 2 2 5-5',
- legend:'M3 5h3v3H3Zm7 1.5h11M3 11h3v3H3Zm7 1.5h11M3 17h3v3H3Zm7 1.5h11',
- copy:'M9 8h11v13H9zM15 5V3H4v13h2',
- download:'M4 16v4h16v-4M12 3v12m-5-5 5 5 5-5'
-});
 const symbols={
  arrival:['arrival','Aankomst','flight'],departure:['departure','Terugvlucht','flight'],
  camp:['camp','Camping','night'],bed:['bed','Hotel','night'],
@@ -119,7 +92,10 @@ function validationError(s){
  if(!s.places.every(([id,n,d])=>has(id)&&s.locations[id].pos&&s.days[d-1]))return 'Controleer de bestemmingen.';
  return ''
 }
-const problem=validationError(trip);
+const problem=west?validationError(trip):'';
+const country=west?', Canada':'',centre=west?'van':'midden',ruleDay=n=>west?n:0,valuta=west?'CAD':origin.meta.valuta||'EUR';
+const byCar=!west&&origin.meta.vervoer==='auto',ride=byCar?'auto':'camper';
+if(byCar)modeStyles.camper.name='Auto';
 if(problem){$('#intro').textContent=problem;throw Error(problem)}
 function dayData(d){
  const primary=d.segments.filter(seg=>seg.overview);
@@ -149,12 +125,12 @@ function rot([x,y]){return [x*cos-y*sin,y*cos+x*sin]}
 function unrot([x,y]){return [x*cos+y*sin,-x*sin+y*cos]}
 const xy=([x,y])=>{let [a,b]=rot([x-cam.x,y-cam.y]);return [a*cam.s+box.x,b*cam.s+box.y]};
 const onmap=k=>xy(pnt(k)),asWorld=([x,y])=>{let [a,b]=unrot([(x-box.x)/cam.s,(y-box.y)/cam.s]);return [a+cam.x,b+cam.y]};
-const terrain=new Image();terrain.src='assets/terrain.webp';terrain.onload=()=>schedule();
+const terrain=new Image();if(west)terrain.src='assets/terrain.webp';terrain.onload=()=>schedule();
 let outline=new Path2D();
 for(const ring of land){for(let i=0;i<ring.length;i++){const [x,y]=pnt(ring[i]);if(i)outline.lineTo(x,y);else outline.moveTo(x,y)}outline.closePath()}
 let over=[...days,demoDay].map(d=>(d.overviewLegs||d.legs).map(l=>l.map(pnt)));
 let legs=[...days,demoDay].map(d=>d.legs.map(l=>l.map(pnt)));
-const basemapNames=[
+const basemapNames=!west?[]:[
  ['BRITISH COLUMBIA',52.34,123.4,-.14,0,.53],['ALBERTA',52.46,114.65,0,0,.6],['WASHINGTON',48.15,120.8,0,0,.46],['PACIFIC OCEAN',48.1,125.35,-.28,0,.48],
  ['VANCOUVER ISLAND',49.06,124.59,.66,1.9,.45],['COAST MOUNTAINS',50.72,124.58,-.86,1.5,.4],['ROCKY MOUNTAINS',51.72,116.05,.9,2.4,.51],
  ['Vancouver',49.28,123.12,0,1.5],['Nanaimo',49.17,123.94,0,1.65],['Sidney',48.65,123.4,0,3],['Squamish',49.7,123.15,0,2.1],['Pemberton',50.32,122.81,0,2.1],['Lillooet',50.69,121.94,0,2.1],
@@ -162,7 +138,7 @@ const basemapNames=[
  ['Calgary',51.05,114.07,0,1.2],['Hope',49.38,121.44,0,1.9],['Chilliwack',49.16,121.95,0,3],['Port Alberni',49.245,124.81,0,2.5],['Richmond',49.168,123.14,0,3],['STANLEY PARK',49.301,123.141,0,80,.48],['DOWNTOWN',49.28,123.12,0,80,.48],['VICTORIA',48.428,123.356,0,42,.49],['VANCOUVER ISLAND',49.32,125.79,.44,5,.45],['Howe Sound',49.515,123.329,-.65,5]
 ];
 // Gestileerde waterlopen en meren. Deze illustratie is geen hoogte- of wegenkaart.
-const waters=[
+const waters=!west?[]:[
 [2.2,'54.15,122.9 53.91,122.76 53.54,122.73 53.22,122.41 52.96,122.5 52.64,122.46 52.14,122.25 51.82,122.28 51.58,122.17 51.28,122.23 51.04,121.9 50.7,121.93 50.47,121.77 50.22,121.58 49.98,121.49 49.72,121.43 49.56,121.42 49.39,121.43 49.26,121.72 49.18,121.98 49.15,122.24 49.18,122.6 49.21,122.86 49.175,123.01 49.12,123.19'],
 [1.2,'50.22,121.58 50.51,121.25 50.71,121.28 50.76,121.03 50.71,120.8 50.69,120.36 50.84,120.31 51.1,120.19 51.33,120.21 51.65,120.04 51.61,119.6 52.12,119.29'],
 [3,'50.725,120.91 50.738,120.75 50.71,120.56 50.698,120.47'],[3.5,'50.26,119.52 50.097,119.462 49.88,119.5 49.84,119.618 49.77,119.74 49.701,119.72 49.61,119.62 49.507,119.6'],
@@ -218,8 +194,8 @@ function fitCalc(){
   else pts.push(...over[d.day-1].flat());
   if(D)for(const obj of planned())if(alignPoint(obj.id)&&!trackFor(obj.id))pts.push(pnt(alignPoint(obj.id)))
  }
- if(!pts.length)pts=D?[pnt(D===35?'yvr':'van')]:visibleDays().flatMap(d=>legs[d.day-1].flat());
- if(!pts.length)pts=[pnt('van')];
+ if(!pts.length)pts=D?[pnt(ruleDay(D)===35?'yvr':centre)]:visibleDays().flatMap(d=>legs[d.day-1].flat());
+ if(!pts.length)pts=[pnt(centre)];
  if(D&&pts.length===1){const [x,y]=pts[0];pts.push([x-.013,y-.009],[x+.013,y+.009])}
  let a=Infinity,b=-Infinity,c=Infinity,e=-Infinity;
  for(const p of pts){let [x,y]=rot(p);a=Math.min(a,x);b=Math.max(b,x);c=Math.min(c,y);e=Math.max(e,y)}
@@ -413,10 +389,10 @@ function draw(){if(bookOpen)return;drawLand();drawVictoria();drawStreets();route
 // Privésporen. Alleen opeenvolgende punten van eenzelfde segment vormen een lijn.
 
 const actById=new Map(guideData.acts.map(a=>[String(a[0]),a]));
-const storageScope='roadbook:'+location.pathname+':',db=createDatabase(storageScope,{data:(kind,rows)=>databaseData(kind,rows),state:()=>{composeVault();databasePanel()}}),trackStore=storageScope+'tracks.1',trackRecords=Object.create(null);
+const storageScope=scopeOf(code),db=createDatabase(storageScope,{data:(kind,rows)=>databaseData(kind,rows),state:()=>{composeVault();databasePanel()}},{reis:code,extra:west?['activiteiten']:['activiteiten','plekken','dagen']}),trackStore=storageScope+'tracks.1',trackRecords=Object.create(null);
 const activityKeys=new Set(['walk','boat','activity']);
 const geoDistance=([a,b],[c,d])=>12742*Math.asin(Math.min(1,Math.hypot(Math.sin((c-a)*Math.PI/360),Math.sqrt(Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180))*Math.sin((d-b)*Math.PI/360))));
-const fixedPoint=p=>Array.isArray(p)&&p.length>=2&&Number.isFinite(p[0])&&Number.isFinite(p[1])&&p[0]>=47&&p[0]<=55&&p[1]>=-128&&p[1]<=-113;
+const fixedPoint=west?inWest:validPoint;
 const routeKey=(d,id)=>d+'_'+id;
 function trackId(id){return Object.keys(trip.locations).find(k=>String(trip.locations[k].sourceId||k)===String(id))||String(id)}
 function trackFor(id,n=D){return trackRecords[routeKey(n,id)]}
@@ -430,7 +406,7 @@ function makeTrack(segments){
   let prev=null,baseHeight=null,part=[];
   for(const p of a){
    if(++count>65000)throw Error('Dit spoor bevat meer dan 65.000 punten. Exporteer alleen de wandeling.');
-   if(!fixedPoint(p))throw Error('Dit spoor ligt buiten West-Canada of mist geldige coördinaten.');
+   if(!fixedPoint(p))throw Error('Dit spoor mist geldige coördinaten of ligt buiten het reisgebied.');
    const h=Number.isFinite(p[2])&&p[2]>-500&&p[2]<6500?Math.round(p[2]):null;
    if(h==null)allElev=false;
    const point=[+p[0].toFixed(6),+p[1].toFixed(6),h];
@@ -539,7 +515,7 @@ function changeTrack(remove){
 let bookOpen=false;
 let vault=null,loadedFrom='',fileVault=null;
 // Gedeelde gegevens uit de database. Een geladen bestand gaat voor zolang dit tabblad open blijft.
-const shared={planning:null,stays:{},choices:{},activities:{},tasks:{}};
+const shared={planning:null,stays:{},choices:{},activities:{}};
 function stayRow(n,id){
  const own=fileVault?.stays?.[n],online=shared.stays[n];
  const row={...(online?.id===id?online:null),...(own?.id===id?Object.fromEntries(Object.entries(own).filter(([,v])=>v!=='')):null)};
@@ -554,7 +530,7 @@ function composeVault(){
 
 const bookModel={
  camp:n=>guideData.camps.find(c=>c[0]<=n&&c[1]>n),
- place:c=>c[3],status:c=>shared.stays[c[0]]?.status||'Open',nval:a=>vault?.statuses?.[a[0]]||a[3]
+ place:c=>c[3],status:c=>shared.stays[c[0]]?.status||'Open'
 };
 function guideMap(n,id){calendar.close();goDay(n,id)}
 function privateNotes(n){
@@ -568,7 +544,7 @@ function databasePanel(){
  let html='<div class="overline">Samen plannen</div>';
  if(st==='aan')html+='<h3>Gedeelde planning actief</h3><p>Ingelogd als '+esc(db.email)+'. Jullie zien allebei dezelfde planning.'+(db.unsaved?' Er wachten nog wijzigingen op verbinding.':'')+'</p>'+
   (shared.planning&&shared.planning.version!==trip.revision?'<p class="tripnotice">De gedeelde reisdatums horen bij een andere kaartversie. Laad het actuele werkboek en deel het opnieuw.</p>':'')+
-  (count?'<div class="tripnotice"><strong>Geladen bestand delen</strong><p>Online komen: de startdatum, '+Object.keys(count.planning.times).length+' tijden, '+Object.keys(count.planning.statuses).length+' activiteitstatussen, '+Object.keys(count.planning.notes).length+' dagnotities en de boekingen van '+Object.keys(count.stays).length+' verblijven. Dit vervangt de gedeelde waarden.</p><p>'+(count.held?'<b>'+count.held+(count.held===1?' waarde blijft':' waarden blijven')+' op dit apparaat</b>, omdat er mogelijk een naam, kaartnummer of ongeldige waarde in staat.':'Er zijn geen persoonlijke gegevens herkend.')+' Controleer vrije tekst zelf op namen en adressen.</p><button class="trackbtn" id="dbShare">Deel deze gegevens</button></div>':'')+'<button class="projectlink" data-action="prep">Voorbereiden: boeken, taken en kosten '+ico('right')+'</button>'+(db.outdated?'<p class="tripnotice">Publiceer de nieuwste toegangsregels in Firebase om activiteiten en taken te bewaren.</p>':'')+button('dbOut','Uitloggen op dit apparaat');
+  (count?'<div class="tripnotice"><strong>Geladen bestand delen</strong><p>Online komen: de startdatum, '+Object.keys(count.planning.times).length+' tijden, '+Object.keys(count.planning.statuses).length+' activiteitstatussen, '+Object.keys(count.planning.notes).length+' dagnotities en de boekingen van '+Object.keys(count.stays).length+' verblijven. Dit vervangt de gedeelde waarden.</p><p>'+(count.held?'<b>'+count.held+(count.held===1?' waarde blijft':' waarden blijven')+' op dit apparaat</b>, omdat er mogelijk een naam, kaartnummer of ongeldige waarde in staat.':'Er zijn geen persoonlijke gegevens herkend.')+' Controleer vrije tekst zelf op namen en adressen.</p><button class="trackbtn" id="dbShare">Deel deze gegevens</button></div>':'')+'<button class="projectlink" data-action="prep">Naar Voorbereiden '+ico('right')+'</button>'+(db.outdated?'<p class="tripnotice">Publiceer de nieuwste toegangsregels in Firebase om activiteiten en taken te bewaren.</p>':'')+button('dbOut','Uitloggen op dit apparaat');
  else if(st==='geen')html+='<h3>Nog geen toegang</h3><p>'+esc(db.message)+' Voeg '+esc(db.email)+' in Firebase toe aan de verzameling leden.</p>'+button('dbRetry','Opnieuw proberen')+button('dbOut','Uitloggen');
  else if(st==='laden')html+='<h3>Verbinden…</h3><p>De gedeelde planning wordt geladen.</p>';
  else html+='<h3>Plan met z’n tweeën</h3><p>'+(db.message?esc(db.message):'Log in om statussen, prijzen en reisdatums op al jullie apparaten te delen.')+'</p>'+(st==='fout'?button('dbRetry','Opnieuw proberen'):'<button class="projectlink" id="dbIn"'+(db.ready?'':' disabled')+'>Inloggen met Google</button>');
@@ -583,14 +559,14 @@ function databasePanel(){
  })
 }
 function openMenu(){
- modalPage('Reisgegevens','<section class="stayInfo"><div id="dbPanel"></div><div class="overline fileHead">Alleen in dit tabblad</div><h3>'+(fileVault?'Privéweergave actief':'Eigen bestand')+'</h3>'+(fileVault?'<p class="tripnotice">'+esc(loadedFrom)+' · Kies na wijzigingen opnieuw het actuele werkboek.</p>':'')+'<p>Kies het actuele Excel-bestand of een privé-JSON voor reisdatums, tijden, boekingen en dagnotities. Het bestand blijft in het geheugen van dit tabblad, tenzij je het hierboven deelt. Vernieuw om te wissen.</p><input type="file" id="localFile" accept=".xlsx,.json" aria-label="Kies privébestand"><p id="fileStatus" role="status"></p>'+(fileVault?'<button class="projectlink" id="snapshot">Privé-JSON downloaden</button><button class="projectlink" id="forget">Bestand sluiten</button>':'')+'<button class="projectlink" data-action="info">Kaart en legenda</button></section>');
+ modalPage('Reisgegevens','<section class="stayInfo"><div id="dbPanel"></div>'+(!west?'':'<div class="overline fileHead">Alleen in dit tabblad</div><h3>'+(fileVault?'Privéweergave actief':'Eigen bestand')+'</h3>'+(fileVault?'<p class="tripnotice">'+esc(loadedFrom)+' · Kies na wijzigingen opnieuw het actuele werkboek.</p>':'')+'<p>Kies het actuele Excel-bestand of een privé-JSON voor reisdatums, tijden, boekingen en dagnotities. Het bestand blijft in het geheugen van dit tabblad, tenzij je het hierboven deelt. Vernieuw om te wissen.</p><input type="file" id="localFile" accept=".xlsx,.json" aria-label="Kies privébestand"><p id="fileStatus" role="status"></p>'+(fileVault?'<button class="projectlink" id="snapshot">Privé-JSON downloaden</button><button class="projectlink" id="forget">Bestand sluiten</button>':'')+'')+'<button class="projectlink" data-action="info">Kaart en legenda</button></section>');
  databasePanel();if(!db.ready)db.load();
  $('#snapshot')?.addEventListener('click',()=>{
   const link=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(fileVault,null,2)],{type:'application/json'}));
   link.href=url;link.download='reis-prive.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
  });
  $('#forget')?.addEventListener('click',()=>location.reload());
- $('#localFile').onchange=async e=>{
+ if($('#localFile'))$('#localFile').onchange=async e=>{
   const file=e.target.files[0];if(!file)return;
   try{
    if(file.size>15000000)throw Error();
@@ -611,20 +587,20 @@ function openMenu(){
  }
 }
 function campFacts(s){
- const info=!s.changed&&!s.local&&guideData.campinfo[s.id];if(!info)return '';
+ const info=!s.changed&&!s.replaced&&guideData.campinfo[s.id];if(!info)return '';
  return '<div class="stayGrid5 campfacts">'+info.facts.map(([k,v])=>'<div class="fact5"><small>'+esc(k)+'</small><b>'+esc(v)+'</b></div>').join('')+'</div><a class="openlink" href="'+esc(info.url)+'"'+extAttrs+'>Officiële pagina '+ico('out')+'</a>'
 }
 function reservationPanel5(s){
- const row=stayRow(s.first,s.id),contact=guideData.contacts[s.first];
+ const row=stayRow(s.first,s.id),contact=!s.replaced&&guideData.contacts[s.first];
  const item=(k,v)=>v?'<div class="fact5 privateNote"><small>'+esc(k)+'</small><b>'+esc(v)+'</b></div>':'';
  let out=contact?'<div class="contact5"><div class="lead5">'+esc(contact[2])+'</div>'+(contact[0]?'<a href="tel:'+contact[0].replaceAll(' ','')+'">'+esc(contact[0])+'</a> ':'')+(contact[1]?'<a href="mailto:'+esc(contact[1])+'">'+esc(contact[1])+'</a>':'')+'</div>':'';
- if(!row||s.changed||s.local)return out;
+ if(!row||s.changed)return out;
  const deadline=row.deadline?new Date(row.deadline+'T12:00:00Z').toLocaleDateString('nl-NL',{timeZone:'UTC'}):'';
- return '<div class="stayGrid5">'+item('Status',row.status)+item('Betaalstatus',row.paid)+item('Check-in',row.checkIn)+item('Check-out',row.checkOut)+item('Boekingsnummer',row.ref)+item('Plaats',row.site)+item('Bedrag',row.fee?'CAD '+row.fee:'')+item('Annuleren t/m',deadline)+'</div>'+item('Voorwaarden',row.cancel)+item('Details',row.info)+out
+ return '<div class="stayGrid5">'+item('Status',row.status)+item('Betaalstatus',row.paid)+item('Check-in',row.checkIn)+item('Check-out',row.checkOut)+item('Boekingsnummer',row.ref)+item('Plaats',row.site)+item('Bedrag',row.fee?valuta+' '+row.fee:'')+item('Annuleren t/m',deadline)+'</div>'+item('Voorwaarden',row.cancel)+item('Details',row.info)+out
 }
 
 // De bron is onveranderd. Deze afgeleide weergave bevat alleen wat op de kaart zichtbaar mag zijn.
-const sourceDays=trip.days.map(d=>({...d})),modeChoices=['Definitief','Concept','Idee'];
+const sourceDays=trip.days.map(d=>({...d})),modeChoices=levels;
 let choice=0;
 try{const k=+localStorage.getItem(storageScope+'filter');if(modeChoices[k])choice=k}catch{}
 
@@ -636,8 +612,6 @@ const directions=(points,type='driving')=>{
  const addr=p=>encodeURIComponent((typeof p==='string'?locs[p].pos:p).slice(0,2).join(','));
  return 'https://www.google.com/maps/dir/?api=1&origin='+addr(points[0])+'&destination='+addr(points.at(-1))+'&travelmode='+type+(points.length>2?'&waypoints='+points.slice(1,-1).map(addr).join('%7C'):'')
 };
-// Elke activiteit is Definitief, Concept of Idee. Oudere benamingen uit het werkboek blijven leesbaar.
-const levelOf=status=>['Definitief','Gekozen','Geboekt','Bevestigd'].includes(status)?0:['Concept','Optioneel'].includes(status)?1:2;
 const statusStore=storageScope+'statuses',ownStatus=Object.create(null);
 try{for(const [k,v] of Object.entries(JSON.parse(localStorage.getItem(statusStore)||'{}')))if(/^\d+_[\w-]+$/.test(k)&&modeChoices[v])ownStatus[k]=v}catch{}
 function setStatus(level,button){
@@ -655,14 +629,13 @@ function statusItem(s,n){
  const time=vault?.times?.[n+'_'+s.id];if(time)s={...s,time};
  const l=locs[s.id],k=kindOf(s),a=actById.get(String(l.sourceId||s.id));
  if(activityKeys.has(k)&&a&&a[1]===n){
-  const status=bookModel.nval(a);
-  if(status==='Afvaller')s={...s,status};
-  else if(status==='Bevestigd'||status!==a[3])s={...s,status:modeChoices[levelOf(status)]}
+  s={...s,status:sourceStatus(statusOf(s),a,vault?.statuses,n)}
  }
  if(activityKeys.has(k)){
   const own=ownStatus[routeKey(n,s.id)],source=statusOf(s);
   return {...s,status:own!==undefined?modeChoices[own]:source==='Afvaller'?source:modeChoices[levelOf(source)]}
  }
+ if(!west&&(k==='camp'||k==='bed'))return {...s,status:shared.stays[origin.built.first[s.id]]?.status||'Open'};
  if(k==='camp'){
   const c=bookModel.camp(n);if(c){const v=bookModel.status(c);if(v!=='Open'||l.status==='Geboekt')return {...s,status:v}}
  }
@@ -691,7 +664,7 @@ function ensureVisible(n,id){
  if(found&&!canShow(found))choice=levelOf(statusOf(found))
 }
 function segmentsFor(day,items){
- const n=day.day,active=id=>items.some(t=>t.id===id);
+ const n=ruleDay(day.day),active=id=>items.some(t=>t.id===id);
  const hotelId=n===35?'back':'hotel',fixedBed=locs[hotelId]?.pos;
  const activeLeg=items.some(v=>activityKeys.has(kindOf(v))&&day.stops.some(s=>s.id===v.id));
  if(n===35&&!fixedBed&&day.segments[0]?.path[0]==='rv')return [];
@@ -779,7 +752,7 @@ function drawWalks(){
  }
 }
 function onMapDay(){
- const d=dayAt(D),routeNotes=!run.steps.some(a=>a.stay&&!a.pos)?'':D===1&&!locs.hotel.pos?'Het hoteladres ontbreekt nog. De Uber-rit loopt voorlopig tot het centrum.':D===35&&!locs.back.pos?'De vertrekplek voor de transfer naar YVR is nog open.':D===34&&!locs.back.pos?'Na het inleveren is de hoteltransfer nog open.':D===3&&!locs.hotel.pos?'De rit naar het depot begint voorlopig in het centrum.':'';
+ const d=dayAt(D),routeNotes=!run.steps.some(a=>a.stay&&!a.pos)?'':!west?'':D===1&&!locs.hotel.pos?'Het hoteladres ontbreekt nog. De Uber-rit loopt voorlopig tot het centrum.':D===35&&!locs.back.pos?'De vertrekplek voor de transfer naar YVR is nog open.':D===34&&!locs.back.pos?'Na het inleveren is de hoteltransfer nog open.':D===3&&!locs.hotel.pos?'De rit naar het depot begint voorlopig in het centrum.':'';
  return (routeNotes?'<div class="tripnotice">'+routeNotes+'</div>':'')+proposalHint(d)
 }
 
@@ -958,11 +931,7 @@ function toggleStreets(){streetsOn=!streetsOn;tileTemplate=null;tileView='';tile
 
 // De etappes en bron blijven ongewijzigd. Per dag worden de bezoeken en verbindingen opnieuw samengesteld.
 let run=null, routingOn=true, vanMargin=20, walkLimit=2;
-icons.moon='M20.8 14.7A9.1 9.1 0 0 1 9.3 3.2a9.1 9.1 0 1 0 11.5 11.5Z';
-icons.loop='M4 10a8 8 0 1 1 1 7M4 4v6h6';
-icons.clock='M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v5l3 2';
-icons.dir='m3 10 18-7-7 18-3-8-8-3Z';
-icons.chev='m9 6 6 6-6 6';
+if(byCar)vanMargin=0;
 const spaceKey=storageScope+'addresses',bookPins=Object.create(null);
 try{
  const prefs=JSON.parse(localStorage.getItem(storageScope+'roadopts')||'{}');
@@ -981,8 +950,8 @@ function stayFor(n){
  while(first>1&&byNight(first-1)?.id===id)first--;
  while(last<sourceDays.length&&byNight(last+1)?.id===id)last++;
  const orig=c?c[3]:place.name,custom=c?bookModel.place(c):orig,changed=custom!==orig;
- const key='stay-'+id,local=bookPins[key],match=local&&(!c||local.name===custom);
- return {...x,id,first,last,nights:last+1-first,night:n,c,key,changed,name:match?local.name:changed?custom:place.name,
+ const key=west?'stay-'+id:'',local=bookPins[key],match=!!local,replaced=match&&place.type==='camp'&&local.name!==orig;
+ return {...x,id,first,last,nights:last+1-first,night:n,c,key,changed,replaced,query:local?.zoek||'',name:match?local.name:changed?custom:place.name,
   pos:match?local.pos:changed?null:place.pos,local:!!match,kind:place.type,stay:true,status:statusOf(x)}
 }
 function periodOf(s){
@@ -997,7 +966,7 @@ function pointFor(id,n=D){
 // Vervoer per activiteit. Op een dag met dezelfde camping lopen we binnen de ingestelde afstand, anders rijdt de camper mee.
 const travelStore=storageScope+'travel',ownTravel=Object.create(null),offRoad=new Set();
 try{for(const [k,v] of Object.entries(JSON.parse(localStorage.getItem(travelStore)||'{}')))if(/^\d+_[\w-]+$/.test(k)&&['walk','camper'].includes(v))ownTravel[k]=v}catch{}
-function restDay(n){const a=byNight(n-1),b=byNight(n);return !!a&&!!b&&a.id===b.id&&kindOf(b)==='camp'}
+function restDay(n){const a=byNight(n-1),b=byNight(n);return !!a&&!!b&&a.id===b.id&&(!west||kindOf(b)==='camp')}
 function footKm(a,n){
  const camp=stayFor(a.from==='start'?n-1:n);
  if(a.foot&&!camp?.local&&!camp?.changed)return a.foot;
@@ -1026,12 +995,17 @@ function databaseData(kind,rows){
  }
  const now=()=>JSON.stringify([ownStatus,ownTravel,shared,bookPins,db.outdated]),before=now();
  if(kind==='fout'){alert('De database heeft deze wijziging geweigerd. De vorige waarde staat er weer. Controleer of de nieuwste toegangsregels zijn gepubliceerd.');return}
- if(kind==='leeg')Object.assign(shared,{planning:null,stays:{},choices:{},activities:{},tasks:{}});
+ if(kind==='leeg')Object.assign(shared,{planning:null,stays:{},choices:{},activities:{}});
  if(kind==='activiteiten')shared.activities=rows;
- if(kind==='taken')shared.tasks=rows;
  if(kind==='leeg'||kind==='activiteiten')mergeActivities(trip.days,sourceDays,locs,shared.activities);
  if(kind==='planning')shared.planning=rows;
- if(kind==='verblijven')shared.stays=rows;
+ if(kind==='verblijven')shared.stays=west?rows:Object.fromEntries(Object.entries(rows).filter(([id])=>origin.built.first[id]).map(([id,row])=>[origin.built.first[id],{...row,id}]));
+ if(kind==='plekken'||kind==='dagen')origin[kind]=rows;
+ if(kind==='plekken'||kind==='dagen'){
+  // Een andere route vraagt een nieuwe opbouw van de kaart.
+  if(JSON.stringify(buildTrip(origin).trip)!==JSON.stringify(origin.built.trip)){if(calendar.open)calendar.addEventListener('close',()=>location.reload(),{once:true});else location.reload()}
+  return
+ }
  if(kind==='keuzes'){
   shared.choices=rows;
   const fill=(target,field,ok)=>{
@@ -1043,25 +1017,20 @@ function databaseData(kind,rows){
  }
  if(kind==='punten'){
   for(const k of Object.keys(bookPins))delete bookPins[k];
-  for(const k of Object.keys(rows).sort()){const v=rows[k];if(typeof v.name==='string'&&v.name.length<=110&&fixedPoint(v.pos))bookPins[k]={pos:v.pos,name:v.name}}
+  for(const k of Object.keys(rows).sort()){const v=rows[k];if(typeof v.name==='string'&&v.name.length<=110&&fixedPoint(v.pos))bookPins[k]={pos:v.pos,name:v.name,...(v.zoek?{zoek:v.zoek}:{})}}
   try{localStorage.setItem(spaceKey,JSON.stringify(bookPins))}catch{}
  }
  if(now()===before)return;
- if(kind==='taken'){prep.update();return}
- composeVault();recalculate();
+  composeVault();recalculate();
  // Open formulieren blijven staan terwijl de kaart erachter wordt bijgewerkt.
- if(F&&D&&!inDay(F))F='';updateUI(false);prep.update()
+ if(F&&D&&!inDay(F))F='';updateUI(false)
 }
 // Een geladen bestand gaat voor in dit tabblad. Een wijziging komt daarom op beide plekken.
-// Een gekozen camping is nog niet geboekt.
-const isBooked=status=>/^(geboekt|bevestigd)/i.test(status||'');
 function savePlanning(field,key,value){
  if(fileVault)(fileVault[field]||={})[key]=value;
  db.choose('planning/reis',{[field]:{[key]:value||null}})
 }
-const prep=createPrep({$,esc,ico,db,trip,locs,shared,guide:guideData,page:modalPage,stayRow,openStay,goDay,getDay:()=>D,vault:()=>vault,validPoint:fixedPoint,
- stays:()=>sourceDays.map(d=>stayFor(d.day)).filter((s,i)=>s&&s.first===i+1),
- booked:(s,row)=>isBooked(row?.status||s.status),
+const prep=createPrep({$,esc,ico,db,trip,locs,shared,page:modalPage,west,near:()=>locs[centre].pos,goDay,getDay:()=>D,vault:()=>vault,validPoint:fixedPoint,
  saveTime:(key,v)=>savePlanning('times',key,v),saveNote:(n,v)=>savePlanning('notes',n,v),
  refresh:{
   find:(n,id)=>{const {items,other}=fullStops(n);return items.concat(other).find(s=>s.id===id)},
@@ -1071,14 +1040,14 @@ const prep=createPrep({$,esc,ico,db,trip,locs,shared,guide:guideData,page:modalP
  }});
 function dayTools(){
  if(db.state!=='aan'||inDemo())return '';
- return '<div class="line tools4 daytools"><button class="trackbtn" data-action="newact">'+ico('plus')+'Activiteit</button><button class="trackbtn" data-action="daynote">'+(vault?.notes?.[D]?'Notitie wijzigen':'Notitie toevoegen')+'</button></div>'
+ return '<div class="line tools4 daytools"><button class="trackbtn" data-action="newact">'+ico('plus')+'Activiteit</button><button class="trackbtn" data-action="daynote">'+(vault?.notes?.[D]?'Notitie wijzigen':'Notitie toevoegen')+'</button><button class="trackbtn" data-action="prep">Voorbereiden</button></div>'
 }
 function stayForm(s){
  if(db.state!=='aan'||run?.demo||!s.first||s.changed)return '';
  const row=stayRow(s.first,s.id)||{},now=row.status||s.status,booked=isBooked(now);
  const field=(k,label,extra)=>'<label>'+label+'<input id="edit-'+k+'" value="'+esc(row[k]||'')+'" autocomplete="off" '+extra+'></label>';
  return '<details class="stayEdit edit5"><summary>Boeking bijwerken</summary><p>Deze gegevens zijn zichtbaar voor jullie beiden. Zet hier geen namen, adressen of creditcardgegevens.</p><div class="filterrow statuspick" role="group" aria-label="Status van dit verblijf">'+[['Open',!booked],['Geboekt',booked]].map(([v,on])=>'<button type="button" data-action="staystatus" data-val="'+v+'" aria-pressed="'+on+'">'+v+'</button>').join('')+'</div><div class="editGrid5">'+
- field('checkIn','Check-in','type="time"')+field('checkOut','Check-out','type="time"')+field('fee','Totaalprijs in CAD','inputmode="decimal" placeholder="120,00" maxlength="8"')+field('site','Plaatsnummer','maxlength="40"')+field('ref','Boekingsnummer','maxlength="60"')+field('paid','Betaalstatus','maxlength="60"')+field('deadline','Annuleren tot en met','type="date"')+field('opent','Reserveren vanaf','type="date"')+'</div>'+[['cancel','Voorwaarden'],['info','Details']].map(([k,t])=>'<label>'+t+'<textarea id="edit-'+k+'" rows="3" maxlength="2000">'+esc(row[k]||'')+'</textarea></label>').join('')+'<div class="line tools4"><button data-action="savestay">Bewaar en deel</button></div><p role="status" id="shareMsg"></p></details>'
+ field('checkIn','Check-in','type="time"')+field('checkOut','Check-out','type="time"')+field('fee','Totaalprijs in '+valuta,'inputmode="decimal" placeholder="120,00" maxlength="8"')+field('site','Plaatsnummer','maxlength="40"')+field('ref','Boekingsnummer','maxlength="60"')+field('paid','Betaalstatus','maxlength="60"')+field('deadline','Annuleren tot en met','type="date"')+field('opent','Reserveren vanaf','type="date"')+'</div>'+[['cancel','Voorwaarden'],['info','Details']].map(([k,t])=>'<label>'+t+'<textarea id="edit-'+k+'" rows="3" maxlength="2000">'+esc(row[k]||'')+'</textarea></label>').join('')+'<div class="line tools4"><button data-action="savestay">Bewaar en deel</button></div><p role="status" id="shareMsg"></p></details>'
 }
 async function shareStay(){
  const s=selectedStay,row={status:document.querySelector('[data-action=staystatus][aria-pressed=true]')?.dataset.val||'Open'};
@@ -1087,13 +1056,13 @@ async function shareStay(){
  const wrong=Object.keys(row).find(k=>row[k]&&!stayRules[k](row[k]));
  if(wrong){$('#shareMsg').textContent=wrong==='fee'?'Vul de prijs in als 120 of 120,50.':'Niet bewaard. Bij '+({site:'Plaatsnummer',ref:'Boekingsnummer',paid:'Betaalstatus',cancel:'Voorwaarden',info:'Details'}[wrong]||'een van de velden')+' staat mogelijk een naam, e-mailadres of kaartnummer.';return}
  const own=fileVault?.stays?.[s.first];if(own?.id===s.id)Object.assign(own,row);
- db.saveStay(s.first,s.id,row).catch(()=>{if($('#shareMsg'))$('#shareMsg').textContent='Bewaren is niet gelukt.'});
+ db.saveStay(west?s.first:s.id,s.id,row).catch(()=>{if($('#shareMsg'))$('#shareMsg').textContent='Bewaren is niet gelukt.'});
  setTimeout(()=>{if(calendar.open&&selectedStay===s){openStay(s.id,s.first);if($('#shareNote'))$('#shareNote').textContent=navigator.onLine?'Bewaard.':'Bewaard op dit apparaat. Delen volgt bij verbinding.'}},150)
 }
 function travelPicker(a){
  if(inDemo()||!activityKeys.has(kindOf(a))||locs[a.id].shuttle||!restDay(D)&&!a.from)return '';
  const own=ownTravel[routeKey(D,a.id)]||'';
- return '<div class="filterrow statuspick" role="group" aria-label="Vervoer naar deze activiteit">'+[['','Automatisch'],['walk','Lopen'],['camper','Camper']].map(([v,t])=>'<button data-action="travel" data-val="'+v+'" data-id="'+esc(a.id)+'" aria-pressed="'+(own===v)+'">'+t+'</button>').join('')+'</div>'
+ return '<div class="filterrow statuspick" role="group" aria-label="Vervoer naar deze activiteit">'+[['','Automatisch'],['walk','Lopen'],['camper',modeStyles.camper.name]].map(([v,t])=>'<button data-action="travel" data-val="'+v+'" data-id="'+esc(a.id)+'" aria-pressed="'+(own===v)+'">'+t+'</button>').join('')+'</div>'
 }
 function travelText(a){
  if(inDemo()||!activityKeys.has(kindOf(a)))return '';
@@ -1152,7 +1121,7 @@ function dayPlan(n){
   const pending=usable.filter(a=>!rest&&a.from!=='start'&&isWalk(a)),walks=usable.filter(a=>isWalk(a)&&!pending.includes(a));
   const main=usable.filter(a=>!pending.includes(a)&&!walks.includes(a)&&!a.extra);
   for(const a of usable)if(a.extra&&!pending.includes(a)&&!walks.includes(a))insertStop(main,a,prev,night);
-  if(prev&&!prev.pos&&drive==='transfer'&&!d.mode)add({id:'van',label:'Voorlopig vertrek uit het centrum',status:'Voorstel'});
+  if(prev&&!prev.pos&&drive==='transfer'&&!d.mode)add({id:centre,label:'Voorlopig vertrek uit het centrum',status:'Voorstel'});
   // De camper staat bij parked. Na een wandeling of shuttle gaan we eerst daarheen terug.
   let parked=steps.at(-1),away='';
   const back=()=>{
@@ -1170,7 +1139,7 @@ function dayPlan(n){
    back();parked=add(a,kind==='ferry'?'ferry':drive);
    if(kind==='pickup')drive='camper';if(kind==='return')drive='transfer'
   }
-  if(d.mode==='uber'&&!night?.pos)add({id:'van',label:'Voorlopig eindpunt tot het hoteladres bekend is',status:'Voorstel'});
+  if(d.mode==='uber'&&!night?.pos)add({id:centre,label:'Voorlopig eindpunt tot het hoteladres bekend is',status:'Voorstel'});
   if(night){
    if(away&&parked?.id===night.id)add(night,away);else{back();add(night)}
    if(pending.length){
@@ -1205,7 +1174,7 @@ function lineKm(p){let k=0;for(let i=1;i<p.length;i++)k+=lineGap(p[i-1],p[i]);re
 function referencePath(ctx,seg){
  const {from:a,to:b}=seg;
  // De autoverbinding door de stad gaat over de brug, ook voor een indicatieve weergave.
- if(ctx.n===4&&seg.profile!=='foot'&&seg.mode!=='walk'&&(a.id==='sal'||b.id==='sal')&&!a.local&&!b.local){
+ if(ruleDay(ctx.n)===4&&seg.profile!=='foot'&&seg.mode!=='walk'&&(a.id==='sal'||b.id==='sal')&&!a.local&&!b.local){
   const reverse=b.id==='sal',from=reverse?b:a,to=reverse?a:b;
   const points=[from.pos,[48.4314,-123.3971],[48.4324,-123.3952],[48.4325,-123.3898],[48.43155,-123.3816],[48.42955,-123.3777],[48.4284,-123.3742],[48.42815,-123.37159],[48.4283,-123.3693],[48.4266,-123.3699],[48.42417,-123.37003],[48.42226,-123.36862]];
   if(to.id==='40')points.push([48.42162,-123.37092],[48.42176,-123.37722],[48.42168,-123.3814]);
@@ -1230,7 +1199,7 @@ function referencePath(ctx,seg){
  return chosen
 }
 function planSegment(ctx,seg){
- const {n}=ctx,{mode,from:a,to:b}=seg;
+ const n=ruleDay(ctx.n),{mode,from:a,to:b}=seg;
  if(seg.open){seg.path=[];seg.via=[];return}
  seg.path=referencePath(ctx,seg);
  seg.profile=mode==='walk'?'foot':['camper','transfer','uber'].includes(mode)?'car':'';
@@ -1253,7 +1222,7 @@ function planSegment(ctx,seg){
  seg.planMin=mode==='walk'?seg.planKm*60/4:seg.scheduled||seg.demoMin||0;
 }
 function estimate(ctx){
- const {n}=ctx;
+ const n=ruleDay(ctx.n);
  const cars=ctx.segments.filter(s=>!s.open&&s.mode==='camper');
  const original=ctx.day.drive;
  const plan=original?[Number(original[0]),{'5 u 30':330,'30 min':30,'45 min':45,'3 u 30':210,'4 u':240}[original[1]]]:null;
@@ -1316,7 +1285,7 @@ function routeTotals(p){
 // Eén routevraag per aaneengesloten vervoerswijze. Geen achtergrondaanvragen voor andere dagen.
 const roadStore=new Map(),routeCredit='<a target="_blank" rel="noopener" href="https://routing.openstreetmap.de/about.html">OSRM · FOSSGIS</a> · <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> · <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/fixthemap">Kaart verbeteren</a>';
 let nextRoad=0,roadTimer=0,roadBusy=false;
-const validXY=p=>Array.isArray(p)&&Number.isFinite(p[0])&&Number.isFinite(p[1])&&p[0]>=47&&p[0]<55&&p[1]>-128&&p[1]<-113;
+const validXY=fixedPoint;
 const storageId=g=>storageScope+'geo-4-'+g.key;
 function cacheRoad(g,data){
  roadStore.set(g.key,data);
@@ -1519,10 +1488,11 @@ function mapArg(s){
  if(s.changed)return s.name+', '+s.c[2]+', Canada';
  if(!s.pos)return '';
  const place=locs[s.id];
- if(s.local&&s.kind==='bed'&&s.name!==place.name)return s.name+', Vancouver BC, Canada';
- return place?.query?place.query.replace(/, Canada$/,'')+', Canada':gate(s).slice(0,2).join(',')
+ if(s.local&&s.query)return s.query+(/canada$/i.test(s.query)?'':country);
+ if(s.local&&s.name!==place.name)return s.kind==='bed'?s.name+', Vancouver BC, Canada':s.replaced?s.name+country:place.query;
+ return place?.query?(west?place.query.replace(/, Canada$/,'')+country:place.query):gate(s).slice(0,2).join(',')
 }
-const mapLinkFor=s=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(mapArg(s)||s.name+', Canada');
+const mapLinkFor=s=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(mapArg(s)||s.name+country);
 function mapsDir(seq,mode){
  const vals=seq.map(mapArg).filter((v,i,all)=>v&&v!==all[i-1]);
  if(vals.length<2)return seq.length?mapLinkFor(seq[0]):'';
@@ -1538,8 +1508,8 @@ function mapActions(plan){
  const mode=modes.size===1&&modes.has('walk')?'walking':modes.size===1&&modes.has('shuttle')?'transit':'driving';
  const current=rows.length===1,unresolved=plan.steps.some(s=>!s.pos);
  let url=mapsDir(rows,mode);
- if(current&&plan.n===35)url='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(mapArg(rows[0]))+'&travelmode=driving';
- if(!rows.length)url='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(plan.day.title+', Canada');
+ if(current&&ruleDay(plan.n)===35)url='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(mapArg(rows[0]))+'&travelmode=driving';
+ if(!rows.length)url='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(plan.day.title+country);
  return {rows,unresolved,url,current,mode,modes}
 }
 const extAttrs=' target="_blank" rel="noopener noreferrer"';
@@ -1584,7 +1554,7 @@ function overviewTime(p,detail=false){
  if(!p.segments.length)return 'Geen rit gepland';
  if(!Object.keys(t.modes).length)return 'Route wacht op hoteladres';
  const main=t.modes.camper,extra=t.modes.ferry,walk=t.modes.walk;
- let text=main?distanceText(main.km)+' · ± '+minutesText(main.min)+' camper':distanceText(t.km)+(t.minutes?' · ± '+minutesText(t.minutes):'')+(t.minutes&&walk&&Object.keys(t.modes).length===1?' lopen':'');
+ let text=main?distanceText(main.km)+' · ± '+minutesText(main.min)+' '+ride:distanceText(t.km)+(t.minutes?' · ± '+minutesText(t.minutes):'')+(t.minutes&&walk&&Object.keys(t.modes).length===1?' lopen':'');
  if(main&&extra)text+=' + '+minutesText(extra.min)+' ferry';
  if(t.unknown)text+=' · deels';
  if(p.groups.some(g=>g.state!=='ready'))text='≈ '+text;
@@ -1610,7 +1580,7 @@ function sleepRibbon(p){
   a&&b?btn(a,'Hier sliepen we')+ico('right')+btn(b,'Hier slapen we vanavond'):
   b?'<span>Vanavond</span>'+btn(b,'Hier slapen we vanavond'):
   a?btn(a,'Hier sliepen we')+ico('right')+'<span>Terugvlucht</span>':'';
- const parkedNote=p.rest?' · '+(p.segments.some(s=>s.mode==='camper')?'Camper gaat mee':'Camper blijft staan'):'';
+ const parkedNote=p.rest?' · '+(p.segments.some(s=>s.mode==='camper')?modeStyles.camper.name+' gaat mee':modeStyles.camper.name+' blijft staan'):'';
  const note=b?.nights>1?'Nacht '+(p.n-b.first+1)+' van '+b.nights+' · '+periodOf(b):a&&b?'Andere slaapplek':p.day.subtitle;
  return '<div class="sleepPath">'+names+'</div><div class="nightSummary">'+esc(note+parkedNote)+'</div>'
 }
@@ -1628,12 +1598,12 @@ function showDay(){
 }
 function placeCard(s){
  const camp=s.kind==='camp',status=s.status||'Open';
- const role=s.begin&&s.finish?'Start en eind · beide nachten hier':s.begin?'Start · hier sliepen we':s.finish?(run.same?'Eind · terug voor de nacht':'Eind · hier slapen we'):(s.interim&&s.id===run.first.id?'Terug bij de camper':s.interim?'Aankomst · camping':'Verblijf');
+ const role=s.begin&&s.finish?'Start en eind · beide nachten hier':s.begin?'Start · hier sliepen we':s.finish?(run.same?'Eind · terug voor de nacht':'Eind · hier slapen we'):(s.interim&&s.id===run.first.id?'Terug bij de '+ride:s.interim?'Aankomst · camping':'Verblijf');
  const sub=s.nights>1?stayText(s):run.demo?'Fictief verblijf':s.night?periodOf(s):'';
  return '<article class="entry stay4 '+(s.begin?'begins4':'')+'"><button class="row" data-action="lodging" data-val="'+s.id+'"><span class="icon">'+badge(camp?'camp':'bed',s.number)+'</span><span class="rtext"><span class="statusline">'+(s.time?'<time>'+esc(s.time)+'</time>':'')+role+'</span><strong>'+esc(s.name)+'</strong><span class="desc">'+esc([sub,s.pos?status:'Locatie open'].filter(Boolean).join(' · '))+'</span></span>'+ico('chev')+'</button></article>'
 }
 function journeyRow(s){
- if(s.back)return '<article class="entry stay4 back"><div class="row"><span class="icon">'+badge('camper',s.number)+'</span><span class="rtext"><span class="statusline">Terug bij de camper</span><strong>'+esc(s.name)+'</strong></span></div></article>';
+ if(s.back)return '<article class="entry stay4 back"><div class="row"><span class="icon">'+badge('camper',s.number)+'</span><span class="rtext"><span class="statusline">Terug bij de '+ride+'</span><strong>'+esc(s.name)+'</strong></span></div></article>';
  if(s.stay)return placeCard(s);
  let item=row(s);
  if(s.begin||s.finish)item=item.replace('class="statusline">','class="statusline"><b class="endtag">'+(s.begin?'Start':'Eind')+'</b>');
@@ -1673,8 +1643,8 @@ function routeDetail(refresh=false){
  (errors.length?'<p class="tripnotice">'+esc(errors[0])+'. '+(p.fallback?'De gestippelde lijn is een schets.':'Onbekende wegen blijven buiten beeld.')+'</p>':'')+
  (gap?'<div class="line tools4"><button data-action="schematic">'+(p.fallback?'Verberg schets':'Toon schets')+'</button><button data-action="retry">Opnieuw berekenen</button></div>':'')+
  '<div class="line tools4">'+mapsButton(p)+'</div>'+mapNote(p)+
- '<details class="prefs4"><summary>Rijtijd en route-instellingen</summary><p>De camperindicatie gebruikt de autorijtijd met je eigen marge. Dit is geen navigatie voor de afmetingen van de camper.</p><div class="line tools4">'+[0,10,20,30].map(v=>'<button data-action="margin" data-val="'+v+'" aria-pressed="'+(vanMargin===v)+'">+'+v+'%</button>').join('')+'</div><p>Op een dag met dezelfde camping lopen we tot deze afstand, enkele reis. Is het verder, dan gaat de camper mee.</p><div class="line tools4">'+[1,2,3].map(v=>'<button data-action="walklimit" data-val="'+v+'" aria-pressed="'+(walkLimit===v)+'">'+v+' km</button>').join('')+'</div><p>Bij elke geopende dag worden de coördinaten van de zichtbare trajecten naar de routedienst gestuurd, zonder namen of reserveringen. Berekende lijnen blijven tijdelijk beschikbaar in dit tabblad.</p><div class="tools4"><button data-action="autoroute">Wegen automatisch ophalen · '+(routingOn?'aan':'uit')+'</button></div></details>'+
- '<details><summary>Hoe lees ik deze tijden?</summary><p>Een ≈ geeft een voorlopige afstand aan. Waar beschikbaar verdelen we de bestaande dagraming over de tussenstops. Anders gebruiken we de lengte van de schets, een omwegfactor en een indicatief tempo van 25, 45 of 65 km/u volgens de afstand. Voor voettrajecten rekenen we dan met 4 km/u. De extra campermarge geldt alleen voor berekende autoroutes. Vaartijden volgen de planning. Tijd op de bestemming telt niet mee. De geselecteerde activiteiten bepalen de kaart en het dagtotaal. Google Maps gebruikt dezelfde selectie.</p></details>'+
+ '<details class="prefs4"><summary>Rijtijd en route-instellingen</summary><p>De rijtijd is de autorijtijd met je eigen marge.'+(byCar?'':' Dit is geen navigatie voor de afmetingen van de camper.')+'</p><div class="line tools4">'+[0,10,20,30].map(v=>'<button data-action="margin" data-val="'+v+'" aria-pressed="'+(vanMargin===v)+'">+'+v+'%</button>').join('')+'</div><p>Op een dag met dezelfde camping lopen we tot deze afstand, enkele reis. Is het verder, dan gaat de '+ride+' mee.</p><div class="line tools4">'+[1,2,3].map(v=>'<button data-action="walklimit" data-val="'+v+'" aria-pressed="'+(walkLimit===v)+'">'+v+' km</button>').join('')+'</div><p>Bij elke geopende dag worden de coördinaten van de zichtbare trajecten naar de routedienst gestuurd, zonder namen of reserveringen. Berekende lijnen blijven tijdelijk beschikbaar in dit tabblad.</p><div class="tools4"><button data-action="autoroute">Wegen automatisch ophalen · '+(routingOn?'aan':'uit')+'</button></div></details>'+
+ '<details><summary>Hoe lees ik deze tijden?</summary><p>Een ≈ geeft een voorlopige afstand aan. Waar beschikbaar verdelen we de bestaande dagraming over de tussenstops. Anders gebruiken we de lengte van de schets, een omwegfactor en een indicatief tempo van 25, 45 of 65 km/u volgens de afstand. Voor voettrajecten rekenen we dan met 4 km/u. De extra marge geldt alleen voor berekende autoroutes. Vaartijden volgen de planning. Tijd op de bestemming telt niet mee. De geselecteerde activiteiten bepalen de kaart en het dagtotaal. Google Maps gebruikt dezelfde selectie.</p></details>'+
  (lines||'<p>Vandaag is er geen verplaatsing in deze selectie.</p>')+'<div class="legal">'+routeCredit+'</div>');
  if(expanded&&$('.prefs4'))$('.prefs4').open=true;
  calendar.scrollTop=before
@@ -1705,12 +1675,12 @@ function saveStay(reset=false){
  const s=selectedStay;if(!s?.key)return;
  if(reset)delete bookPins[s.key];
  else {
-  const name=s.kind==='bed'?$('#stayName').value.trim():s.c?bookModel.place(s.c):s.name;
+  const name=s.kind==='bed'?$('#stayName').value.trim():s.name;
   const pos=$('#stayGPS').value.trim().split(/\s*[,;]\s*|\s+/).map(Number);
-  if(!name||pos.length!==2||!fixedPoint(pos)){$('#stayMsg').textContent='Controleer de naam en de twee coördinaten in West-Canada. Gebruik een punt als decimaalteken.';return}
-  bookPins[s.key]={pos,name}
+  if(!name||pos.length!==2||!fixedPoint(pos)){$('#stayMsg').textContent='Controleer de naam en de twee coördinaten. Gebruik een punt als decimaalteken.';return}
+  bookPins[s.key]={pos,name,...(s.query&&name===s.name?{zoek:s.query}:{})}
  }
- db.choose('punten/'+s.key,reset?null:bookPins[s.key]);
+ db.choose('punten/'+s.key,reset?null:{zoek:null,...bookPins[s.key]});
  try{localStorage.setItem(spaceKey,JSON.stringify(bookPins))}catch{alert('De wijziging is alleen geldig zolang dit venster open blijft.')}
  calendar.close();F='';updateUI();if(!D)schedule()
 }
@@ -1744,7 +1714,7 @@ function pointBadge(a,title){
 const vicWater=[
  [48.413,-123.413],[48.42,-123.403],[48.4226,-123.401],[48.4249,-123.399],[48.4255,-123.3971],[48.42643,-123.3968],[48.4267,-123.3966],[48.4274,-123.3952],[48.4284,-123.3942],[48.4278,-123.3929],[48.42725,-123.3931],[48.42692,-123.39185],[48.42747,-123.39066],[48.42677,-123.38924],[48.42686,-123.3878],[48.42632,-123.386],[48.4265,-123.3844],[48.42703,-123.38374],[48.4269,-123.3821],[48.42766,-123.38012],[48.42739,-123.37797],[48.42637,-123.37662],[48.42633,-123.37517],[48.4274,-123.3746],[48.4288,-123.3745],[48.4305,-123.3764],[48.4326,-123.3758],[48.435,-123.3773],[48.43905,-123.383],[48.43891,-123.378],[48.435,-123.374],[48.43256,-123.37159],[48.42947,-123.37173],[48.428,-123.37116],[48.42638,-123.37152],[48.42535,-123.37086],[48.42498,-123.37105],[48.4241,-123.37026],[48.42328,-123.36958],[48.42269,-123.36909],[48.42221,-123.36928],[48.4221,-123.37143],[48.42218,-123.3729],[48.42247,-123.37351],[48.42258,-123.3747],[48.42292,-123.3755],[48.42306,-123.377],[48.42385,-123.37795],[48.42405,-123.37962],[48.42346,-123.38021],[48.42324,-123.38284],[48.42315,-123.38393],[48.4228,-123.38464],[48.42243,-123.38509],[48.42274,-123.38696],[48.42236,-123.38741],[48.42103,-123.38793],[48.42062,-123.38993],[48.42001,-123.38982],[48.42038,-123.38764],[48.41906,-123.3878],[48.41819,-123.38978],[48.41784,-123.38942],[48.41839,-123.38754],[48.41746,-123.38767],[48.41518,-123.38992],[48.41542,-123.38822],[48.41623,-123.38699],[48.4143,-123.3867],[48.41389,-123.38532],[48.41159,-123.38523],[48.41003,-123.38323],[48.40806,-123.37584],[48.4074,-123.37085],[48.4088,-123.36608],[48.40708,-123.35734],[48.405,-123.351],[48.392,-123.351],[48.392,-123.426],[48.413,-123.413]
 ].map(project);
-function nearVic(){return (inDemo()||D===4)&&cam.s>4550&&Math.abs(cam.x+3.384)<.037&&Math.abs(cam.y-project([48.425,-123.383])[1])<.032}
+function nearVic(){return (inDemo()||ruleDay(D)===4)&&cam.s>4550&&Math.abs(cam.x+3.384)<.037&&Math.abs(cam.y-project([48.425,-123.383])[1])<.032}
 function drawVictoria(){
  if(!nearVic())return;
  ctx.save();ctx.fillStyle='#153626';ctx.fillRect(0,0,screenW,screenH);
@@ -1795,7 +1765,7 @@ function pinSet(){
   const ratio=cam.s/Math.min(screenW/12.5,(screenH*.72)/7);
   const close=ratio>2.25||S;
   for(const [id,title,day,pref,level] of places){
-   const start=id==='van';
+   const start=west&&id==='van';
    if(!inStage(day))continue;
    if(level>1&&!S&&ratio<1.46)continue;
    if(small&&!S&&ratio<1.37&&['ramp','light','kick','hat','oka'].includes(id))continue;
@@ -1915,6 +1885,7 @@ const dayName=n=>!vault?sourceDays[n-1]?.subtitle||'':dateText(n,{weekday:'short
 function todayNumber(){
  const yearDay=tz=>new Intl.DateTimeFormat('sv-SE',{year:'numeric',month:'2-digit',day:'2-digit',timeZone:tz}).format(new Date());
  const at=tz=>Math.round((Date.parse(yearDay(tz)+'T12:00:00Z')-dateStart)/864e5)+1;
+ if(!west){const d=at(undefined);return d>=1&&d<=days.length?d:0}
  const bc=at('America/Vancouver'),ab=at('America/Edmonton');
  const d=days[bc-1]?.timezone==='America/Edmonton'?ab:bc;return d>=1&&d<=days.length?d:0
 }
@@ -1932,19 +1903,19 @@ function readHash(){
  else if(s){D=0;S=+s[1]}else if(location.hash==='#route'){D=S=0}
  else if(today)D=prevDay=today
 }
-const calendar=$('#dialog'),stagesHTML=stages.map(([label,from,to],i)=>'<button class="stripitem" data-action="stage" data-val="'+i+'">'+(i?'<span class="num">0'+i+'</span>':ico('route'))+'<span><b>'+esc(label)+'</b><small>'+(i?'Dag '+from+' – '+to:'Alle '+days.length+' dagen')+'</small></span></button>').join('');
+const calendar=$('#dialog'),stagesHTML=stages.map(([label,from,to],i)=>'<button class="stripitem" data-action="stage" data-val="'+i+'">'+(i?'<span class="num">0'+i+'</span>':ico('route'))+'<span><b>'+esc(label)+'</b><small>'+(i?'Dag '+from+' – '+to:days.length===1?'1 dag':'Alle '+days.length+' dagen')+'</small></span></button>').join('');
 $st.innerHTML=stagesHTML;
 function overview(){
  let [name,start,end,title,region]=stages[S],n=end-start+1;
  let dates=!vault?"Dag "+start+" – "+end:dateText(start,dayDate(start).getUTCMonth()===dayDate(end).getUTCMonth()?{day:'numeric'}:undefined)+' — '+dateText(end)+' '+dayDate(end).getUTCFullYear();
  let go=S?start:(today||prevDay),btn=today&&go===today?'Vandaag':('Bekijk dag '+go);
- $('#intro').innerHTML='<div class="hero-text appear"><div class="label">'+dates+'</div><h1>'+title.split('|').map(t=>'<span>'+esc(t)+'</span>').join('')+'</h1><p>'+esc(region)+'</p></div><div class="hero-tail appear"><div class="facts"><span>'+ico('camper')+n+' dagen</span><i></i><span>'+ico(S?'route':'camp')+(S?'Dag '+start+' – '+end:(days.length-1)+' nachten')+'</span></div><button class="pill" data-action="go" data-val="'+go+'">'+btn+ico('out')+'</button></div>';
+ $('#intro').innerHTML='<div class="hero-text appear"><div class="label">'+dates+'</div><h1'+(west?'':' class="free"')+'>'+title.split('|').map(t=>'<span>'+esc(t)+'</span>').join('')+'</h1><p>'+esc(region)+'</p></div><div class="hero-tail appear"><div class="facts"><span>'+ico(west||origin.meta.vervoer!=='auto'?'camper':'route')+n+(n===1?' dag':' dagen')+'</span><i></i><span>'+ico(S?'route':'camp')+(S?'Dag '+start+' – '+end:(days.length-1)+(days.length===2?' nacht':' nachten'))+'</span></div><button class="pill" data-action="go" data-val="'+go+'">'+btn+ico('out')+'</button><button class="pill ghost" data-action="prep">Voorbereiden'+ico('task')+'</button></div>';
  [...$st.children].forEach((el,i)=>{el.classList.toggle('active',i===S);el.setAttribute('aria-pressed',String(i===S))});
  if(small)$st.children[S].scrollIntoView({block:'nearest',inline:'center',behavior:motion()?'smooth':'instant'})
 }
 function updateUI(animate=true){
  startRoutes();
- document.title=(D&&!inDemo()?'Dag '+D+' · '+dayAt(D).title:'Routekaart')+' · West-Canada';
+ document.title=(D&&!inDemo()?'Dag '+D+' · '+dayAt(D).title:'Routekaart')+' · '+(west?'West-Canada':origin.meta.naam);
  app.classList.toggle('daily',!!D);app.classList.toggle('wide',wide);
  $('#intro').hidden=$st.hidden=!!D||wide;$sheet.hidden=!D||wide;
  $('#navday').classList.toggle('active',!!D);$('#navmap').classList.toggle('active',!D);
@@ -1968,7 +1939,7 @@ function goDay(n,focus=''){
 }
 function goStage(n){restoreSize();S=+n;D=0;F='';alternatives=false;updateUI()}
 
-function mapsLink(v){return v.pos&&!inDemo()?'<a class="openlink" href="https://www.google.com/maps/search/?api=1&amp;query='+encodeURIComponent((v.query||v.name)+', Canada')+'" target="_blank" rel="noopener noreferrer">Google Maps '+ico('out')+'</a>':''}
+function mapsLink(v){return v.pos&&!inDemo()?'<a class="openlink" href="https://www.google.com/maps/search/?api=1&amp;query='+encodeURIComponent((v.query||v.name)+country)+'" target="_blank" rel="noopener noreferrer">Google Maps '+ico('out')+'</a>':''}
 function row(item){
  const k=item.id,v=locs[k],status=statusOf(item),yes=['Gekozen','Geboekt','Definitief'].includes(status),open=F===k;
  const {icon,label,tone,k:kind}=symbolOf(item);
@@ -1985,7 +1956,7 @@ function row(item){
  const url=v.url&&/^https?:/.test(v.url)&&!inDemo()?'<a class="openlink" href="'+esc(v.url)+'" target="_blank" rel="noopener noreferrer">Bron '+ico('out')+'</a>':'';
  let more='<div class="more appear">'+statusPicker(item)+travelPicker(item)+(meta.length?'<div class="meta">'+meta.map(s=>'<span>'+esc(s)+'</span>').join('')+'</div>':'')+(note?'<p>'+esc(note)+'</p>':v.type==='camp'&&status!=='Geboekt'?'<p>Deze camping staat in de reisplanning. Er is nog geen boeking bevestigd.</p>':'')+'<div class="line">'+mapsLink(v)+url+(db.state==='aan'&&!inDemo()&&activityKeys.has(kind)&&!item.id.startsWith('gpx')?'<button class="trackbtn" data-action="editact" data-val="'+k+'">Wijzigen</button>':'')+'</div></div>';
  if(!inDemo()){
-  if(changed)more=more.replace(mapsLink(v),'<a class="openlink" rel="noopener" target="_blank" href="https://www.google.com/maps/search/?api=1&amp;query='+encodeURIComponent(title+', Canada')+'">Zoek in Maps ↗</a>');
+  if(changed)more=more.replace(mapsLink(v),'<a class="openlink" rel="noopener" target="_blank" href="https://www.google.com/maps/search/?api=1&amp;query='+encodeURIComponent(title+country)+'">Zoek in Maps ↗</a>');
   if(k==='176'&&D===24)more=more.slice(0,-6)+'<p class="tripnotice">Johnston Canyon staat op dag 23 in de activiteitenlijst. Het dagadvies en de routekaart houden dag 24 aan.</p></div>';
   if(kind==='walk')more=more.slice(0,-6)+trackPanel(k)+gpxButton(D,k)+'</div>';
 
@@ -2021,7 +1992,7 @@ function sizeSheet(mode){
 const norm=v=>v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
 function findDays(){
  const q=norm($('#search').value),r=[];
- $('#tryDemo').hidden=!!q;
+ $('#tryDemo').hidden=!!q||!west;
  for(let day of sourceDays){
   let n=day.day,a='dag '+n,dt=dayName(n),items=day.stops.concat(day.other).filter(v=>statusItem(v,n).status!=='Afvaller');
   const alias=dt.replace(/^\w+ /,'').replace(/^(\d+) juni/,'$1-6').replace(/^(\d+) juli/,'$1-7');
@@ -2043,7 +2014,7 @@ function legendContent(){
  '<h3>Trajecten</h3><div class="modegrid">'+['camper','walk','ferry','transfer','shuttle','boat','uber'].map(m=>modeLine(m)).join('')+'</div>'+
  '<p class="explain">Pijlen op de lijn tonen de reisrichting. De vlag ‘Start + eind’ betekent dat je terugkeert bij dezelfde plek. Bij een grijze lijn staat het vervoer nog open of is een transfer voorzien.</p>'+
  '<div class="borderhelp"><i></i><span>Een stippelrand markeert een concept, idee of voorstel. De dagplanning toont de selectie.</span></div>'+
- (!inDemo()?'<button class="examplelink" data-action="demo">'+ico('route')+'Verken de voorbeelddag'+ico('right')+'</button>':'<button class="examplelink" data-action="enddemo">Terug naar de eigen reis'+ico('right')+'</button>')+
+ (!west?'':!inDemo()?'<button class="examplelink" data-action="demo">'+ico('route')+'Verken de voorbeelddag'+ico('right')+'</button>':'<button class="examplelink" data-action="enddemo">Terug naar de eigen reis'+ico('right')+'</button>')+
  '<details><summary>De kaart gebruiken</summary><p>Kies een bestemming of zoek op dag, plaats of activiteit. Tik op een stop om in te zoomen en de details te lezen. Met het vizier zie je weer de hele route of dag.</p><p>De stippen op de volledige route zijn bestemmingen. Bij inzoomen verschijnen campings en activiteiten. De kaart opent tijdens de reis op de lokale reisdag, behalve bij een rechtstreekse link naar een dag.</p><p>De kaartpunten zijn indicatief. Bij een geopende dag worden wegen en voetpaden waar mogelijk automatisch berekend. Alleen de coördinaten van de zichtbare trajecten gaan naar OSRM. Een gestippelde schets is een raming. Tik op het dagtotaal voor de details. Een doorlopende oranje lijn is je eigen GPX-spoor. Het groene punt is de start, het witte het einde. Voor navigatie gebruik je het adres of de officiële ingang. De gedownloade kaart werkt offline in een browser. Voor Google Maps en andere links is internet nodig.</p></details>'+
  '<details><summary>Bronnen en kaart</summary><p>Deze kaart is bedoeld voor routeplanning.</p><p>Kustlijnen en grenzen van Natural Earth via QGIS. Kaartpunten mede gebaseerd op Campendium, Good Sam, Tioga Tours en Natural Resources Canada. Het reliëf is illustratief en de sfeerfoto is gegenereerd.</p></details>'+
  '<button class="projectlink" data-action="menu">Privégegevens</button>'
@@ -2063,7 +2034,7 @@ function openDialog(isInfo){
 }
 
 const actions={
- menu:openMenu,filter:chooseMode,status:setStatus,travel:setTravel,savestay:()=>shareStay(),prep:()=>prep.overview(),newact:()=>prep.activityForm(),editact:k=>prep.activityForm(k),daynote:()=>prep.noteForm(),staystatus:(v,b)=>{for(const x of b.parentNode.children)x.setAttribute('aria-pressed',String(x===b))},streets:toggleStreets,
+ menu:openMenu,filter:chooseMode,status:setStatus,travel:setTravel,savestay:()=>shareStay(),prep:v=>{location.href=prepUrl(v||(D&&!inDemo()?'dag-'+D:''))},newact:()=>prep.activityForm(),editact:k=>prep.activityForm(k),daynote:()=>prep.noteForm(),staystatus:(v,b)=>{for(const x of b.parentNode.children)x.setAttribute('aria-pressed',String(x===b))},streets:toggleStreets,
  track:(n,button)=>trackDialog(+n,button.dataset.id),applytrack:()=>changeTrack(false),deletetrack:()=>changeTrack(true),
  segments:()=>routeDetail(),tonight:()=>{const s=run?.night||run?.last?.stay&&run.last||run?.prev;if(s)openStay(s.id)},retry:retryRoad,schematic:()=>{run.fallback=!run.fallback;if(calendar.open)calendar.close();$('#ride4').innerHTML=totalLine(run);fit()},
  lodging:k=>openStay(k),campmap:(d,b)=>openStay(b.dataset.stop,+d),savepos:()=>saveStay(),resetpos:()=>saveStay(true),
@@ -2165,4 +2136,4 @@ document.addEventListener('click',e=>{
  if(target!==link.href){e.preventDefault();window.location.href=target}
 },true);
 // Pas nu verbinden: de kaart staat al in beeld.
-db.resume();
+if(west)db.resume();else{db.load();$('#navprep').href=prepUrl()}
