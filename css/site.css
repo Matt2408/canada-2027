@@ -914,7 +914,7 @@ h1.free span{width:auto;overflow-wrap:anywhere;hyphens:auto;display:-webkit-box;
 #toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 #toast button{flex:none;color:#2c6a1c;text-decoration:underline;text-underline-offset:3px;min-height:26px}
 /* Kleine kaart onderaan Snel kiezen */
-#app.tiny header,#app.tiny #sheet,#app.tiny #intro,#app.tiny #controls,#app.tiny #key,#app.tiny .compass,#app.tiny .photo,#app.tiny .shade,#app.tiny #stages,#app.tiny~#toast{display:none!important}
+#app.tiny header,#app.tiny #sheet,#app.tiny #intro,#app.tiny #key,#app.tiny .compass,#app.tiny .photo,#app.tiny .shade,#app.tiny #stages,#app.tiny~#toast{display:none!important}
 #app.tiny #layersInfo{bottom:3px!important;right:4px!important}
 @media(max-width:760px){.filterrow button{font-size:12.5px;gap:4px;padding:0 2px}.idea5 .more{padding-left:0}}
 /* Vier knoppen naast elkaar: het aantal staat onder de naam, zodat de rij op elk scherm past. */
@@ -933,3 +933,7 @@ h1.free span{width:auto;overflow-wrap:anywhere;hyphens:auto;display:-webkit-box;
 .maplegs{margin:12px 0;font-size:14px}.maplegs summary{cursor:pointer;min-height:40px;display:flex;align-items:center;gap:8px;font-weight:600;color:#dcffad}.maplegs summary:after{content:'+';font-size:18px}.maplegs[open] summary:after{content:'−'}.maplegs a{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;border-top:1px solid var(--rule);overflow-wrap:anywhere}
 /* Grabbelbak is het langste woord op de keuzeknoppen. */
 @media(max-width:385px){.picks{gap:4px}.picks button{flex:1 1 auto;padding-inline:1px}.picks b{font-size:12px;letter-spacing:-.02em}.picks small,#info .picks small{font-size:10px;letter-spacing:-.02em}}
+/* Het kaartje bij Snel kiezen: knoppen om te zoomen, en scrollen met één vinger zolang je niet hebt ingezoomd. */
+#app.tiny #controls{right:9px!important;bottom:30px!important;gap:6px}#app.tiny #controls .zoom{display:block!important}#app.tiny #controls .circle{width:40px;height:40px}
+#app.tiny:not(.zoomed) :is(#atlas,#pins,.pin){touch-action:pan-y}
+html:has(#app.tiny),html:has(#app.tiny) body,#app.tiny,#app.tiny :is(#atlas,#pins){overscroll-behavior:auto}

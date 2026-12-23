@@ -183,7 +183,7 @@ function setBox(){
   l=D?$sheet.getBoundingClientRect().right+18:w*(wide?.04:.374);r=w-Math.max(58,w*.057);
   t=nav+5;b=D?h-62:foot-42
  }
- if(tiny){box={l:24,r:w-24,t:26,b:h-40};box={...box,x:w/2,y:(box.t+box.b)/2,w:w-48,h:h-66};angle=0;cos=1;sin=0;return}
+ if(tiny){box={l:24,r:w-62,t:26,b:h-40};box={...box,x:(w-38)/2,y:(box.t+box.b)/2,w:w-86,h:h-66};angle=0;cos=1;sin=0;return}
  if(small&&D&&!app.classList.contains('expanded'))b-=23;
  if(wide){l=small?15:w*.04;t=nav+3;b=h-(small?82:75);r=small?w-15:w*.94}
  box={l,r,t,b,x:(l+r)/2,y:(t+b)/2,w:r-l,h:b-t};
@@ -392,7 +392,9 @@ function route(){
   }
  }
 }
-function draw(){if(bookOpen)return;drawLand();drawVictoria();drawStreets();route();drawNear();roadCredit();labelMap()}
+// In het kaartje bij Snel kiezen beweegt één vinger pas de kaart als je hebt ingezoomd. Anders scrol je de pagina.
+const zoomedIn=()=>!!cam&&!!base&&cam.s>base.s*1.03;
+function draw(){if(bookOpen)return;if(tiny)app.classList.toggle('zoomed',zoomedIn());drawLand();drawVictoria();drawStreets();route();drawNear();roadCredit();labelMap()}
 
 
 const actById=new Map(guideData.acts.map(a=>[String(a[0]),a]));
@@ -2109,7 +2111,7 @@ function down(e){
  if(active.size>1){clearTimeout(pressTimer);suppressUntil=performance.now()+450}
 }
 function move(e){
- if(!active.has(e.pointerId)||!start)return;
+ if(!active.has(e.pointerId)||!start||tiny&&e.pointerType==='touch'&&active.size<2&&!zoomedIn())return;
  active.set(e.pointerId,[e.clientX,e.clientY]);let {mid,dist}=gesture();
  if(!dist&&Math.hypot(mid[0]-start.mid[0],mid[1]-start.mid[1])<4&&suppressUntil<performance.now())return;
  clearTimeout(pressTimer);canvas.classList.add('drag');suppressUntil=performance.now()+350;
@@ -2126,9 +2128,9 @@ function up(e){
   else lastTap={x,y,at}
  }
 }
-if(!tiny)for(let t of [canvas,pins]){
+for(let t of [canvas,pins]){
  t.addEventListener('pointerdown',down);
- t.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-clamp(e.deltaY,-150,150)*.0035),[e.clientX,e.clientY])},{passive:false})
+ t.addEventListener('wheel',e=>{if(tiny&&!e.ctrlKey&&!e.metaKey&&!zoomedIn())return;e.preventDefault();zoom(Math.exp(-clamp(e.deltaY,-150,150)*.0035),[e.clientX,e.clientY])},{passive:false})
 }
 window.addEventListener('pointermove',move);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);
 // Het paneel volgt je vinger. Bij loslaten klikt het vast in een van de drie standen.

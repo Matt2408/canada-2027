@@ -23,7 +23,8 @@ Begin iedere projectchat op de nieuwste `main`. Lees eerst [AGENTS.md](../AGENTS
 | 7 | Kiezen op de routekaart, Snel kiezen per dag met foto's, nieuwe reis uit Excel, tekst plakken | Live |
 | 8 | Foto's kiezen, taken per dag, elke stop op de kaart aanpasbaar, filters passend op elk scherm, 134 extra wandelingen en uitkijkpunten | Live |
 | 9 | Google Maps-route met stops op de telefoon, dagpaneel met je vinger omhoog en omlaag vegen | Live. De Maps-app op de telefoon controleert de eigenaar nog. |
-| 10 | Kaartje bij Snel kiezen toont alleen de definitieve route en de huidige activiteit, Idee heet Grabbelbak | Klaar voor controle door de eigenaar |
+| 10 | Kaartje bij Snel kiezen toont alleen de definitieve route en de huidige activiteit, Idee heet Grabbelbak | Live |
+| 11 | Snel kiezen: kleur per keuze en een kaartje waarop je kunt zoomen | Klaar voor controle door de eigenaar |
 
 ## Wat je ingelogd kunt
 
@@ -32,7 +33,7 @@ Alles staat op `voorbereiden.html`. Zonder inloggen is daar niets te zien. Wijzi
 - **Overzicht:** aftellen, voortgang en wat nu te doen is, op datum
 - **Dagen:** naam van de dag, activiteiten met status en tijd, notitie en overnachting
 - **Verblijven:** te boeken, aangevraagd of geboekt, alle boekingsgegevens, advies per camping en een eigen top drie van plekken
-- **Snel kiezen:** per dag alle aanraders naast elkaar, met foto's, wat je ziet, waarom wel of niet, kosten, omweg en links. Bovenaan staat een strook met alle dagen, onderaan de routekaart van die dag. Dat kaartje toont alleen de definitieve route en de activiteit in beeld. Kies Nee, Grabbelbak, Concept of Definitief en je gaat door naar de volgende. Blader door de foto's met de pijlen, de kleine foto's of door te vegen, en tik voor groot beeld.
+- **Snel kiezen:** per dag alle aanraders naast elkaar, met foto's, wat je ziet, waarom wel of niet, kosten, omweg en links. Bovenaan staat een strook met alle dagen, onderaan de routekaart van die dag. Dat kaartje toont alleen de definitieve route en de activiteit in beeld, en je kunt erop zoomen. Elke keuze heeft een doorschijnende kleur: Definitief lichtgroen, Concept oranje, Grabbelbak grijs en Nee zwart. Kies Nee, Grabbelbak, Concept of Definitief en je gaat door naar de volgende. Blader door de foto's met de pijlen, de kleine foto's of door te vegen, en tik voor groot beeld.
 - **Grabbelbak:** alles bij elkaar wat jullie later kiezen. Maak die leeg vóór vertrek, zodat er alleen Definitief en Concept overblijft.
 - **Activiteiten:** 483 ideeën uit de reisgids, met per idee een advies, waarom het bijzonder is en waar je op let. Filteren op advies, Wow, Hidden gem, Voor kinderen, Bij regen, Met de buggy en Tot 45 minuten. Met één tik in de planning zetten, wegleggen met "Niet voor ons", of zelf iets toevoegen
 - **Tekst plakken:** plak een reisverslag van een website die kopiëren toestaat. De site herkent slaapplekken en activiteiten, zoekt ze op en laat je alles nakijken voordat er iets wordt bewaard.
@@ -48,7 +49,7 @@ Op de routekaart kun je ingelogd bijna hetzelfde:
 - Ook een ferry, tankstop of rit is aan te passen: tijd en notitie. Een pauze, rit of klus kun je overslaan. Is het hotel nog niet gekozen, dan staat er **Hotel nog te kiezen** met een knop om het in te vullen.
 - Op de telefoon veeg je het dagpaneel omhoog of omlaag. Tikken op het streepje werkt ook nog.
 - Onder de dag staat **Route per stuk openen**: elk stuk van de route als eigen Google Maps-link.
-- De dagkiezer filtert op Nog kiezen, Must do open, Met ideeën, Nog leeg, Rijdagen en Op één plek.
+- De dagkiezer filtert op Nog kiezen, Must do open, In de grabbelbak, Nog leeg, Rijdagen en Op één plek.
 
 ## Wat nog ontbreekt
 
